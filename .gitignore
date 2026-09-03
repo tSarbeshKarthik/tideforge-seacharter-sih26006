@@ -74,6 +74,7 @@ coverage/
 junit.xml
 
 # ----- Misc -----
+.tmp/
 *.log
 *.tmp
 .cache/

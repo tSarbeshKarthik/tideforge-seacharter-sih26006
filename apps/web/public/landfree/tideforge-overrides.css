@@ -1,0 +1,29 @@
+/* TideForge copy is longer than the original agency headline. Keep it responsive. */
+html,
+body,
+#main {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@media (max-width: 809px) {
+  .framer-QUWJL .framer-zf00xf,
+  .framer-QUWJL .framer-1bc3qm6 {
+    max-width: calc(100vw - 32px) !important;
+    width: calc(100vw - 32px) !important;
+  }
+
+  .framer-QUWJL .framer-zf00xf h1 {
+    font-size: 34px !important;
+    line-height: 1.15 !important;
+    overflow-wrap: anywhere;
+    white-space: normal !important;
+  }
+
+  .framer-QUWJL .framer-1bc3qm6 p {
+    font-size: 15px !important;
+    line-height: 1.45 !important;
+    overflow-wrap: anywhere;
+    white-space: normal !important;
+  }
+}

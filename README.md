@@ -47,7 +47,7 @@ FIX / WAIT / PARTIAL FIX
 ```
 TideForge/
 ├── apps/
-│   └── web/                    # Next.js frontend (placeholder → Lander)
+│   └── web/                    # Next.js app + preserved LandFree visual foundation
 ├── services/
 │   └── intelligence/           # Python / FastAPI intelligence service
 ├── packages/
@@ -151,7 +151,9 @@ See `docs/architecture/system-overview.md` for the full system architecture and 
 
 ## Frontend Design
 
-TideForge uses the **Originkit Lander** template as its fixed design foundation. The current `apps/web` is a minimal placeholder. Lander integration is the immediate next step after foundation stability. See `docs/decisions/ADR-002-lander-design-system.md`.
+TideForge uses **Originkit LandFree** as its fixed visual foundation. The official static
+export is preserved in `apps/web/public/landfree/`; operational product surfaces remain native
+Next.js code. See `docs/decisions/ADR-002-landfree-design-system.md`.
 
 ---
 

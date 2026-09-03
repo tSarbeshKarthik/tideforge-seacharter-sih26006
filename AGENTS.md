@@ -102,16 +102,18 @@ Forecasting Engine ──→ probabilistic freight distributions
 
 ## Frontend Design System
 
-**TideForge uses the Originkit "Lander" template as its fixed design foundation.**
+**TideForge uses Originkit LandFree as its fixed frontend design foundation.**
 
-- Do **not** casually replace, redesign, or bypass the Lander design system.
+- Preserve and extend LandFree's dark, high-contrast visual system; do not casually replace it.
+- Do not manually recreate LandFree while the official extracted source exists.
 - Do **not** introduce alternative UI frameworks or design systems without explicit team approval and an ADR.
-- Any component or page must be built within the Lander template structure once it is integrated.
-- The Lander integration is documented in `docs/decisions/ADR-002-lander-design-system.md`.
+- Keep generated/static visual code separate from intelligence architecture and business logic.
+- Implement operational product surfaces as maintainable native Next.js routes and components.
+- The static marketing foundation lives in `apps/web/public/landfree/`.
+- The current decision is documented in `docs/decisions/ADR-002-landfree-design-system.md`.
 
-> **Recovery Phase Note:** The `apps/web` directory currently contains a minimal Next.js placeholder.
-> The official Originkit Lander extraction is the **immediate next task** after foundation stability is confirmed.
-> See `docs/decisions/ADR-002-lander-design-system.md` for integration instructions.
+> **Architecture boundary:** LandFree controls visual language only. Forecasting, feasibility,
+> voyage, simulation, optimization, provenance, and decision architecture remain native systems.
 
 ---
 
@@ -180,9 +182,9 @@ npm run audit
 
 ## Recovery Phase Status
 
-**Phase A (current):** Foundation rebuild — repository structure, domain models, provenance framework, API skeleton, placeholder frontend.
+**Phase A (complete):** Foundation rebuild — repository structure, domain models, provenance framework, API skeleton, placeholder frontend.
 
-**Phase B (next):** Originkit Lander integration, port/route data ingestion with authoritative provenance.
+**Phase B (current):** Originkit LandFree visual-foundation integration. Port/route ingestion remains future work requiring authoritative provenance.
 
 **Phase C:** Freight forecasting engine (probabilistic, uncertainty-aware).
 
@@ -219,5 +221,5 @@ See `docs/domain/TF-RC01.md` for the prototype reference case (synthetic, coking
 
 ---
 
-*Last updated: Recovery Phase A rebuild — 2026-09-04*
+*Last updated: LandFree visual-foundation adoption — 2026-09-04*
 *Authoritative for all agents until superseded by a team ADR.*

@@ -20,8 +20,8 @@ The platform takes a structured **Procurement Requirement** as input and produce
 | Domain Models | ✅ Implemented | Phase A |
 | Provenance Framework | ✅ Implemented | Phase A |
 | API Skeleton (GET /health) | ✅ Implemented | Phase A |
-| Frontend Placeholder | ✅ Implemented | Phase A |
-| Originkit Lander Integration | ⏳ Next | Phase B |
+| Native Next.js Application Shell | ✅ Implemented | Phase A |
+| Originkit LandFree Visual Foundation | ✅ Integrated | Phase B |
 | Port Data Ingestion | ⏳ Planned | Phase B |
 | Freight Forecasting Engine | 🔴 Not implemented | Phase C |
 | Voyage Economics Engine | 🔴 Not implemented | Phase D |
@@ -31,7 +31,7 @@ The platform takes a structured **Procurement Requirement** as input and produce
 | FIX/WAIT/PARTIAL_FIX Decision | 🔴 Not implemented | Phase F |
 | Explainability Layer | 🔴 Not implemented | Phase F |
 | Decision Ledger | 🔴 Not implemented | Phase F |
-| Full UI (Lander + Dashboard) | 🔴 Not implemented | Phase G |
+| Native Operational UI | 🔴 Not implemented | Phase G |
 
 ---
 
@@ -174,8 +174,14 @@ FastAPI application exposing:
 
 Next.js App Router frontend.
 
-**Current state:** Minimal placeholder.
-**Target state:** Originkit Lander template with TideForge dashboard.
+**Current state:** LandFree static visual foundation integrated at `/landfree/index.html`, with
+the Next.js root redirecting to that entry point.
+**Visual foundation:** the preserved Originkit LandFree static export provides typography,
+spacing, accent palette, cards, spatial motifs, and motion principles.
+
+**Operational application:** maintainable native Next.js routes and components. Operational
+screens may reuse LandFree's visual language but must not depend on generated static HTML for
+business logic.
 
 ---
 
@@ -204,7 +210,7 @@ Next.js App Router frontend.
 ## Related Documents
 
 - [ADR-001: Prediction–Optimization Separation](../decisions/ADR-001-prediction-optimization-separation.md)
-- [ADR-002: Lander Design System](../decisions/ADR-002-lander-design-system.md)
+- [ADR-002: LandFree Design Foundation](../decisions/ADR-002-landfree-design-system.md)
 - [Data Provenance Policy](../data-provenance/policy.md)
 - [Reference Case TF-RC01](../domain/TF-RC01.md)
 
