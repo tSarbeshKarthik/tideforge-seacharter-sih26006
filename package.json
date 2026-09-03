@@ -1,0 +1,29 @@
+{
+  "name": "tideforge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TideForge — Intelligent Freight Forecasting & Vessel Chartering Decision Platform (SIH2026 / SIH26006)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/web",
+    "build": "npm run build --workspace=apps/web",
+    "lint": "npm run lint --workspace=apps/web",
+    "typecheck": "npm run typecheck --workspace=apps/web",
+    "format": "npm run format --workspace=apps/web",
+    "py:dev": "uvicorn services.intelligence.main:app --reload --host 0.0.0.0 --port 8000",
+    "py:lint": "cd services/intelligence && ruff check .",
+    "py:format": "cd services/intelligence && ruff format .",
+    "py:typecheck": "cd services/intelligence && mypy domain main.py",
+    "py:test": "cd services/intelligence && python -m pytest tests -v",
+    "verify": "npm run lint && npm run typecheck && npm run build && npm run py:lint && npm run py:typecheck && npm run py:test",
+    "audit": "npm audit --audit-level=moderate"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "devDependencies": {}
+}

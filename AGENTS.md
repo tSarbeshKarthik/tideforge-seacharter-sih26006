@@ -1,0 +1,223 @@
+# AGENTS.md — TideForge Repository Agent Rules
+
+> **This file is authoritative for all AI agents, automated systems, and contributors working on TideForge.**
+> Read this before taking any action on the codebase.
+
+---
+
+## Project Identity
+
+| Field | Value |
+|---|---|
+| **Project** | TideForge |
+| **Competition** | Smart India Hackathon 2026 (SIH2026) |
+| **Problem Statement** | SIH26006 |
+| **Sponsor Ministry** | Ministry of Steel, Government of India |
+| **Team** | TideForge |
+| **Goal** | National first-place solution with credible post-SIH commercialization |
+
+**Full problem statement:**
+Development of an Intelligent Freight Forecasting Model for Optimized Vessel Chartering and Bulk Cargo Procurement from overseas to the East Coast of India.
+
+---
+
+## Strategic Context
+
+TideForge builds an **uncertainty-aware freight procurement and vessel-chartering decision intelligence platform**. The target final decision output is:
+
+```
+FIX / WAIT / PARTIAL FIX
++ how much capacity
++ which vessel class
++ which port / berth
++ which contract structure
++ expected economics (cost / freight rate)
++ risk profile
++ structured justification
+```
+
+The platform serves Indian steel producers importing bulk commodities (coking coal, iron ore pellets, limestone) from overseas origins (primarily Australia, South Africa, Brazil) to East Coast Indian ports (Paradip, Visakhapatnam, Kamarajar/Ennore).
+
+**India-benefit relevance** that must be maintained:
+- Freight cost efficiency for Indian steel manufacturers
+- Supply chain resilience and continuity assurance
+- Foreign-exchange efficiency
+- Maritime and industrial competitiveness on the global stage
+
+---
+
+## Non-Negotiable Data Rules
+
+These rules are **absolute**. No agent may override them.
+
+| # | Rule |
+|---|---|
+| DR-1 | **Never invent real-world operational data.** |
+| DR-2 | **Never fabricate freight rates** (Baltic indices, port tariffs, charter party rates). |
+| DR-3 | **Never fabricate model accuracy metrics** (RMSE, MAPE, etc.). |
+| DR-4 | **Never fabricate savings or economic projections**. |
+| DR-5 | **Never fabricate citations** — if a source cannot be verified, leave the field unknown. |
+| DR-6 | **Synthetic data must always be explicitly labelled synthetic** in code, docs, and UI. |
+| DR-7 | **Government and port operational facts require authoritative provenance** (Ministry, AAI, VCTPL, etc.). |
+| DR-8 | **Unknown values must remain `null`/unknown** — never substitute a fake zero or placeholder number. |
+| DR-9 | **Quantitative decisions must come from quantitative engines**, not LLM intuition or text generation. |
+| DR-10 | **Prediction and optimization are separate systems** — the forecasting engine never decides; the optimizer never forecasts. |
+
+---
+
+## Architecture Rules
+
+### Separation of Concerns
+
+```
+Forecasting Engine ──→ probabilistic freight distributions
+                              │
+                              ▼
+                    Optimizer / Decision Engine ──→ FIX / WAIT / PARTIAL_FIX
+```
+
+- The forecasting engine produces **probability distributions** only.
+- The optimizer consumes those distributions and applies **stated risk preferences**.
+- They communicate through a **well-defined API boundary** (domain models).
+- No component may short-circuit this pipeline by returning a decision from a model input directly.
+
+### Determinism and Reproducibility
+
+- All pipelines must be deterministic given the same seed, data, and parameters.
+- Stochastic components (Monte Carlo, bootstrap) must accept and record a `random_seed`.
+- Pipeline runs must be logged to the Decision Ledger with enough information to reproduce.
+
+### Testing Requirements
+
+- Every intelligence component (forecasting, feasibility, voyage, optimization, decision) **must have tests**.
+- Tests must cover edge cases: boundary conditions, invalid inputs, extreme values.
+- Synthetic data used in tests must be clearly marked.
+- CI must pass before any merge to `main`.
+
+### Scope Discipline
+
+- Avoid unnecessary infrastructure; add only what the current phase requires.
+
+---
+
+## Frontend Design System
+
+**TideForge uses the Originkit "Lander" template as its fixed design foundation.**
+
+- Do **not** casually replace, redesign, or bypass the Lander design system.
+- Do **not** introduce alternative UI frameworks or design systems without explicit team approval and an ADR.
+- Any component or page must be built within the Lander template structure once it is integrated.
+- The Lander integration is documented in `docs/decisions/ADR-002-lander-design-system.md`.
+
+> **Recovery Phase Note:** The `apps/web` directory currently contains a minimal Next.js placeholder.
+> The official Originkit Lander extraction is the **immediate next task** after foundation stability is confirmed.
+> See `docs/decisions/ADR-002-lander-design-system.md` for integration instructions.
+
+---
+
+## Security Rules
+
+| Rule | Detail |
+|---|---|
+| No secrets in code | API keys, tokens, credentials must use environment variables only |
+| No secrets in git | Never commit `.env` files, PEM keys, or credential files |
+| Safe validation | All API inputs must be validated via Pydantic v2 models before processing |
+| No arbitrary exec | No `eval()`, `exec()`, `os.system()` on untrusted input |
+| No force push | Never `git push --force` to `main` — history is permanent |
+| Dependency audit | Run `npm audit` on any dependency change; address `moderate`+ findings |
+
+---
+
+## Git Rules
+
+- Branch from `main` for all feature work.
+- Commit message format: `type(scope): short description` (conventional commits).
+- Every successful build/recovery commit **must be pushed** to `origin` (GitHub).
+- No destructive git operations (`--force`, `--delete` on shared branches) without team consensus.
+- All commits must have a clear scope and rationale.
+
+**Remote:** `https://github.com/PSR2008/TideForge.git`
+
+---
+
+## Development Commands
+
+Run these from the repository root. All must pass before merging.
+
+```powershell
+# Install all dependencies
+npm install
+
+# Frontend development server
+npm run dev
+
+# Frontend lint
+npm run lint
+
+# Frontend type check
+npm run typecheck
+
+# Frontend production build
+npm run build
+
+# Python lint (Ruff)
+npm run py:lint
+
+# Python type check (mypy)
+npm run py:typecheck
+
+# Python tests (pytest)
+npm run py:test
+
+# Full verification (lint + typecheck + build + py checks)
+npm run verify
+
+# Dependency security audit
+npm run audit
+```
+
+---
+
+## Recovery Phase Status
+
+**Phase A (current):** Foundation rebuild — repository structure, domain models, provenance framework, API skeleton, placeholder frontend.
+
+**Phase B (next):** Originkit Lander integration, port/route data ingestion with authoritative provenance.
+
+**Phase C:** Freight forecasting engine (probabilistic, uncertainty-aware).
+
+**Phase D:** Voyage economics and berth feasibility engines.
+
+**Phase E:** Monte Carlo simulation and risk-aware portfolio optimization.
+
+**Phase F:** FIX/WAIT/PARTIAL_FIX decision engine and explainability layer.
+
+**Phase G:** Decision Ledger, full UI integration, SIH presentation preparation.
+
+---
+
+## Provenance Hierarchy
+
+When citing data sources, use these quality classes (from `packages/domain`):
+
+| Class | Meaning |
+|---|---|
+| `AUTHORITATIVE` | Official government source (MoS, VCTPL, VOPAK, Port Authority) |
+| `PUBLIC_THIRD_PARTY` | Reputable public source (Baltic Exchange, UNCTAD, World Bank) |
+| `LICENSED` | Commercially licensed data (Clarksons, Drewry, etc.) |
+| `ENTERPRISE` | Internal operational data from a partner enterprise |
+| `SYNTHETIC` | Generated / simulated data — always labelled |
+| `UNKNOWN` | Provenance not established — must not drive decisions |
+
+**Synthetic data must never reach production decision outputs.**
+
+---
+
+## Reference Case
+
+See `docs/domain/TF-RC01.md` for the prototype reference case (synthetic, coking coal procurement, Dalrymple Bay → East Coast India).
+
+---
+
+*Last updated: Recovery Phase A rebuild — 2026-09-04*
+*Authoritative for all agents until superseded by a team ADR.*

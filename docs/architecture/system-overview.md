@@ -1,0 +1,213 @@
+# TideForge System Architecture Overview
+
+> **SIH2026 · SIH26006 · Ministry of Steel**
+> *Recovery Phase A — Foundation*
+
+---
+
+## Executive Summary
+
+TideForge is an uncertainty-aware freight procurement and vessel-chartering decision intelligence platform for Indian steel manufacturers importing bulk commodities via ocean freight.
+
+The platform takes a structured **Procurement Requirement** as input and produces a structured **FIX / WAIT / PARTIAL_FIX decision** as output, with full quantitative justification, economics, and risk attribution.
+
+---
+
+## Implementation Status
+
+| Component | Status | Phase |
+|---|---|---|
+| Domain Models | ✅ Implemented | Phase A |
+| Provenance Framework | ✅ Implemented | Phase A |
+| API Skeleton (GET /health) | ✅ Implemented | Phase A |
+| Frontend Placeholder | ✅ Implemented | Phase A |
+| Originkit Lander Integration | ⏳ Next | Phase B |
+| Port Data Ingestion | ⏳ Planned | Phase B |
+| Freight Forecasting Engine | 🔴 Not implemented | Phase C |
+| Voyage Economics Engine | 🔴 Not implemented | Phase D |
+| Berth Feasibility Engine | 🔴 Not implemented | Phase D |
+| Monte Carlo Simulation | 🔴 Not implemented | Phase E |
+| Portfolio Optimization | 🔴 Not implemented | Phase E |
+| FIX/WAIT/PARTIAL_FIX Decision | 🔴 Not implemented | Phase F |
+| Explainability Layer | 🔴 Not implemented | Phase F |
+| Decision Ledger | 🔴 Not implemented | Phase F |
+| Full UI (Lander + Dashboard) | 🔴 Not implemented | Phase G |
+
+---
+
+## Architecture Diagram
+
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                    TideForge Decision Pipeline                   │
+└─────────────────────────────────────────────────────────────────┘
+
+  ┌──────────────────────────┐
+  │  Procurement Requirement │  ← Steel plant input
+  │  (commodity, volume,     │    (real-world or simulation)
+  │   laycan, risk profile)  │
+  └──────────┬───────────────┘
+             │
+             ▼
+  ┌──────────────────────────────────────────────────────────┐
+  │                   Data Intelligence Layer                 │
+  │  ┌─────────────────┐    ┌──────────────────────────────┐ │
+  │  │  Market Data    │    │  Port / Vessel / Route Data  │ │
+  │  │  (Baltic Idx,   │    │  (VCTPL, Port Authorities,   │ │
+  │  │  Broker rates,  │    │  IMO registry, DBCT)         │ │
+  │  │  Futures)       │    │                              │ │
+  │  │  [provenance]   │    │  [authoritative provenance]  │ │
+  │  └─────────────────┘    └──────────────────────────────┘ │
+  └──────────────────────────────────────────────────────────┘
+             │                              │
+             ▼                              ▼
+  ┌──────────────────┐         ┌────────────────────────────┐
+  │  FORECASTING     │         │  FEASIBILITY               │
+  │  ENGINE          │         │  ENGINE                    │
+  │                  │         │                            │
+  │  Probabilistic   │         │  Port / Berth / Vessel     │
+  │  freight rate    │         │  constraint checking       │
+  │  distributions   │         │  (draft, LOA, DWT)         │
+  │  (p10→p90)       │         │                            │
+  │  [Phase C]       │         │  [Phase D]                 │
+  └────────┬─────────┘         └──────────┬─────────────────┘
+           │                              │
+           ▼                              ▼
+  ┌────────────────────────────────────────────────────────────┐
+  │                  VOYAGE ECONOMICS ENGINE                    │
+  │           (fuel, port dues, canal, total freight)           │
+  │                        [Phase D]                            │
+  └──────────────────────────────┬─────────────────────────────┘
+                                 │
+                                 ▼
+  ┌────────────────────────────────────────────────────────────┐
+  │           COUNTERFACTUAL SCENARIO SIMULATION               │
+  │        Monte Carlo over freight & voyage distributions      │
+  │                        [Phase E]                            │
+  └──────────────────────────────┬─────────────────────────────┘
+                                 │
+                                 ▼
+  ┌────────────────────────────────────────────────────────────┐
+  │           RISK-AWARE PORTFOLIO OPTIMIZATION                │
+  │    Optimize charter portfolio given risk profile            │
+  │    Input: forecast distributions + feasibility + economics  │
+  │    Output: optimal volume allocation × contract structures  │
+  │                        [Phase E]                            │
+  └──────────────────────────────┬─────────────────────────────┘
+                                 │
+                                 ▼
+  ┌────────────────────────────────────────────────────────────┐
+  │                DECISION ENGINE                             │
+  │         FIX / WAIT / PARTIAL_FIX                           │
+  │         + recommended volume                               │
+  │         + vessel class                                     │
+  │         + port / berth                                     │
+  │         + contract structure                               │
+  │         + expected economics                               │
+  │         + risk attribution                                 │
+  │                        [Phase F]                            │
+  └──────────────────────────────┬─────────────────────────────┘
+                                 │
+                                 ▼
+  ┌────────────────────────────────────────────────────────────┐
+  │                EXPLAINABILITY LAYER                        │
+  │   Structured rationale from quantitative engine outputs    │
+  │   NOT generated by LLM                                    │
+  │                        [Phase F]                            │
+  └──────────────────────────────┬─────────────────────────────┘
+                                 │
+                                 ▼
+  ┌────────────────────────────────────────────────────────────┐
+  │                    DECISION LEDGER                         │
+  │   Immutable append-only audit log                          │
+  │   Links: Requirement → Decision → Actual Outcome           │
+  │   Enables model evaluation and continuous improvement      │
+  │                        [Phase F/G]                          │
+  └────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## Separation of Prediction and Optimization
+
+**This is a non-negotiable architectural constraint (see ADR-001).**
+
+```
+Forecasting Engine ──produces──→ ForecastDistribution (p10, p25, p50, p75, p90)
+                                          │
+                                          │  consumed by
+                                          ▼
+                            Optimization Engine ──produces──→ Charter Portfolio
+                                                                      │
+                                                                      │ consumed by
+                                                                      ▼
+                                                             Decision Engine ──→ FIX / WAIT
+```
+
+- The forecasting engine **knows nothing** about what the optimizer will do with its distributions.
+- The optimizer **knows nothing** about the internal workings of the forecasting engine.
+- They communicate only via `ForecastDistribution` domain objects.
+- This separation enables independent testing, validation, and evolution of each system.
+
+---
+
+## Service Boundaries
+
+### Intelligence Service (`services/intelligence/`)
+
+FastAPI application exposing:
+
+| Package | Responsibility | Status |
+|---|---|---|
+| `forecasting/` | Probabilistic freight forecasting | Phase C |
+| `feasibility/` | Port/berth/vessel constraint checking | Phase D |
+| `voyage/` | Voyage economics computation | Phase D |
+| `simulation/` | Monte Carlo scenario simulation | Phase E |
+| `optimization/` | Charter portfolio optimization | Phase E |
+| `decision/` | FIX/WAIT decision and explainability | Phase F |
+| `provenance/` | Data provenance registry | Phase B |
+| `ports/` | Port and berth data | Phase B |
+| `routes/` | Modelled maritime routes | Phase D |
+| `domain/` | Shared domain models | Phase A ✅ |
+
+### Web Application (`apps/web/`)
+
+Next.js App Router frontend.
+
+**Current state:** Minimal placeholder.
+**Target state:** Originkit Lander template with TideForge dashboard.
+
+---
+
+## Data Flow Principles
+
+1. **Provenance is first-class.** Every data point carries a `Provenance` record.
+2. **Synthetic data is clearly marked.** `is_synthetic=True` propagates through computations.
+3. **Unknown stays unknown.** Null facts are never replaced with fake zeroes.
+4. **Decisions require decision-safe data.** `provenance.is_decision_safe` gates final outputs.
+5. **Pipelines are deterministic.** Random seeds are recorded for reproducibility.
+
+---
+
+## Technology Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | Next.js 15 App Router, TypeScript strict, Tailwind CSS 4 |
+| Intelligence API | FastAPI, Pydantic v2, Python 3.12 |
+| Forecasting (planned) | To be determined in Phase C |
+| Optimization (planned) | To be determined in Phase E |
+| Data storage (planned) | To be determined in Phase B |
+
+---
+
+## Related Documents
+
+- [ADR-001: Prediction–Optimization Separation](../decisions/ADR-001-prediction-optimization-separation.md)
+- [ADR-002: Lander Design System](../decisions/ADR-002-lander-design-system.md)
+- [Data Provenance Policy](../data-provenance/policy.md)
+- [Reference Case TF-RC01](../domain/TF-RC01.md)
+
+---
+
+*Architecture last updated: Recovery Phase A — 2026-09-04*
