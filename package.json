@@ -19,8 +19,9 @@
     "py:dev": "uvicorn services.intelligence.main:app --reload --host 0.0.0.0 --port 8000",
     "py:lint": "cd services/intelligence && ruff check .",
     "py:format": "cd services/intelligence && ruff format .",
-    "py:typecheck": "cd services/intelligence && mypy domain main.py",
+    "py:typecheck": "cd services/intelligence && mypy domain ports feasibility scripts main.py",
     "py:test": "cd services/intelligence && python -m pytest tests -v",
+    "py:refresh:paradip": "cd services/intelligence && python -m scripts.refresh_paradip_reference",
     "verify": "npm run lint && npm run typecheck && npm run build && npm run py:lint && npm run py:typecheck && npm run py:test",
     "audit": "npm audit --audit-level=moderate"
   },

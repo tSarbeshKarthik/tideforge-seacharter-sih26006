@@ -4,7 +4,8 @@
 
 **SIH2026 · SIH26006 · Ministry of Steel**
 
-Recovery Phase A: Foundation skeleton.
+Recovery Phase B1: authoritative Paradip berth reference and deterministic
+vessel-to-berth feasibility.
 
 ### Setup
 
@@ -31,11 +32,11 @@ pytest tests/ -v
 |---|---|---|
 | `domain/` | ✅ Implemented | Pydantic domain models |
 | `forecasting/` | 🔴 Stub | Probabilistic freight forecasting (Phase C) |
-| `feasibility/` | 🔴 Stub | Port/berth/vessel feasibility (Phase D) |
+| `feasibility/` | ✅ B1 | Deterministic Paradip vessel/berth feasibility |
 | `voyage/` | 🔴 Stub | Voyage economics (Phase D) |
 | `simulation/` | 🔴 Stub | Monte Carlo simulation (Phase E) |
 | `optimization/` | 🔴 Stub | Portfolio optimization (Phase E) |
 | `decision/` | 🔴 Stub | FIX/WAIT/PARTIAL_FIX (Phase F) |
 | `provenance/` | 🔴 Stub | Provenance registry (Phase B) |
-| `ports/` | 🔴 Stub | Port data (Phase B) |
+| `ports/` | ✅ B1 | Authoritative PPA provider and safe snapshot refresh |
 | `routes/` | 🔴 Stub | Maritime routes (Phase D) |

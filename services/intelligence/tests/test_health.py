@@ -31,13 +31,13 @@ class TestHealthEndpoint:
 
     def test_health_phase(self, client: TestClient) -> None:
         data = client.get("/health").json()
-        assert data["phase"] == "recovery-phase-a"
+        assert data["phase"] == "recovery-phase-b1"
 
     def test_health_engines_not_implemented(self, client: TestClient) -> None:
         data = client.get("/health").json()
         engines = data["engines_implemented"]
         assert engines["forecasting"] is False
-        assert engines["feasibility"] is False
+        assert engines["feasibility"] is True
         assert engines["voyage"] is False
         assert engines["simulation"] is False
         assert engines["optimization"] is False

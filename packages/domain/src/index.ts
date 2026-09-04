@@ -49,6 +49,26 @@ export type CommodityType =
   | "LIMESTONE"
   | "DOLOMITE";
 
+export type HandlingClassification =
+  | "MECHANISED"
+  | "NON_MECHANISED"
+  | "PIPELINE"
+  | "MOBILE_CRANE"
+  | "UNKNOWN";
+
+export type BerthConditionCode =
+  | "HIGH_TIDE_BERTHING"
+  | "HIGH_TIDE_SAILING"
+  | "HIGH_TIDE_DRAFT_ALLOWANCE"
+  | "OPERATIONAL_RESTRICTION";
+
+export type FeasibilityCheckName =
+  | "COMMODITY"
+  | "LOA"
+  | "BEAM"
+  | "DRAFT"
+  | "OPERATIONAL_CONDITION";
+
 // ── Provenance ────────────────────────────────────────────────────────────────
 
 export interface Provenance {
@@ -96,6 +116,116 @@ export interface Port {
   max_dwt_tonnes: number | null;
   provenance: Provenance;
   notes: string | null;
+}
+
+export interface Vessel {
+  id: string;
+  imo_number: string | null;
+  name: string;
+  size_class: VesselSizeClass;
+  deadweight_tonnes: number | null;
+  loa_metres: number | null;
+  beam_metres: number | null;
+  draft_laden_metres: number | null;
+  speed_laden_knots: number | null;
+  fuel_consumption_mt_per_day: number | null;
+  flag_iso2: string | null;
+  provenance: Provenance;
+  notes: string | null;
+}
+
+export interface VesselInput {
+  id?: string;
+  imo_number?: string | null;
+  name: string;
+  size_class: VesselSizeClass;
+  deadweight_tonnes?: number | null;
+  loa_metres?: number | null;
+  beam_metres?: number | null;
+  draft_laden_metres?: number | null;
+  speed_laden_knots?: number | null;
+  fuel_consumption_mt_per_day?: number | null;
+  flag_iso2?: string | null;
+  provenance?: Provenance;
+  notes?: string | null;
+}
+
+export interface ReferenceSource {
+  source_title: string;
+  source_url: string;
+  document_title: string | null;
+  document_url: string | null;
+  source_updated_date: string | null;
+  retrieved_at: string;
+  content_sha256: string;
+  content_scope: string;
+  provenance: Provenance;
+}
+
+export interface BerthCondition {
+  code: BerthConditionCode;
+  source_text: string;
+  activation_above_draft_metres: number | null;
+  activation_at_or_above_draft_metres: number | null;
+  conditional_max_draft_metres: number | null;
+  always_requires_confirmation: boolean;
+}
+
+export interface BerthReference {
+  berth_id: string;
+  source_sequence: number;
+  source_berth_name: string;
+  canonical_name: string;
+  source_commodity: string;
+  normalized_commodities: CommodityType[];
+  max_loa_metres: number | null;
+  max_beam_metres: number | null;
+  max_draft_metres: number | null;
+  source_handling: string | null;
+  handling_classification: HandlingClassification;
+  source_remarks: string | null;
+  conditions: BerthCondition[];
+  provenance: Provenance;
+}
+
+export interface PortReferenceSnapshot {
+  schema_version: "1.0";
+  reference_id: string;
+  port_name: "Paradip Port Authority";
+  provider: string;
+  provider_version: string;
+  parser_version: string;
+  created_at: string;
+  record_count: number;
+  source: ReferenceSource;
+  related_sources: ReferenceSource[];
+  berths: BerthReference[];
+}
+
+export interface FeasibilityCheck {
+  check: FeasibilityCheckName;
+  status: FeasibilityStatus;
+  reason_code: string;
+  reason: string;
+  actual_value: number | string | null;
+  limit_value: number | string | null;
+}
+
+export interface VesselBerthFeasibilityRequest {
+  vessel: VesselInput;
+  commodity: CommodityType;
+  berth_id: string;
+  reference_id?: string | null;
+}
+
+export interface VesselBerthFeasibilityResult {
+  reference_id: string;
+  berth_id: string;
+  overall_status: FeasibilityStatus;
+  checks: FeasibilityCheck[];
+  conditions: BerthCondition[];
+  reasons: string[];
+  source_provenance: Provenance;
 }
 
 export interface ForecastDistribution {

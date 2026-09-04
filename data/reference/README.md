@@ -7,4 +7,5 @@ Rules:
 - Changes require a PR and provenance update
 - Do not place synthetic data here
 
-*(Empty — reference data population begins in Phase B)*
+Phase B1 adds the versioned Paradip berth snapshot under `ports/` and the
+machine-readable `source_registry.json`. No synthetic records are stored here.

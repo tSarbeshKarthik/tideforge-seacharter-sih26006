@@ -1,0 +1,865 @@
+{
+  "schema_version": "1.0",
+  "reference_id": "ppa-paradip-berths-2026-02-23-481d55d9dbd8",
+  "port_name": "Paradip Port Authority",
+  "provider": "ParadipPortAuthorityProvider",
+  "provider_version": "1.0.0",
+  "parser_version": "1.0.0",
+  "created_at": "2026-09-04T02:52:35.397332Z",
+  "record_count": 24,
+  "source": {
+    "source_title": "Berth Specifications",
+    "source_url": "https://paradipport.gov.in/berth-specifications/",
+    "document_title": null,
+    "document_url": null,
+    "source_updated_date": "2026-02-23",
+    "retrieved_at": "2026-09-04T02:52:35.397332Z",
+    "content_sha256": "481d55d9dbd8a9fd433ee20661f24cbf861c2b1bd1a6e4eff224acf0491576d6",
+    "content_scope": "normalized semantic berth-table content",
+    "provenance": {
+      "source_name": "Berth Specifications",
+      "source_url": "https://paradipport.gov.in/berth-specifications/",
+      "publisher": "Paradip Port Authority",
+      "retrieved_at": "2026-09-04T02:52:35.397332Z",
+      "effective_date": null,
+      "license_class": null,
+      "quality_class": "AUTHORITATIVE",
+      "is_synthetic": false,
+      "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+    }
+  },
+  "related_sources": [
+    {
+      "source_title": "Berthing Policy",
+      "source_url": "https://paradipport.gov.in/berthing-policy/",
+      "document_title": "Revised Berthing Policy for the FY 2026-27",
+      "document_url": "https://www.paradipport.gov.in/uploads/2026/08/Berthing-Policy_22052026.pdf",
+      "source_updated_date": "2026-08-14",
+      "retrieved_at": "2026-09-04T02:52:35.397332Z",
+      "content_sha256": "96257cd86c20adcaebf33c432ca0c343045111f46d4bc6350819e5efdb134b4b",
+      "content_scope": "normalized semantic current-policy listing",
+      "provenance": {
+        "source_name": "Berthing Policy",
+        "source_url": "https://paradipport.gov.in/berthing-policy/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Policy is retained as related provenance only. Its rules are not merged into berth dimensions or feasibility checks in Phase B1."
+      }
+    }
+  ],
+  "berths": [
+    {
+      "berth_id": "PPA-BERTH-01",
+      "source_sequence": 1,
+      "source_berth_name": "Berth No. 01(North Oil Jetty)",
+      "canonical_name": "North Oil Jetty",
+      "source_commodity": "POL",
+      "normalized_commodities": [],
+      "max_loa_metres": 260.0,
+      "max_beam_metres": 46.0,
+      "max_draft_metres": 13.5,
+      "source_handling": "POL",
+      "handling_classification": "UNKNOWN",
+      "source_remarks": "Minimum Permissible LOA = 148 Mtrs",
+      "conditions": [
+        {
+          "code": "OPERATIONAL_RESTRICTION",
+          "source_text": "Minimum Permissible LOA = 148 Mtrs",
+          "activation_above_draft_metres": null,
+          "activation_at_or_above_draft_metres": null,
+          "conditional_max_draft_metres": null,
+          "always_requires_confirmation": true
+        }
+      ],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-02",
+      "source_sequence": 2,
+      "source_berth_name": "Berth No. 02(New Iron Ore Berth)",
+      "canonical_name": "New Iron Ore Berth",
+      "source_commodity": "Iron Ore",
+      "normalized_commodities": [],
+      "max_loa_metres": 300.0,
+      "max_beam_metres": 46.0,
+      "max_draft_metres": 16.0,
+      "source_handling": "Mechanised",
+      "handling_classification": "MECHANISED",
+      "source_remarks": "Sailling of Vessels up to 16.00M. draft during High Tide.",
+      "conditions": [
+        {
+          "code": "HIGH_TIDE_SAILING",
+          "source_text": "Sailling of Vessels up to 16.00M. draft during High Tide.",
+          "activation_above_draft_metres": null,
+          "activation_at_or_above_draft_metres": 16.0,
+          "conditional_max_draft_metres": 16.0,
+          "always_requires_confirmation": false
+        }
+      ],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-03",
+      "source_sequence": 3,
+      "source_berth_name": "Berth No. 03(New Coal Import Berth)",
+      "canonical_name": "New Coal Import Berth",
+      "source_commodity": "Coking Coal",
+      "normalized_commodities": [
+        "COKING_COAL"
+      ],
+      "max_loa_metres": 300.0,
+      "max_beam_metres": 46.0,
+      "max_draft_metres": 16.0,
+      "source_handling": "Mechanised",
+      "handling_classification": "MECHANISED",
+      "source_remarks": "Berthing of Vessels up to 16M draft during High Tide",
+      "conditions": [
+        {
+          "code": "HIGH_TIDE_BERTHING",
+          "source_text": "Berthing of Vessels up to 16M draft during High Tide",
+          "activation_above_draft_metres": null,
+          "activation_at_or_above_draft_metres": 16.0,
+          "conditional_max_draft_metres": 16.0,
+          "always_requires_confirmation": false
+        }
+      ],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-04",
+      "source_sequence": 4,
+      "source_berth_name": "Berth No. 04(Iron Ore Berth)",
+      "canonical_name": "Iron Ore Berth",
+      "source_commodity": "Iron Ore",
+      "normalized_commodities": [],
+      "max_loa_metres": 230.0,
+      "max_beam_metres": 38.0,
+      "max_draft_metres": 13.0,
+      "source_handling": "Mechanised",
+      "handling_classification": "MECHANISED",
+      "source_remarks": "Max Freeboard 14.275M for loarding",
+      "conditions": [
+        {
+          "code": "OPERATIONAL_RESTRICTION",
+          "source_text": "Max Freeboard 14.275M for loarding",
+          "activation_above_draft_metres": null,
+          "activation_at_or_above_draft_metres": null,
+          "conditional_max_draft_metres": null,
+          "always_requires_confirmation": true
+        }
+      ],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-05",
+      "source_sequence": 5,
+      "source_berth_name": "Berth No. 05(Coal Berth - 01)",
+      "canonical_name": "Coal Berth - 01",
+      "source_commodity": "Thermal Coal",
+      "normalized_commodities": [
+        "THERMAL_COAL"
+      ],
+      "max_loa_metres": 300.0,
+      "max_beam_metres": 46.0,
+      "max_draft_metres": 14.5,
+      "source_handling": "Mechanised",
+      "handling_classification": "MECHANISED",
+      "source_remarks": "02(two) vessels of total LOA up to 520M. Draft upto 16.0M allowed during High tide",
+      "conditions": [
+        {
+          "code": "HIGH_TIDE_DRAFT_ALLOWANCE",
+          "source_text": "02(two) vessels of total LOA up to 520M. Draft upto 16.0M allowed during High tide",
+          "activation_above_draft_metres": 14.5,
+          "activation_at_or_above_draft_metres": null,
+          "conditional_max_draft_metres": 16.0,
+          "always_requires_confirmation": false
+        }
+      ],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-06",
+      "source_sequence": 6,
+      "source_berth_name": "Berth No. 06(Coal Berth - 02)",
+      "canonical_name": "Coal Berth - 02",
+      "source_commodity": "Thermal Coal",
+      "normalized_commodities": [
+        "THERMAL_COAL"
+      ],
+      "max_loa_metres": 300.0,
+      "max_beam_metres": 46.0,
+      "max_draft_metres": 14.5,
+      "source_handling": "Mechanised",
+      "handling_classification": "MECHANISED",
+      "source_remarks": "02(two) vessels of total LOA up to 520M. Draft upto 16.0M allowed during High tide",
+      "conditions": [
+        {
+          "code": "HIGH_TIDE_DRAFT_ALLOWANCE",
+          "source_text": "02(two) vessels of total LOA up to 520M. Draft upto 16.0M allowed during High tide",
+          "activation_above_draft_metres": 14.5,
+          "activation_at_or_above_draft_metres": null,
+          "conditional_max_draft_metres": 16.0,
+          "always_requires_confirmation": false
+        }
+      ],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-07",
+      "source_sequence": 7,
+      "source_berth_name": "Berth No. 07(East Quay - 03)",
+      "canonical_name": "East Quay - 03",
+      "source_commodity": "Thermal Coal",
+      "normalized_commodities": [
+        "THERMAL_COAL"
+      ],
+      "max_loa_metres": 300.0,
+      "max_beam_metres": 46.0,
+      "max_draft_metres": 14.5,
+      "source_handling": "Mechanised",
+      "handling_classification": "MECHANISED",
+      "source_remarks": "03 (Three) Vessels of total LOA upto 600M",
+      "conditions": [
+        {
+          "code": "OPERATIONAL_RESTRICTION",
+          "source_text": "03 (Three) Vessels of total LOA upto 600M",
+          "activation_above_draft_metres": null,
+          "activation_at_or_above_draft_metres": null,
+          "conditional_max_draft_metres": null,
+          "always_requires_confirmation": true
+        }
+      ],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-08",
+      "source_sequence": 8,
+      "source_berth_name": "Berth No. 08(East Quay - 02)",
+      "canonical_name": "East Quay - 02",
+      "source_commodity": "Thermal Coal",
+      "normalized_commodities": [
+        "THERMAL_COAL"
+      ],
+      "max_loa_metres": 300.0,
+      "max_beam_metres": 46.0,
+      "max_draft_metres": 14.5,
+      "source_handling": "Mechanised",
+      "handling_classification": "MECHANISED",
+      "source_remarks": "03 (Three) Vessels of total LOA upto 600M",
+      "conditions": [
+        {
+          "code": "OPERATIONAL_RESTRICTION",
+          "source_text": "03 (Three) Vessels of total LOA upto 600M",
+          "activation_above_draft_metres": null,
+          "activation_at_or_above_draft_metres": null,
+          "conditional_max_draft_metres": null,
+          "always_requires_confirmation": true
+        }
+      ],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-09",
+      "source_sequence": 9,
+      "source_berth_name": "Berth No. 09(East Quay - 01)",
+      "canonical_name": "East Quay - 01",
+      "source_commodity": "Thermal Coal",
+      "normalized_commodities": [
+        "THERMAL_COAL"
+      ],
+      "max_loa_metres": 230.0,
+      "max_beam_metres": 38.0,
+      "max_draft_metres": 12.5,
+      "source_handling": "Mechanised",
+      "handling_classification": "MECHANISED",
+      "source_remarks": "03 (Three) Vessels of total LOA upto 600M",
+      "conditions": [
+        {
+          "code": "OPERATIONAL_RESTRICTION",
+          "source_text": "03 (Three) Vessels of total LOA upto 600M",
+          "activation_above_draft_metres": null,
+          "activation_at_or_above_draft_metres": null,
+          "conditional_max_draft_metres": null,
+          "always_requires_confirmation": true
+        }
+      ],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-10",
+      "source_sequence": 10,
+      "source_berth_name": "Berth No. 10(South Quay)",
+      "canonical_name": "South Quay",
+      "source_commodity": "General Cargo(Dry Bulk Cargo)",
+      "normalized_commodities": [],
+      "max_loa_metres": 260.0,
+      "max_beam_metres": 46.0,
+      "max_draft_metres": 12.5,
+      "source_handling": "Harbour mobile Crane",
+      "handling_classification": "MOBILE_CRANE",
+      "source_remarks": null,
+      "conditions": [],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-11",
+      "source_sequence": 11,
+      "source_berth_name": "Berth No. 11(Central Quay - 01)",
+      "canonical_name": "Central Quay - 01",
+      "source_commodity": "General Cargo(Dry Bulk Cargo)",
+      "normalized_commodities": [],
+      "max_loa_metres": 300.0,
+      "max_beam_metres": 46.0,
+      "max_draft_metres": 14.5,
+      "source_handling": "Harbour mobile Crane",
+      "handling_classification": "MOBILE_CRANE",
+      "source_remarks": "03 (Three) vessels of total LOA Maximum 687M",
+      "conditions": [
+        {
+          "code": "OPERATIONAL_RESTRICTION",
+          "source_text": "03 (Three) vessels of total LOA Maximum 687M",
+          "activation_above_draft_metres": null,
+          "activation_at_or_above_draft_metres": null,
+          "conditional_max_draft_metres": null,
+          "always_requires_confirmation": true
+        }
+      ],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-12",
+      "source_sequence": 12,
+      "source_berth_name": "Berth No. 12(Central Quay - 02)",
+      "canonical_name": "Central Quay - 02",
+      "source_commodity": "General Cargo(Dry Bulk Cargo)",
+      "normalized_commodities": [],
+      "max_loa_metres": 230.0,
+      "max_beam_metres": 33.0,
+      "max_draft_metres": 14.5,
+      "source_handling": "Harbour mobile Crane",
+      "handling_classification": "MOBILE_CRANE",
+      "source_remarks": "03 (Three) vessels of total LOA Maximum 687M",
+      "conditions": [
+        {
+          "code": "OPERATIONAL_RESTRICTION",
+          "source_text": "03 (Three) vessels of total LOA Maximum 687M",
+          "activation_above_draft_metres": null,
+          "activation_at_or_above_draft_metres": null,
+          "conditional_max_draft_metres": null,
+          "always_requires_confirmation": true
+        }
+      ],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-13",
+      "source_sequence": 13,
+      "source_berth_name": "Berth No. 13(Central Quay - 03)",
+      "canonical_name": "Central Quay - 03",
+      "source_commodity": "IOP(Iron Ore Pillet)",
+      "normalized_commodities": [
+        "IRON_ORE_PELLETS"
+      ],
+      "max_loa_metres": 230.0,
+      "max_beam_metres": 33.0,
+      "max_draft_metres": 14.5,
+      "source_handling": "Mechanised",
+      "handling_classification": "MECHANISED",
+      "source_remarks": "03 (Three) vessels of total LOA Maximum 687M",
+      "conditions": [
+        {
+          "code": "OPERATIONAL_RESTRICTION",
+          "source_text": "03 (Three) vessels of total LOA Maximum 687M",
+          "activation_above_draft_metres": null,
+          "activation_at_or_above_draft_metres": null,
+          "conditional_max_draft_metres": null,
+          "always_requires_confirmation": true
+        }
+      ],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-14",
+      "source_sequence": 14,
+      "source_berth_name": "Berth No. 14(Multi-Purpose Berth)",
+      "canonical_name": "Multi-Purpose Berth",
+      "source_commodity": "General Cargo(Dry Bulk Cargo)",
+      "normalized_commodities": [],
+      "max_loa_metres": 230.0,
+      "max_beam_metres": 33.0,
+      "max_draft_metres": 14.5,
+      "source_handling": "Harbour Mobile Crane",
+      "handling_classification": "MOBILE_CRANE",
+      "source_remarks": null,
+      "conditions": [],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-15",
+      "source_sequence": 15,
+      "source_berth_name": "Berth No. 15(Fertilizer Berth - 02)",
+      "canonical_name": "Fertilizer Berth - 02",
+      "source_commodity": "Phosphates/Sulfur",
+      "normalized_commodities": [],
+      "max_loa_metres": 230.0,
+      "max_beam_metres": 33.0,
+      "max_draft_metres": 14.5,
+      "source_handling": "Mechanised",
+      "handling_classification": "MECHANISED",
+      "source_remarks": null,
+      "conditions": [],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-16",
+      "source_sequence": 16,
+      "source_berth_name": "Berth No. 16(Fertilizer Berth - 01)",
+      "canonical_name": "Fertilizer Berth - 01",
+      "source_commodity": "Phosphates/Sulfur",
+      "normalized_commodities": [],
+      "max_loa_metres": 230.0,
+      "max_beam_metres": 33.0,
+      "max_draft_metres": 14.5,
+      "source_handling": "Mechanised",
+      "handling_classification": "MECHANISED",
+      "source_remarks": null,
+      "conditions": [],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-17",
+      "source_sequence": 17,
+      "source_berth_name": "Berth No. 17(PICT)",
+      "canonical_name": "PICT",
+      "source_commodity": "Clean Cargo & Containers",
+      "normalized_commodities": [],
+      "max_loa_metres": 300.0,
+      "max_beam_metres": 46.0,
+      "max_draft_metres": 14.5,
+      "source_handling": "Harbour mobile Crane",
+      "handling_classification": "MOBILE_CRANE",
+      "source_remarks": "02(TWO) Vessels of total LOA up-to 420M",
+      "conditions": [
+        {
+          "code": "OPERATIONAL_RESTRICTION",
+          "source_text": "02(TWO) Vessels of total LOA up-to 420M",
+          "activation_above_draft_metres": null,
+          "activation_at_or_above_draft_metres": null,
+          "conditional_max_draft_metres": null,
+          "always_requires_confirmation": true
+        }
+      ],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-18",
+      "source_sequence": 18,
+      "source_berth_name": "Berth No. 18(South Oil Jetty)",
+      "canonical_name": "South Oil Jetty",
+      "source_commodity": "POL",
+      "normalized_commodities": [],
+      "max_loa_metres": 260.0,
+      "max_beam_metres": 46.0,
+      "max_draft_metres": 14.0,
+      "source_handling": "Pipe Line(POL)",
+      "handling_classification": "PIPELINE",
+      "source_remarks": "Minimum Permissible LOA = 148 M.( Vessels of LOA beween 120M to 148M is not permissible)",
+      "conditions": [
+        {
+          "code": "OPERATIONAL_RESTRICTION",
+          "source_text": "Minimum Permissible LOA = 148 M.( Vessels of LOA beween 120M to 148M is not permissible)",
+          "activation_above_draft_metres": null,
+          "activation_at_or_above_draft_metres": null,
+          "conditional_max_draft_metres": null,
+          "always_requires_confirmation": true
+        }
+      ],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-19",
+      "source_sequence": 19,
+      "source_berth_name": "SPM Terminal - 1",
+      "canonical_name": "SPM Terminal - 1",
+      "source_commodity": "Crude Oil",
+      "normalized_commodities": [],
+      "max_loa_metres": 370.0,
+      "max_beam_metres": 65.0,
+      "max_draft_metres": 21.0,
+      "source_handling": "Pipe Line(Crude Oil)",
+      "handling_classification": "PIPELINE",
+      "source_remarks": "Max.DWT = 3,20,000 MT Min.DWT = 80,000 MT BERTHING IN DAY TIME ONLY",
+      "conditions": [
+        {
+          "code": "OPERATIONAL_RESTRICTION",
+          "source_text": "Max.DWT = 3,20,000 MT Min.DWT = 80,000 MT BERTHING IN DAY TIME ONLY",
+          "activation_above_draft_metres": null,
+          "activation_at_or_above_draft_metres": null,
+          "conditional_max_draft_metres": null,
+          "always_requires_confirmation": true
+        }
+      ],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-20",
+      "source_sequence": 20,
+      "source_berth_name": "SPM Terminal - 2",
+      "canonical_name": "SPM Terminal - 2",
+      "source_commodity": "Crude Oil",
+      "normalized_commodities": [],
+      "max_loa_metres": 370.0,
+      "max_beam_metres": 65.0,
+      "max_draft_metres": 23.0,
+      "source_handling": "Pipe Line(Crude Oil)",
+      "handling_classification": "PIPELINE",
+      "source_remarks": "Max.DWT = 3,20,000 MT Min.DWT = 80,000 MT BERTHING IN DAY TIME ONLY",
+      "conditions": [
+        {
+          "code": "OPERATIONAL_RESTRICTION",
+          "source_text": "Max.DWT = 3,20,000 MT Min.DWT = 80,000 MT BERTHING IN DAY TIME ONLY",
+          "activation_above_draft_metres": null,
+          "activation_at_or_above_draft_metres": null,
+          "conditional_max_draft_metres": null,
+          "always_requires_confirmation": true
+        }
+      ],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-21",
+      "source_sequence": 21,
+      "source_berth_name": "SPM Terminal - 3",
+      "canonical_name": "SPM Terminal - 3",
+      "source_commodity": "Crude Oil",
+      "normalized_commodities": [],
+      "max_loa_metres": 370.0,
+      "max_beam_metres": 65.0,
+      "max_draft_metres": 23.0,
+      "source_handling": "Pipe Line(Crude Oil)",
+      "handling_classification": "PIPELINE",
+      "source_remarks": "Max.DWT = 3,20,000 MT Min.DWT = 80,000 MT BERTHING IN DAY TIME ONLY",
+      "conditions": [
+        {
+          "code": "OPERATIONAL_RESTRICTION",
+          "source_text": "Max.DWT = 3,20,000 MT Min.DWT = 80,000 MT BERTHING IN DAY TIME ONLY",
+          "activation_above_draft_metres": null,
+          "activation_at_or_above_draft_metres": null,
+          "conditional_max_draft_metres": null,
+          "always_requires_confirmation": true
+        }
+      ],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-22",
+      "source_sequence": 22,
+      "source_berth_name": "North Quay-02",
+      "canonical_name": "North Quay-02",
+      "source_commodity": "General Cargo(Dry Bulk Cargo)",
+      "normalized_commodities": [],
+      "max_loa_metres": 130.0,
+      "max_beam_metres": 22.0,
+      "max_draft_metres": 7.5,
+      "source_handling": "Non-Mechanised",
+      "handling_classification": "NON_MECHANISED",
+      "source_remarks": "Atleat 100M must be vacant towards North end of CQ3 or MPB for berthing of vessels more than 110M LOA at NQ-2(except for vessels up to 125M LOA with twin-screw and Bow-thruster operational, berthing at NQ-2.)",
+      "conditions": [
+        {
+          "code": "OPERATIONAL_RESTRICTION",
+          "source_text": "Atleat 100M must be vacant towards North end of CQ3 or MPB for berthing of vessels more than 110M LOA at NQ-2(except for vessels up to 125M LOA with twin-screw and Bow-thruster operational, berthing at NQ-2.)",
+          "activation_above_draft_metres": null,
+          "activation_at_or_above_draft_metres": null,
+          "conditional_max_draft_metres": null,
+          "always_requires_confirmation": true
+        }
+      ],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-23",
+      "source_sequence": 23,
+      "source_berth_name": "North Quay - 03",
+      "canonical_name": "North Quay - 03",
+      "source_commodity": "General Cargo(Dry Bulk Cargo)",
+      "normalized_commodities": [],
+      "max_loa_metres": 170.0,
+      "max_beam_metres": 33.0,
+      "max_draft_metres": 6.0,
+      "source_handling": "Non-Mechanised",
+      "handling_classification": "NON_MECHANISED",
+      "source_remarks": null,
+      "conditions": [],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    },
+    {
+      "berth_id": "PPA-BERTH-24",
+      "source_sequence": 24,
+      "source_berth_name": "RO-RO Jetty Berth(Stern Door)",
+      "canonical_name": "RO-RO Jetty Berth(Stern Door)",
+      "source_commodity": "Project Cargo",
+      "normalized_commodities": [],
+      "max_loa_metres": 90.0,
+      "max_beam_metres": 20.0,
+      "max_draft_metres": 5.0,
+      "source_handling": "Non-Mechanised",
+      "handling_classification": "NON_MECHANISED",
+      "source_remarks": "Berth length - 50Mtrs.",
+      "conditions": [
+        {
+          "code": "OPERATIONAL_RESTRICTION",
+          "source_text": "Berth length - 50Mtrs.",
+          "activation_above_draft_metres": null,
+          "activation_at_or_above_draft_metres": null,
+          "conditional_max_draft_metres": null,
+          "always_requires_confirmation": true
+        }
+      ],
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+      }
+    }
+  ]
+}

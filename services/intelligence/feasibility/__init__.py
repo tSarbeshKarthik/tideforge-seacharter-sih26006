@@ -1,2 +1,5 @@
-"""Port/berth feasibility package — not yet implemented (Recovery Phase A)."""
-# Phase D: berth feasibility engine (draft, LOA, DWT constraints)
+"""Deterministic feasibility engines."""
+
+from feasibility.vessel_berth import ReferenceSelectionError, assess_vessel_berth
+
+__all__ = ["ReferenceSelectionError", "assess_vessel_berth"]

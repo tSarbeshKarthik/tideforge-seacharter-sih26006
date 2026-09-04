@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "sources": [
+    {
+      "source_id": "ppa-berth-specifications",
+      "publisher": "Paradip Port Authority",
+      "source_title": "Berth Specifications",
+      "source_url": "https://paradipport.gov.in/berth-specifications/",
+      "source_updated_date": "2026-02-23",
+      "effective_date": null,
+      "retrieved_at": "2026-09-04T02:52:35.397332Z",
+      "quality_class": "AUTHORITATIVE",
+      "is_synthetic": false,
+      "content_sha256": "481d55d9dbd8a9fd433ee20661f24cbf861c2b1bd1a6e4eff224acf0491576d6",
+      "reference_artifact": "data/reference/ports/paradip.json",
+      "notes": "The source update date is not treated as an operational effective date."
+    },
+    {
+      "source_id": "ppa-berthing-policy-fy-2026-27-revised",
+      "publisher": "Paradip Port Authority",
+      "source_title": "Berthing Policy",
+      "source_url": "https://paradipport.gov.in/berthing-policy/",
+      "document_title": "Revised Berthing Policy for the FY 2026-27",
+      "document_url": "https://www.paradipport.gov.in/uploads/2026/08/Berthing-Policy_22052026.pdf",
+      "source_updated_date": "2026-08-14",
+      "effective_date": null,
+      "retrieved_at": "2026-09-04T02:52:35.397332Z",
+      "quality_class": "AUTHORITATIVE",
+      "is_synthetic": false,
+      "content_sha256": "96257cd86c20adcaebf33c432ca0c343045111f46d4bc6350819e5efdb134b4b",
+      "reference_artifact": "data/reference/ports/paradip.json",
+      "notes": "Related provenance only; Phase B1 does not merge policy-document rules into berth dimensions."
+    }
+  ]
+}
