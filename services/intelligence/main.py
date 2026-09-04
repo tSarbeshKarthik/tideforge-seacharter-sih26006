@@ -2,7 +2,7 @@
 TideForge Intelligence Service — FastAPI Application
 SIH2026 · SIH26006 · Ministry of Steel
 
-Recovery Phase B3: authoritative Indian-port references and deterministic feasibility.
+Recovery Phase C1: freight forecasting contracts and historical-data readiness.
 """
 
 from __future__ import annotations
@@ -13,6 +13,7 @@ from fastapi import APIRouter, FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
+from domain.freight_forecasting import DatasetReadinessReport, FreightDatasetRegistry
 from domain.port_operations import (
     AuthoritativePortBerthFeasibilityRequest,
     AuthoritativePortBerthFeasibilityResult,
@@ -35,6 +36,11 @@ from feasibility import (
     assess_dbct_vessel_compatibility,
     assess_vessel_berth,
 )
+from forecasting import (
+    DatasetRegistryError,
+    load_freight_dataset_registry,
+    readiness_for_dataset,
+)
 from ports import (
     SnapshotRefreshError,
     load_dbct_snapshot,
@@ -47,7 +53,7 @@ app = FastAPI(
     description=(
         "SIH2026 · SIH26006 · Ministry of Steel. "
         "Intelligent freight forecasting and vessel chartering decision service. "
-        "Recovery Phase B3 — authoritative Indian-port berth feasibility."
+        "Recovery Phase C1 — freight data contracts and readiness; no forecast engine."
     ),
     version="0.1.0",
     docs_url="/docs",
@@ -92,7 +98,7 @@ async def health() -> HealthResponse:
         status="ok",
         service="tideforge-intelligence",
         version="0.1.0",
-        phase="recovery-phase-b3",
+        phase="recovery-phase-c1",
         timestamp=datetime.now(UTC).isoformat(),
         engines_implemented={
             "forecasting": False,
@@ -118,6 +124,7 @@ _decision_router = APIRouter(prefix="/decision", tags=["Decision"])
 _provenance_router = APIRouter(prefix="/provenance", tags=["Provenance"])
 _ports_router = APIRouter(prefix="/ports", tags=["Ports"])
 _routes_router = APIRouter(prefix="/routes", tags=["Routes"])
+_freight_router = APIRouter(prefix="/freight", tags=["Freight data"])
 
 
 def _installed_paradip_snapshot() -> PortReferenceSnapshot:
@@ -156,6 +163,41 @@ def _installed_authoritative_port_snapshot(port_id: str) -> AuthoritativePortSna
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Validated authoritative port reference snapshot is unavailable.",
         ) from exc
+
+
+def _installed_freight_dataset_registry() -> FreightDatasetRegistry:
+    try:
+        return load_freight_dataset_registry()
+    except DatasetRegistryError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Validated freight dataset metadata registry is unavailable.",
+        ) from exc
+
+
+@_freight_router.get(
+    "/datasets",
+    response_model=FreightDatasetRegistry,
+    summary="List imported freight dataset metadata and readiness",
+)
+async def freight_datasets() -> FreightDatasetRegistry:
+    """Return metadata only; raw enterprise or licensed observations are never exposed."""
+    return _installed_freight_dataset_registry()
+
+
+@_freight_router.get(
+    "/datasets/{dataset_id}/readiness",
+    response_model=DatasetReadinessReport,
+    summary="Get one imported freight dataset readiness report",
+)
+async def freight_dataset_readiness(dataset_id: str) -> DatasetReadinessReport:
+    report = readiness_for_dataset(_installed_freight_dataset_registry(), dataset_id)
+    if report is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Unknown freight dataset identifier: {dataset_id}",
+        )
+    return report
 
 
 @_ports_router.get(
@@ -258,3 +300,4 @@ app.include_router(_provenance_router)
 app.include_router(_ports_router, prefix="/v1")
 app.include_router(_terminals_router, prefix="/v1")
 app.include_router(_routes_router)
+app.include_router(_freight_router, prefix="/v1")

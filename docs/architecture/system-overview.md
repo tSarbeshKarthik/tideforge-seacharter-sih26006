@@ -159,7 +159,7 @@ FastAPI application exposing:
 
 | Package | Responsibility | Status |
 |---|---|---|
-| `forecasting/` | Probabilistic freight forecasting | Phase C |
+| `forecasting/` | Data contracts/readiness implemented; probabilistic model not implemented | Phase C1 |
 | `feasibility/` | Port/berth/vessel constraint checking | Phase D |
 | `voyage/` | Voyage economics computation | Phase D |
 | `simulation/` | Monte Carlo scenario simulation | Phase E |

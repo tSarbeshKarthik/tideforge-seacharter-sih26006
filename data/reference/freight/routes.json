@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0",
+  "routes": [
+    {
+      "schema_version": "1.0",
+      "route_id": "TF-ROUTE-QLD-PARADIP-COKING-COAL",
+      "name": "Queensland, Australia to Paradip, India / coking coal",
+      "definition_type": "INTERNAL_REFERENCE",
+      "origin": {
+        "location_id": "REGION-QUEENSLAND",
+        "name": "Queensland",
+        "location_type": "REGION",
+        "country_iso2": "AU"
+      },
+      "destination": {
+        "location_id": "PORT-PARADIP",
+        "name": "Paradip",
+        "location_type": "PORT",
+        "country_iso2": "IN"
+      },
+      "commodities": ["COKING_COAL"],
+      "vessel_classes": [],
+      "is_commercial_benchmark": false,
+      "benchmark_provider": null,
+      "notes": "TideForge internal reference route only; not a Baltic or other commercial benchmark identifier.",
+      "provenance": null
+    }
+  ]
+}

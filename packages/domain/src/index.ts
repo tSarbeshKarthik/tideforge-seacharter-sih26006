@@ -522,3 +522,243 @@ export interface ForecastDistribution {
   model_rmse_usd_per_mt: number | null;
   provenance: Provenance;
 }
+
+// Phase C1 freight forecasting and historical-data readiness contracts.
+// These types do not imply that a forecast engine is implemented.
+
+export type FreightMeasureType =
+  | "VOYAGE_RATE_USD_PER_TONNE"
+  | "TIMECHARTER_USD_PER_DAY"
+  | "FIXTURE_RATE_USD_PER_TONNE"
+  | "MARKET_INDEX";
+
+export type FreightUnit = "USD_PER_METRIC_TONNE" | "USD_PER_DAY" | "INDEX_POINTS";
+export type RouteDefinitionType = "INTERNAL_REFERENCE" | "EXTERNAL_BENCHMARK";
+export type LocationType = "PORT" | "REGION" | "COUNTRY";
+export type FreightProviderCategory = "ENTERPRISE" | "LICENSED" | "RESEARCH" | "SYNTHETIC";
+export type DatasetQualityStatus =
+  | "UNASSESSED"
+  | "VALIDATED"
+  | "VALIDATED_WITH_WARNINGS"
+  | "REJECTED";
+export type LicenceStatus = "VERIFIED" | "RESTRICTED" | "UNKNOWN";
+export type DatasetReadinessStatus = "READY" | "READY_WITH_WARNINGS" | "NOT_READY";
+export type DataQualityFlag =
+  | "SOURCE_REVISED"
+  | "ESTIMATED_VALUE"
+  | "PARTIAL_RECORD"
+  | "TARGET_LEAKAGE_RISK";
+export type EvaluationMode = "CHRONOLOGICAL_HOLDOUT" | "ROLLING_WALK_FORWARD";
+
+export interface FreightLocationReference {
+  location_id: string;
+  name: string;
+  location_type: LocationType;
+  country_iso2: string | null;
+}
+
+export interface FreightRoute {
+  schema_version: "1.0";
+  route_id: string;
+  name: string;
+  definition_type: RouteDefinitionType;
+  origin: FreightLocationReference;
+  destination: FreightLocationReference;
+  commodities: CommodityType[];
+  vessel_classes: VesselSizeClass[];
+  is_commercial_benchmark: boolean;
+  benchmark_provider: string | null;
+  notes: string | null;
+  provenance: Provenance | null;
+}
+
+export interface FreightRouteRegistry {
+  schema_version: "1.0";
+  routes: FreightRoute[];
+}
+
+export interface FreightMarketObservation {
+  observation_id: string;
+  observed_at: string;
+  observation_date: string;
+  measure_type: FreightMeasureType;
+  value: number;
+  unit: FreightUnit;
+  currency: Currency | null;
+  route_id: string;
+  vessel_class: VesselSizeClass | null;
+  vessel_imo_number: string | null;
+  vessel_name: string | null;
+  commodity: CommodityType | null;
+  parcel_tonnage: number | null;
+  origin_location_id: string | null;
+  destination_location_id: string | null;
+  fixture_date: string | null;
+  laycan_start: string | null;
+  laycan_end: string | null;
+  provenance: Provenance;
+  is_synthetic: boolean;
+  quality_flags: DataQualityFlag[];
+  notes: string | null;
+}
+
+export interface FreightDatasetManifest {
+  schema_version: "1.0";
+  dataset_id: string;
+  dataset_version: string;
+  title: string;
+  provider_category: FreightProviderCategory;
+  provider_name: string;
+  licence_class: string | null;
+  licence_status: LicenceStatus;
+  source_reference: string | null;
+  imported_at: string;
+  observation_period_start: string | null;
+  observation_period_end: string | null;
+  observation_count: number;
+  measure_types: FreightMeasureType[];
+  route_coverage: string[];
+  vessel_class_coverage: VesselSizeClass[];
+  is_synthetic: boolean;
+  content_sha256: string;
+  quality_status: DatasetQualityStatus;
+  known_limitations: string[];
+  provenance: Provenance;
+}
+
+export interface DatasetVersionReference {
+  dataset_id: string;
+  dataset_version: string;
+  content_sha256: string;
+}
+
+export interface ExternalExplanatoryFeature {
+  feature_id: string;
+  value: number | string | boolean;
+  observed_at: string;
+  available_at: string;
+  source_version: string;
+  provenance: Provenance;
+}
+
+export interface ForecastHorizon {
+  target_timestamps: string[];
+}
+
+export interface FreightForecastRequest {
+  contract_version: "1.0";
+  target_measure: FreightMeasureType;
+  target_unit: FreightUnit;
+  target_currency: Currency | null;
+  route: FreightRoute;
+  vessel_class: VesselSizeClass;
+  as_of: string;
+  horizon: ForecastHorizon;
+  historical_observations: FreightMarketObservation[];
+  dataset_versions: DatasetVersionReference[];
+  feature_set_version: string;
+  external_features: ExternalExplanatoryFeature[];
+  allow_synthetic_data: boolean;
+  allow_mixed_real_and_synthetic: boolean;
+}
+
+export interface TrainingWindowMetadata {
+  start: string;
+  end: string;
+  training_cutoff: string;
+}
+
+export interface CalibrationMetadata {
+  evaluation_id: string;
+  assessed_at: string;
+  out_of_sample_observations: number;
+  pinball_loss: number | null;
+  interval_coverage: number | null;
+  notes: string | null;
+}
+
+export interface FreightForecastDistribution {
+  forecast_contract_version: "1.0";
+  forecast_id: string;
+  generated_at: string;
+  as_of: string;
+  target_timestamp: string;
+  target_measure: FreightMeasureType;
+  unit: FreightUnit;
+  currency: Currency | null;
+  route_id: string;
+  vessel_class: VesselSizeClass;
+  p10: number;
+  p25: number;
+  p50: number;
+  p75: number;
+  p90: number;
+  model_id: string;
+  model_version: string;
+  feature_set_version: string;
+  dataset_versions: DatasetVersionReference[];
+  training_window: TrainingWindowMetadata;
+  calibration: CalibrationMetadata | null;
+}
+
+export interface FreightForecastBatch {
+  requested_target_timestamps: string[];
+  distributions: FreightForecastDistribution[];
+}
+
+export interface TimeSeriesWindow {
+  start: string;
+  end: string;
+}
+
+export interface TimeSeriesSplitContract {
+  evaluation_mode: EvaluationMode;
+  train: TimeSeriesWindow;
+  validation: TimeSeriesWindow;
+  test: TimeSeriesWindow;
+  random_split: false;
+  walk_forward_step_days: number | null;
+  feature_availability_policy: "AS_OF_PREDICTION_TIME";
+}
+
+export interface DatasetReadinessConfiguration {
+  minimum_temporal_coverage_days: number;
+  maximum_gap_days: number | null;
+  require_single_measure_type: boolean;
+  allow_mixed_real_and_synthetic: boolean;
+}
+
+export interface ObservationCoverageReport {
+  observation_count: number;
+  period_start: string | null;
+  period_end: string | null;
+  temporal_coverage_days: number | null;
+  maximum_observed_gap_days: number | null;
+}
+
+export interface DatasetReadinessReport {
+  dataset_id: string;
+  dataset_version: string;
+  status: DatasetReadinessStatus;
+  observation_coverage: ObservationCoverageReport;
+  route_coverage: string[];
+  vessel_class_coverage: VesselSizeClass[];
+  measure_types: FreightMeasureType[];
+  missingness_counts: Record<string, number>;
+  provenance_quality: ProvenanceQuality;
+  licence_status: LicenceStatus;
+  synthetic_observation_percentage: number;
+  critical_errors: string[];
+  warnings: string[];
+  configuration: DatasetReadinessConfiguration;
+}
+
+export interface DatasetRegistryEntry {
+  manifest: FreightDatasetManifest;
+  readiness: DatasetReadinessReport;
+}
+
+export interface FreightDatasetRegistry {
+  schema_version: "1.0";
+  entries: DatasetRegistryEntry[];
+}

@@ -4,8 +4,9 @@
 
 **SIH2026 · SIH26006 · Ministry of Steel**
 
-Recovery Phase B1: authoritative Paradip berth reference and deterministic
-vessel-to-berth feasibility.
+Recovery Phase C1: production-grade freight observation/forecast contracts,
+dataset lineage/readiness, and the existing authoritative port feasibility.
+No forecasting model is trained or served.
 
 ### Setup
 
@@ -31,12 +32,12 @@ pytest tests/ -v
 | Package | Status | Description |
 |---|---|---|
 | `domain/` | ✅ Implemented | Pydantic domain models |
-| `forecasting/` | 🔴 Stub | Probabilistic freight forecasting (Phase C) |
-| `feasibility/` | ✅ B1 | Deterministic Paradip vessel/berth feasibility |
+| `forecasting/` | 🟡 C1 contracts | Data providers, readiness, chronology, and forecast boundary; no model |
+| `feasibility/` | ✅ B3 | Deterministic Paradip and Visakhapatnam vessel/berth feasibility |
 | `voyage/` | 🔴 Stub | Voyage economics (Phase D) |
 | `simulation/` | 🔴 Stub | Monte Carlo simulation (Phase E) |
 | `optimization/` | 🔴 Stub | Portfolio optimization (Phase E) |
 | `decision/` | 🔴 Stub | FIX/WAIT/PARTIAL_FIX (Phase F) |
-| `provenance/` | 🔴 Stub | Provenance registry (Phase B) |
-| `ports/` | ✅ B1 | Authoritative PPA provider and safe snapshot refresh |
-| `routes/` | 🔴 Stub | Maritime routes (Phase D) |
+| `provenance/` | ✅ Foundation | Source provenance and dataset lineage contracts |
+| `ports/` | ✅ B3 | Authoritative PPA, VPA, and DBCT providers with safe refresh |
+| `routes/` | 🟡 C1 identity | Freight route identity only; no maritime routing |

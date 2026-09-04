@@ -63,6 +63,19 @@ These rules are **absolute**. No agent may override them.
 | DR-9 | **Quantitative decisions must come from quantitative engines**, not LLM intuition or text generation. |
 | DR-10 | **Prediction and optimization are separate systems** — the forecasting engine never decides; the optimizer never forecasts. |
 
+### Forecast Evidence Integrity
+
+- No model accuracy may be reported without a completed, reproducible,
+  out-of-sample backtest.
+- Never fabricate MAE, MAPE, RMSE, quantile loss, interval coverage, confidence,
+  or calibration claims.
+- Synthetic backtests must be labelled synthetic and must never be presented as
+  real-market performance.
+- Freight measures and units must not be mixed or silently converted. Any future
+  conversion requires a versioned methodology and explicit lineage.
+- Freight forecasting evaluation must use chronological or walk-forward splits;
+  random train/test splitting is prohibited.
+
 ---
 
 ## Architecture Rules
@@ -184,9 +197,11 @@ npm run audit
 
 **Phase A (complete):** Foundation rebuild — repository structure, domain models, provenance framework, API skeleton, placeholder frontend.
 
-**Phase B (current):** Originkit LandFree visual-foundation integration. Port/route ingestion remains future work requiring authoritative provenance.
+**Phase B (complete):** LandFree foundation plus authoritative Paradip,
+Visakhapatnam, and DBCT/Hay Point reference ingestion and feasibility.
 
-**Phase C:** Freight forecasting engine (probabilistic, uncertainty-aware).
+**Phase C (current):** Freight data contracts, readiness, and future probabilistic
+forecasting. Phase C1 contains no trained forecasting engine.
 
 **Phase D:** Voyage economics and berth feasibility engines.
 
