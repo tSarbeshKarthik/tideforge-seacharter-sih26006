@@ -2,7 +2,7 @@
 TideForge Intelligence Service — FastAPI Application
 SIH2026 · SIH26006 · Ministry of Steel
 
-Recovery Phase B2: authoritative India-corridor references and deterministic feasibility.
+Recovery Phase B3: authoritative Indian-port references and deterministic feasibility.
 """
 
 from __future__ import annotations
@@ -13,6 +13,11 @@ from fastapi import APIRouter, FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
+from domain.port_operations import (
+    AuthoritativePortBerthFeasibilityRequest,
+    AuthoritativePortBerthFeasibilityResult,
+    AuthoritativePortSnapshot,
+)
 from domain.port_reference import (
     PortReferenceSnapshot,
     VesselBerthFeasibilityRequest,
@@ -26,17 +31,23 @@ from domain.terminal_reference import (
 )
 from feasibility import (
     ReferenceSelectionError,
+    assess_authoritative_port_berth,
     assess_dbct_vessel_compatibility,
     assess_vessel_berth,
 )
-from ports import SnapshotRefreshError, load_dbct_snapshot, load_snapshot
+from ports import (
+    SnapshotRefreshError,
+    load_dbct_snapshot,
+    load_snapshot,
+    load_visakhapatnam_snapshot,
+)
 
 app = FastAPI(
     title="TideForge Intelligence API",
     description=(
         "SIH2026 · SIH26006 · Ministry of Steel. "
         "Intelligent freight forecasting and vessel chartering decision service. "
-        "Recovery Phase B2 — authoritative India-corridor port and terminal foundations."
+        "Recovery Phase B3 — authoritative Indian-port berth feasibility."
     ),
     version="0.1.0",
     docs_url="/docs",
@@ -81,7 +92,7 @@ async def health() -> HealthResponse:
         status="ok",
         service="tideforge-intelligence",
         version="0.1.0",
-        phase="recovery-phase-b2",
+        phase="recovery-phase-b3",
         timestamp=datetime.now(UTC).isoformat(),
         engines_implemented={
             "forecasting": False,
@@ -129,6 +140,24 @@ def _installed_dbct_snapshot() -> DbctTerminalReferenceSnapshot:
         ) from exc
 
 
+def _installed_authoritative_port_snapshot(port_id: str) -> AuthoritativePortSnapshot:
+    """Load a configured port snapshot through a reusable registry boundary."""
+    loaders = {"PORT-VISAKHAPATNAM": load_visakhapatnam_snapshot}
+    loader = loaders.get(port_id)
+    if loader is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Unknown authoritative port identifier: {port_id}",
+        )
+    try:
+        return loader()
+    except SnapshotRefreshError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Validated authoritative port reference snapshot is unavailable.",
+        ) from exc
+
+
 @_ports_router.get(
     "/paradip/berths",
     response_model=PortReferenceSnapshot,
@@ -137,6 +166,16 @@ def _installed_dbct_snapshot() -> DbctTerminalReferenceSnapshot:
 async def paradip_berths() -> PortReferenceSnapshot:
     """Return the last-known-valid repository snapshot; never fetch live HTML."""
     return _installed_paradip_snapshot()
+
+
+@_ports_router.get(
+    "/visakhapatnam/berths",
+    response_model=AuthoritativePortSnapshot,
+    summary="Get the installed authoritative Visakhapatnam berth snapshot",
+)
+async def visakhapatnam_berths() -> AuthoritativePortSnapshot:
+    """Return the last-known-valid snapshot; never fetch live sources."""
+    return _installed_authoritative_port_snapshot("PORT-VISAKHAPATNAM")
 
 
 @_feasibility_router.post(
@@ -151,6 +190,22 @@ async def vessel_berth_feasibility(
     snapshot = _installed_paradip_snapshot()
     try:
         return assess_vessel_berth(request, snapshot)
+    except ReferenceSelectionError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+
+
+@_feasibility_router.post(
+    "/port-berth",
+    response_model=AuthoritativePortBerthFeasibilityResult,
+    summary="Assess a vessel against a layered authoritative port berth",
+)
+async def authoritative_port_berth_feasibility(
+    request: AuthoritativePortBerthFeasibilityRequest,
+) -> AuthoritativePortBerthFeasibilityResult:
+    """Evaluate current-over-static physical and contextual constraints."""
+    snapshot = _installed_authoritative_port_snapshot(request.port_id)
+    try:
+        return assess_authoritative_port_berth(request, snapshot)
     except ReferenceSelectionError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
 

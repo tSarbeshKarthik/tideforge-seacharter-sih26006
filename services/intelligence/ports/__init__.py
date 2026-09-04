@@ -23,6 +23,15 @@ from ports.providers import (
     normalize_commodity,
     normalize_handling,
 )
+from ports.visakhapatnam import (
+    DEFAULT_VISAKHAPATNAM_SNAPSHOT_PATH,
+    VPA_BERTHS_URL,
+    VPA_BUSINESS_URL,
+    VPA_COKING_EVIDENCE_URL,
+    VPA_MARINE_RESTRICTIONS_URL,
+    VisakhapatnamPortAuthorityProvider,
+    load_visakhapatnam_snapshot,
+)
 
 __all__ = [
     "DBCT_HISTORY_URL",
@@ -31,17 +40,24 @@ __all__ = [
     "DBCT_SHIPPING_DOCUMENTS_URL",
     "DEFAULT_DBCT_SNAPSHOT_PATH",
     "DEFAULT_SNAPSHOT_PATH",
+    "DEFAULT_VISAKHAPATNAM_SNAPSHOT_PATH",
     "PPA_BERTH_SOURCE_URL",
     "PPA_POLICY_SOURCE_URL",
     "QUEENSLAND_HAY_POINT_CATALOG_URL",
+    "VPA_BERTHS_URL",
+    "VPA_BUSINESS_URL",
+    "VPA_COKING_EVIDENCE_URL",
+    "VPA_MARINE_RESTRICTIONS_URL",
     "DbctTerminalDataProvider",
     "ParadipPortAuthorityProvider",
     "PortDataProvider",
     "PortSourceError",
     "SnapshotRefreshError",
     "SourceDriftError",
+    "VisakhapatnamPortAuthorityProvider",
     "load_dbct_snapshot",
     "load_snapshot",
+    "load_visakhapatnam_snapshot",
     "normalize_commodity",
     "normalize_handling",
 ]

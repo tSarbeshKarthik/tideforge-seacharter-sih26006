@@ -6,7 +6,7 @@
 >
 > **Status:** Development and testing reference only
 >
-> **Updated:** Recovery Phase B2 — 2026-09-04
+> **Updated:** Recovery Phase B3 — 2026-09-04
 
 ## Synthetic demand warning
 
@@ -58,11 +58,13 @@ Australian port-analytics product.
 
 - **Paradip, Odisha:** an authoritative PPA berth snapshot and conservative
   vessel/berth feasibility engine are installed.
-- **Visakhapatnam, Andhra Pradesh:** operational reference data remains unknown
-  until a later authoritative ingestion phase.
+- **Visakhapatnam, Andhra Pradesh:** the installed authoritative VPA snapshot
+  contains 26 static berth entries plus a current Marine restriction overlay.
+  VGCB has direct official programme evidence for coking-coal handling;
+  feasibility remains contextual on tide, pilotage, and OB-I state.
 
 No maritime distance, route, freight rate, voyage economics, or destination
-choice is calculated in Phase B2.
+choice is calculated in Phase B3.
 
 ## Synthetic procurement object
 
@@ -90,7 +92,7 @@ ProcurementRequirement(
 | DBCT admissible LOA, beam, DWT, and draft rules | Definitive vessel acceptance |
 | Applicable tide and under-keel-clearance rules | Definitive draft assessment |
 | Shiploader-to-berth assignment and expected productivity | Later handling economics |
-| Visakhapatnam authoritative berth data | Destination feasibility |
+| Current VPA confirmation of tide, pilotage, and adjacent OB-I state | Final operational acceptance at VGCB |
 | Licensed/authorized freight-market data | Future probabilistic forecasting |
 
 ## Decision-support disclaimer

@@ -7,6 +7,7 @@ import html
 import json
 import os
 import re
+import ssl
 import tempfile
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
@@ -15,6 +16,8 @@ from pathlib import Path
 from typing import Protocol
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
+
+import certifi
 
 from domain.enums import CommodityType, ProvenanceQuality
 from domain.port_reference import (
@@ -172,9 +175,7 @@ def _parse_positive_number(value: str, field: str, sequence: int) -> float | Non
     if not normalized:
         return None
     if re.fullmatch(r"\d+(?:\.\d+)?", normalized) is None:
-        raise SourceDriftError(
-            f"Record {sequence} has an invalid {field} dimension: {value!r}."
-        )
+        raise SourceDriftError(f"Record {sequence} has an invalid {field} dimension: {value!r}.")
     parsed = float(normalized)
     if parsed <= 0:
         raise SourceDriftError(f"Record {sequence} has a non-positive {field} dimension.")
@@ -213,14 +214,14 @@ def _canonical_name(source_name: str) -> str:
     return clean_text(match.group(1)) if match is not None else source_name
 
 
-def fetch_official_text(
+def _fetch_official_content(
     url: str,
     *,
     allowed_hosts: frozenset[str],
     allowed_media_types: frozenset[str],
     maximum_bytes: int = 5_000_000,
-) -> str:
-    """Retrieve bounded text from an allow-listed official HTTPS host."""
+) -> tuple[bytes, str]:
+    """Retrieve bounded content from an allow-listed official HTTPS host."""
     parsed = urlparse(url)
     if parsed.scheme != "https" or parsed.hostname not in allowed_hosts:
         raise PortSourceError("Provider refused a non-official source URL.")
@@ -232,15 +233,13 @@ def fetch_official_text(
             "Connection": "close",
         },
     )
+    tls_context = ssl.create_default_context(cafile=certifi.where())
     last_error: OSError | None = None
     for _attempt in range(3):
         try:
-            with urlopen(request, timeout=30) as response:  # noqa: S310
+            with urlopen(request, timeout=30, context=tls_context) as response:  # noqa: S310
                 response_url = urlparse(response.geturl())
-                if (
-                    response_url.scheme != "https"
-                    or response_url.hostname not in allowed_hosts
-                ):
+                if response_url.scheme != "https" or response_url.hostname not in allowed_hosts:
                     raise PortSourceError(
                         "Official source redirected outside its allow-listed HTTPS host."
                     )
@@ -261,6 +260,40 @@ def fetch_official_text(
         )
     if content_type not in allowed_media_types:
         raise PortSourceError(f"Official source returned unexpected media type {content_type}.")
+    return payload, charset
+
+
+def fetch_official_bytes(
+    url: str,
+    *,
+    allowed_hosts: frozenset[str],
+    allowed_media_types: frozenset[str],
+    maximum_bytes: int = 5_000_000,
+) -> bytes:
+    """Retrieve bounded binary content from an allow-listed official HTTPS host."""
+    payload, _charset = _fetch_official_content(
+        url,
+        allowed_hosts=allowed_hosts,
+        allowed_media_types=allowed_media_types,
+        maximum_bytes=maximum_bytes,
+    )
+    return payload
+
+
+def fetch_official_text(
+    url: str,
+    *,
+    allowed_hosts: frozenset[str],
+    allowed_media_types: frozenset[str],
+    maximum_bytes: int = 5_000_000,
+) -> str:
+    """Retrieve bounded text from an allow-listed official HTTPS host."""
+    payload, charset = _fetch_official_content(
+        url,
+        allowed_hosts=allowed_hosts,
+        allowed_media_types=allowed_media_types,
+        maximum_bytes=maximum_bytes,
+    )
     try:
         return payload.decode(charset)
     except (LookupError, UnicodeDecodeError) as exc:
@@ -486,9 +519,8 @@ class ParadipPortAuthorityProvider:
             (
                 row
                 for row in rows
-                if "Revised Berthing Policy for the FY 2026-27" in clean_text(
-                    re.sub(r"<[^>]+>", " ", row)
-                )
+                if "Revised Berthing Policy for the FY 2026-27"
+                in clean_text(re.sub(r"<[^>]+>", " ", row))
             ),
             None,
         )

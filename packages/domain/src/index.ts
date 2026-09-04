@@ -68,7 +68,27 @@ export type FeasibilityCheckName =
   | "BEAM"
   | "DRAFT"
   | "DESIGN_VESSEL_TONNAGE"
-  | "OPERATIONAL_CONDITION";
+  | "OPERATIONAL_CONDITION"
+  | "DWT_REFERENCE"
+  | "TIDE"
+  | "PILOTAGE"
+  | "ADJACENT_BERTH";
+
+export type PortSourceLayer =
+  | "STATIC_BERTH_REFERENCE"
+  | "CURRENT_OPERATIONAL_RESTRICTION"
+  | "OPERATIONAL_CARGO_EVIDENCE"
+  | "PORT_IDENTITY_REFERENCE";
+
+export type OperationalConditionType =
+  | "TIDE_REQUIREMENT"
+  | "TWO_PILOTS"
+  | "NIGHT_TWO_PILOTS"
+  | "ADJACENT_BERTH_CLEARANCE"
+  | "ADJACENT_CAPESIZE_LOA"
+  | "CASE_BY_CASE_HIGHER_DRAFT";
+
+export type MovementPeriod = "DAY" | "NIGHT";
 
 export type ReferencePointSemantic = "PORT_REFERENCE_POINT" | "TERMINAL_REFERENCE_POINT";
 
@@ -236,6 +256,138 @@ export interface VesselBerthFeasibilityResult {
   overall_status: FeasibilityStatus;
   checks: FeasibilityCheck[];
   conditions: BerthCondition[];
+  reasons: string[];
+  source_provenance: Provenance;
+}
+
+export interface AuthoritativePortIdentityReference {
+  port_id: string;
+  canonical_name: string;
+  authority_name: string;
+  region: string;
+  country_iso2: string;
+  reference_point: GeographicReferencePoint | null;
+  provenance: Provenance;
+}
+
+export interface BerthLimitReference {
+  max_loa_metres: number | null;
+  max_beam_metres: number | null;
+  max_draft_metres: number | null;
+  reference_dwt_tonnes: number | null;
+  is_hard_max_dwt: boolean;
+  tide_requirement_metres: number | null;
+  source_loa_text: string | null;
+  source_beam_text: string | null;
+  source_draft_text: string | null;
+  source_dwt_text: string | null;
+}
+
+export interface AuthoritativeBerthReference {
+  berth_id: string;
+  source_sequence: number;
+  source_berth_name: string;
+  canonical_name: string;
+  harbour_group: string;
+  source_cargo: string;
+  normalized_commodities: CommodityType[];
+  source_equipment: string | null;
+  handling_classification: HandlingClassification;
+  static_limits: BerthLimitReference;
+  source_remarks: string | null;
+  provenance: Provenance;
+}
+
+export interface OperationalCondition {
+  condition_id: string;
+  condition_type: OperationalConditionType;
+  source_text: string;
+  adjacent_berth_code: string | null;
+  minimum_clearance_metres: number | null;
+  capesize_adjacent_max_loa_metres: number | null;
+  loa_trigger_above_metres: number | null;
+  beam_trigger_above_metres: number | null;
+  dwt_trigger_above_tonnes: number | null;
+  movement_period: MovementPeriod | null;
+  always_requires_authority_confirmation: boolean;
+  provenance: Provenance;
+}
+
+export interface OperationalRestrictionOverlay {
+  overlay_id: string;
+  berth_id: string;
+  source_berth_name: string;
+  source_layer: "CURRENT_OPERATIONAL_RESTRICTION";
+  current_limits: BerthLimitReference;
+  conditions: OperationalCondition[];
+  provenance: Provenance;
+}
+
+export interface PortCargoEvidence {
+  evidence_id: string;
+  berth_id: string;
+  source_cargo_term: string;
+  normalized_commodity: CommodityType;
+  source_context: string;
+  source_layer: "OPERATIONAL_CARGO_EVIDENCE";
+  provenance: Provenance;
+}
+
+export interface AuthoritativePortSnapshot {
+  schema_version: "2.0";
+  reference_id: string;
+  provider: string;
+  provider_version: string;
+  parser_version: string;
+  created_at: string;
+  record_count: number;
+  port: AuthoritativePortIdentityReference;
+  static_source: ReferenceSource;
+  related_sources: ReferenceSource[];
+  berths: AuthoritativeBerthReference[];
+  operational_overlays: OperationalRestrictionOverlay[];
+  cargo_evidence: PortCargoEvidence[];
+}
+
+export interface AdjacentBerthContext {
+  berth_code: string;
+  occupied: boolean;
+  vessel_loa_metres?: number | null;
+  vessel_size_class?: VesselSizeClass | null;
+  clearance_metres?: number | null;
+}
+
+export interface BerthOperationalContext {
+  movement_period?: MovementPeriod | null;
+  tide_requirement_confirmed?: boolean | null;
+  two_pilots_confirmed?: boolean | null;
+  adjacent_berths?: AdjacentBerthContext[];
+}
+
+export interface AuthoritativePortBerthFeasibilityRequest {
+  port_id: string;
+  berth_id: string;
+  vessel: VesselInput;
+  commodity: CommodityType;
+  operational_context?: BerthOperationalContext;
+  reference_id?: string | null;
+}
+
+export interface AppliedConstraintSource {
+  field: string;
+  value: number;
+  source_layer: PortSourceLayer;
+  source_title: string;
+}
+
+export interface AuthoritativePortBerthFeasibilityResult {
+  reference_id: string;
+  port_id: string;
+  berth_id: string;
+  overall_status: FeasibilityStatus;
+  checks: FeasibilityCheck[];
+  conditions: OperationalCondition[];
+  applied_constraints: AppliedConstraintSource[];
   reasons: string[];
   source_provenance: Provenance;
 }
