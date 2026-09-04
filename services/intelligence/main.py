@@ -2,7 +2,7 @@
 TideForge Intelligence Service — FastAPI Application
 SIH2026 · SIH26006 · Ministry of Steel
 
-Recovery Phase C1: freight forecasting contracts and historical-data readiness.
+Recovery Phase D1: transparent deterministic voyage economics.
 """
 
 from __future__ import annotations
@@ -30,6 +30,7 @@ from domain.terminal_reference import (
     DbctVesselCompatibilityResult,
     PortIdentityReference,
 )
+from domain.voyage_economics import VoyageEconomicsRequest, VoyageEconomicsResult
 from feasibility import (
     ReferenceSelectionError,
     assess_authoritative_port_berth,
@@ -47,13 +48,14 @@ from ports import (
     load_snapshot,
     load_visakhapatnam_snapshot,
 )
+from voyage import calculate_voyage_economics
 
 app = FastAPI(
     title="TideForge Intelligence API",
     description=(
         "SIH2026 · SIH26006 · Ministry of Steel. "
         "Intelligent freight forecasting and vessel chartering decision service. "
-        "Recovery Phase C1 — freight data contracts and readiness; no forecast engine."
+        "Recovery Phase D1 — transparent voyage economics; no forecast engine."
     ),
     version="0.1.0",
     docs_url="/docs",
@@ -98,12 +100,12 @@ async def health() -> HealthResponse:
         status="ok",
         service="tideforge-intelligence",
         version="0.1.0",
-        phase="recovery-phase-c1",
+        phase="recovery-phase-d1",
         timestamp=datetime.now(UTC).isoformat(),
         engines_implemented={
             "forecasting": False,
             "feasibility": True,
-            "voyage": False,
+            "voyage": True,
             "simulation": False,
             "optimization": False,
             "decision": False,
@@ -125,6 +127,16 @@ _provenance_router = APIRouter(prefix="/provenance", tags=["Provenance"])
 _ports_router = APIRouter(prefix="/ports", tags=["Ports"])
 _routes_router = APIRouter(prefix="/routes", tags=["Routes"])
 _freight_router = APIRouter(prefix="/freight", tags=["Freight data"])
+
+
+@_voyage_router.post(
+    "/economics",
+    response_model=VoyageEconomicsResult,
+    summary="Calculate transparent implied voyage economic cost",
+)
+async def voyage_economics(request: VoyageEconomicsRequest) -> VoyageEconomicsResult:
+    """Calculate supplied voyage inputs without market-price or route-data lookup."""
+    return calculate_voyage_economics(request)
 
 
 def _installed_paradip_snapshot() -> PortReferenceSnapshot:
@@ -292,7 +304,7 @@ async def dbct_vessel_compatibility(
 
 app.include_router(_forecasting_router)
 app.include_router(_feasibility_router, prefix="/v1")
-app.include_router(_voyage_router)
+app.include_router(_voyage_router, prefix="/v1")
 app.include_router(_simulation_router)
 app.include_router(_optimization_router)
 app.include_router(_decision_router)

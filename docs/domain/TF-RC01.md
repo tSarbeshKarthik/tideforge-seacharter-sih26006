@@ -6,7 +6,7 @@
 >
 > **Status:** Development and testing reference only
 >
-> **Updated:** Recovery Phase B3 — 2026-09-04
+> **Updated:** Recovery Phase D1 — 2026-09-04
 
 ## Synthetic demand warning
 
@@ -63,8 +63,10 @@ Australian port-analytics product.
   VGCB has direct official programme evidence for coking-coal handling;
   feasibility remains contextual on tide, pilotage, and OB-I state.
 
-No maritime distance, route, freight rate, voyage economics, or destination
-choice is calculated in Phase B3.
+Phase D1 can accept an explicitly supplied, provenance-aware voyage for
+deterministic economics. No maritime distance, vessel consumption, bunker
+price, port tariff, freight rate, or completed TF-RC01 economics is installed or
+invented, and no destination choice is made.
 
 ## Synthetic procurement object
 

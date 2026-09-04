@@ -1,2 +1,5 @@
-"""Voyage economics package — not yet implemented (Recovery Phase A)."""
-# Phase D: voyage economics (fuel, port dues, canal transit, total freight)
+"""Transparent deterministic voyage-economics engine."""
+
+from voyage.economics import calculate_voyage_economics
+
+__all__ = ["calculate_voyage_economics"]

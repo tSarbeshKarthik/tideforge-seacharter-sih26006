@@ -19,7 +19,7 @@
     "py:dev": "uvicorn services.intelligence.main:app --reload --host 0.0.0.0 --port 8000",
     "py:lint": "cd services/intelligence && ruff check .",
     "py:format": "cd services/intelligence && ruff format .",
-    "py:typecheck": "cd services/intelligence && mypy domain ports feasibility forecasting scripts main.py",
+    "py:typecheck": "cd services/intelligence && mypy domain ports feasibility forecasting routes voyage scripts main.py",
     "py:test": "cd services/intelligence && python -m pytest tests -v",
     "py:refresh:paradip": "cd services/intelligence && python -m scripts.refresh_paradip_reference",
     "py:refresh:dbct": "cd services/intelligence && python -m scripts.refresh_dbct_reference",

@@ -762,3 +762,305 @@ export interface FreightDatasetRegistry {
   schema_version: "1.0";
   entries: DatasetRegistryEntry[];
 }
+
+// Phase D1 deterministic voyage-economics API contracts. Decimal values are
+// serialized as strings in responses so monetary and physical precision survives JSON.
+
+export type DecimalInput = string | number;
+export type DecimalOutput = string;
+export type DistanceBasis =
+  | "MARITIME_ROUTE"
+  | "MARITIME_ROUTE_APPROXIMATION"
+  | "GEODESIC_APPROXIMATION";
+export type FuelType = "VLSFO" | "MGO_MDO" | "OTHER";
+export type FuelOperatingMode =
+  | "BALLAST_SAILING"
+  | "LADEN_SAILING"
+  | "PORT_IDLE"
+  | "PORT_WORKING";
+export type FuelActivity =
+  | "BALLAST_SEA"
+  | "LADEN_SEA"
+  | "LOADING"
+  | "DISCHARGING"
+  | "LOADING_WAIT"
+  | "DISCHARGE_WAIT"
+  | "OTHER_PORT_WAIT";
+export type VoyageCharterStructure =
+  | "VOYAGE_CHARTER"
+  | "TIME_CHARTER"
+  | "CONTRACT_OF_AFFREIGHTMENT"
+  | "UNKNOWN";
+export type HireDaysMethod =
+  | "EXPLICIT_CONTRACT_PERIOD"
+  | "DERIVED_TOTAL_VOYAGE"
+  | "DERIVED_EXCLUDING_BALLAST";
+export type CostSectionType =
+  | "ORIGIN_PORT"
+  | "DESTINATION_PORT"
+  | "TRANSIT"
+  | "COMMERCIAL_ADJUSTMENTS"
+  | "OTHER";
+export type CostCoverageStatus = "COMPLETE" | "PARTIAL" | "UNKNOWN";
+export type CostDirection = "CHARGE" | "CREDIT";
+export type EconomicsCompletenessStatus = "COMPLETE" | "PARTIAL" | "UNRESOLVED";
+export type AssumptionClass =
+  | "AUTHORITATIVE"
+  | "OBSERVED"
+  | "USER_SUPPLIED"
+  | "MODEL_ESTIMATED"
+  | "SCENARIO"
+  | "SYNTHETIC"
+  | "UNKNOWN";
+export type DeliveredTonnageBasis = "PARCEL_TONNAGE" | "EXPLICIT_DELIVERED_TONNAGE";
+export type TimelineComponent =
+  | "BALLAST_SEA"
+  | "LADEN_SEA"
+  | "LOADING"
+  | "DISCHARGE"
+  | "LOADING_WAIT"
+  | "DISCHARGE_WAIT"
+  | "OTHER_PORT_WAIT"
+  | "TOTAL_VOYAGE";
+export type CostCategory =
+  | "HIRE"
+  | "BALLAST_BUNKER"
+  | "LADEN_BUNKER"
+  | "PORT_WORKING_BUNKER"
+  | "WAITING_BUNKER"
+  | "PORT_DUES"
+  | "BERTH_CHARGES"
+  | "PILOTAGE"
+  | "TOWAGE"
+  | "AGENCY"
+  | "STEVEDORING"
+  | "OTHER_PORT_COST"
+  | "CANAL_TRANSIT"
+  | "DEMURRAGE"
+  | "DESPATCH"
+  | "OTHER_EXPLICIT_COST";
+
+export interface VoyageLocation {
+  location_id: string;
+  name: string;
+  port_id: string | null;
+  terminal_id: string | null;
+  berth_id: string | null;
+}
+
+export interface EconomicsAssumption {
+  assumption_id: string;
+  label: string;
+  classification: AssumptionClass;
+  value_description: string;
+  provenance: Provenance;
+  notes: string | null;
+}
+
+export interface SeaDistanceInput {
+  nautical_miles: DecimalInput;
+  basis: DistanceBasis;
+  input_reference: string;
+  provenance: Provenance;
+}
+
+export interface VesselSpeedInput {
+  knots: DecimalInput;
+  input_reference: string;
+  provenance: Provenance;
+}
+
+export interface SeaLegInput {
+  distance: SeaDistanceInput;
+  speed: VesselSpeedInput;
+}
+
+export interface HandlingRateInput {
+  metric_tonnes_per_hour: DecimalInput;
+  input_reference: string;
+  provenance: Provenance;
+}
+
+export interface ExplicitDurationInput {
+  hours: DecimalInput;
+  input_reference: string;
+  provenance: Provenance;
+}
+
+export interface FuelConsumptionRateInput {
+  operating_mode: FuelOperatingMode;
+  fuel_type: FuelType;
+  other_fuel_name: string | null;
+  metric_tonnes_per_day: DecimalInput;
+  input_reference: string;
+  provenance: Provenance;
+}
+
+export interface FuelConsumptionProfileInput {
+  rates: FuelConsumptionRateInput[];
+  is_complete_for_vessel: boolean;
+}
+
+export interface BunkerPriceInput {
+  fuel_type: FuelType;
+  other_fuel_name: string | null;
+  amount_per_metric_tonne: DecimalInput;
+  currency: Currency;
+  unit: "CURRENCY_PER_METRIC_TONNE";
+  as_of: string;
+  input_reference: string;
+  provenance: Provenance;
+}
+
+export interface TimeCharterHireInput {
+  amount_per_day: DecimalInput;
+  currency: Currency;
+  unit: "CURRENCY_PER_DAY";
+  days_method: HireDaysMethod;
+  explicit_applicable_days: DecimalInput | null;
+  ballast_positioning_included: boolean;
+  input_reference: string;
+  provenance: Provenance;
+}
+
+export interface CoaVoyageContextInput {
+  agreement_reference: string;
+  voyage_reference: string;
+  input_reference: string;
+  provenance: Provenance;
+  notes: string | null;
+}
+
+export interface ExplicitCostInput {
+  cost_id: string;
+  category: CostCategory;
+  description: string;
+  amount: DecimalInput;
+  currency: Currency;
+  direction: CostDirection;
+  calculation_method: string;
+  input_references: string[];
+  provenance: Provenance;
+}
+
+export interface CostSectionInput {
+  section_type: CostSectionType;
+  coverage_status: CostCoverageStatus;
+  lines: ExplicitCostInput[];
+  explicit_zero_confirmed: boolean;
+  input_reference: string;
+  provenance: Provenance;
+}
+
+export interface FeasibilityAssessmentReference {
+  assessment_id: string;
+  location_id: string;
+  status: FeasibilityStatus;
+  notes: string[];
+  provenance: Provenance;
+}
+
+export interface VoyageEconomicsRequest {
+  schema_version: "1.0";
+  voyage_id: string;
+  voyage_reference: string;
+  calculation_as_of: string;
+  vessel: Vessel;
+  commodity: CommodityType;
+  parcel_tonnage_mt: DecimalInput;
+  delivered_tonnage_basis: DeliveredTonnageBasis;
+  explicit_delivered_tonnage_mt: DecimalInput | null;
+  origin: VoyageLocation;
+  destination: VoyageLocation;
+  ballast_origin: VoyageLocation | null;
+  route: FreightRoute;
+  laden_leg: SeaLegInput;
+  ballast_leg: SeaLegInput | null;
+  loading_rate: HandlingRateInput | null;
+  discharge_rate: HandlingRateInput | null;
+  loading_wait: ExplicitDurationInput | null;
+  discharge_wait: ExplicitDurationInput | null;
+  other_port_wait: ExplicitDurationInput | null;
+  charter_structure: VoyageCharterStructure;
+  currency: Currency;
+  fuel_consumption: FuelConsumptionProfileInput | null;
+  bunker_prices: BunkerPriceInput[];
+  time_charter_hire: TimeCharterHireInput | null;
+  coa_context: CoaVoyageContextInput | null;
+  cost_sections: CostSectionInput[];
+  feasibility_assessments: FeasibilityAssessmentReference[];
+  assumptions: EconomicsAssumption[];
+  quoted_market_freight: FreightMarketObservation | null;
+  provenance: Provenance;
+}
+
+export interface TimelineCalculationLine {
+  component: TimelineComponent;
+  duration_days: DecimalOutput;
+  calculation_method: string;
+  input_references: string[];
+}
+
+export interface VoyageTimeline {
+  ballast_sea_days: DecimalOutput | null;
+  laden_sea_days: DecimalOutput;
+  loading_days: DecimalOutput | null;
+  discharge_days: DecimalOutput | null;
+  loading_wait_days: DecimalOutput | null;
+  discharge_wait_days: DecimalOutput | null;
+  other_port_wait_days: DecimalOutput | null;
+  total_voyage_days: DecimalOutput | null;
+  calculation_lineage: TimelineCalculationLine[];
+}
+
+export interface FuelCostLine {
+  activity: FuelActivity;
+  operating_mode: FuelOperatingMode;
+  fuel_type: FuelType;
+  other_fuel_name: string | null;
+  duration_days: DecimalOutput;
+  consumption_rate_mt_per_day: DecimalOutput;
+  quantity_metric_tonnes: DecimalOutput;
+  bunker_price_per_metric_tonne: DecimalOutput;
+  cost_amount: DecimalOutput;
+  currency: Currency;
+  input_references: string[];
+}
+
+export interface VoyageCostLine {
+  cost_line_id: string;
+  category: CostCategory;
+  description: string;
+  amount: DecimalOutput;
+  currency: Currency;
+  direction: CostDirection;
+  calculation_method: string;
+  input_references: string[];
+  provenance: Provenance[];
+}
+
+export interface VoyageEconomicsResult {
+  schema_version: "1.0";
+  engine_version: "voyage-economics-1.0.0";
+  voyage_id: string;
+  voyage_reference: string;
+  calculated_at: string;
+  cost_semantic: "IMPLIED_VOYAGE_ECONOMIC_COST";
+  market_freight_rate: null;
+  feasibility_status: FeasibilityStatus;
+  feasibility_warnings: string[];
+  executable: boolean;
+  timeline: VoyageTimeline;
+  fuel_breakdown: FuelCostLine[];
+  cost_lines: VoyageCostLine[];
+  known_cost_subtotal: DecimalOutput;
+  total_voyage_cost: DecimalOutput | null;
+  implied_voyage_economic_cost_per_delivered_tonne: DecimalOutput | null;
+  delivered_tonnage_mt: DecimalOutput;
+  delivered_tonnage_basis: DeliveredTonnageBasis;
+  completeness_status: EconomicsCompletenessStatus;
+  missing_inputs: string[];
+  assumptions: EconomicsAssumption[];
+  quoted_market_freight: FreightMarketObservation | null;
+  provenance: Provenance;
+}

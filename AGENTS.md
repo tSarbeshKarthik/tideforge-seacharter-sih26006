@@ -76,6 +76,19 @@ These rules are **absolute**. No agent may override them.
 - Freight forecasting evaluation must use chronological or walk-forward splits;
   random train/test splitting is prohibited.
 
+### Voyage Economics Integrity
+
+- Calculated voyage operating cost is not automatically a quoted or forecast
+  market freight rate and must never be labelled as one.
+- Missing cost lines are unknown, not zero; totals require explicit completeness.
+- Vessel fuel consumption must not be inferred from vessel class without an
+  explicit approved estimation model.
+- Port tariffs and charges require provenance.
+- Foreign-exchange conversion requires an explicit sourced rate, rate date, and
+  conversion direction; deterministic calculations never fetch live FX silently.
+- Scenario assumptions must remain distinguishable from observed facts.
+- Voyage economics must preserve and must never override port feasibility.
+
 ---
 
 ## Architecture Rules
@@ -200,10 +213,11 @@ npm run audit
 **Phase B (complete):** LandFree foundation plus authoritative Paradip,
 Visakhapatnam, and DBCT/Hay Point reference ingestion and feasibility.
 
-**Phase C (current):** Freight data contracts, readiness, and future probabilistic
-forecasting. Phase C1 contains no trained forecasting engine.
+**Phase C (foundation complete):** Freight data contracts and readiness exist;
+no trained forecasting engine exists.
 
-**Phase D:** Voyage economics and berth feasibility engines.
+**Phase D (current):** Transparent voyage economics and existing berth
+feasibility. Phase D1 contains no routing lookup, prediction, or optimization.
 
 **Phase E:** Monte Carlo simulation and risk-aware portfolio optimization.
 

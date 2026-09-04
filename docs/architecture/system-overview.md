@@ -22,10 +22,10 @@ The platform takes a structured **Procurement Requirement** as input and produce
 | API Skeleton (GET /health) | ✅ Implemented | Phase A |
 | Native Next.js Application Shell | ✅ Implemented | Phase A |
 | Originkit LandFree Visual Foundation | ✅ Integrated | Phase B |
-| Port Data Ingestion | ⏳ Planned | Phase B |
-| Freight Forecasting Engine | 🔴 Not implemented | Phase C |
-| Voyage Economics Engine | 🔴 Not implemented | Phase D |
-| Berth Feasibility Engine | 🔴 Not implemented | Phase D |
+| Authoritative Port Data Ingestion | ✅ Implemented for current references | Phase B |
+| Freight Data Contracts/Readiness | ✅ Implemented; no forecasting model | Phase C1 |
+| Voyage Economics Engine | ✅ Implemented | Phase D1 |
+| Berth Feasibility Engine | ✅ Implemented for current references | Phase B–D |
 | Monte Carlo Simulation | 🔴 Not implemented | Phase E |
 | Portfolio Optimization | 🔴 Not implemented | Phase E |
 | FIX/WAIT/PARTIAL_FIX Decision | 🔴 Not implemented | Phase F |
@@ -160,14 +160,14 @@ FastAPI application exposing:
 | Package | Responsibility | Status |
 |---|---|---|
 | `forecasting/` | Data contracts/readiness implemented; probabilistic model not implemented | Phase C1 |
-| `feasibility/` | Port/berth/vessel constraint checking | Phase D |
-| `voyage/` | Voyage economics computation | Phase D |
+| `feasibility/` | Port/berth/vessel constraint checking | Implemented for current references |
+| `voyage/` | Deterministic transparent voyage economics | Phase D1 implemented |
+| `routes/` | Route identity and maritime-distance provider boundary | No provider installed |
 | `simulation/` | Monte Carlo scenario simulation | Phase E |
 | `optimization/` | Charter portfolio optimization | Phase E |
 | `decision/` | FIX/WAIT decision and explainability | Phase F |
-| `provenance/` | Data provenance registry | Phase B |
-| `ports/` | Port and berth data | Phase B |
-| `routes/` | Modelled maritime routes | Phase D |
+| `provenance/` | Data provenance contracts | Foundation implemented |
+| `ports/` | Authoritative port and terminal reference providers | Current references implemented |
 | `domain/` | Shared domain models | Phase A ✅ |
 
 ### Web Application (`apps/web/`)
