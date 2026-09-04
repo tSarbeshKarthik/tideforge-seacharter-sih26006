@@ -67,7 +67,19 @@ export type FeasibilityCheckName =
   | "LOA"
   | "BEAM"
   | "DRAFT"
+  | "DESIGN_VESSEL_TONNAGE"
   | "OPERATIONAL_CONDITION";
+
+export type ReferencePointSemantic = "PORT_REFERENCE_POINT" | "TERMINAL_REFERENCE_POINT";
+
+export type DepthSemantic =
+  | "BERTH_DESIGN_DEPTH"
+  | "CHANNEL_DEPTH_AT_BERTH"
+  | "NON_CHANNEL_MANOEUVRING_DEPTH";
+
+export type TonnageConstraintSemantic = "DESIGN_VESSEL_MAXIMUM";
+
+export type LoadingRateSemantic = "PUBLISHED_EQUIPMENT_LOADING_RATE";
 
 // ── Provenance ────────────────────────────────────────────────────────────────
 
@@ -224,6 +236,120 @@ export interface VesselBerthFeasibilityResult {
   overall_status: FeasibilityStatus;
   checks: FeasibilityCheck[];
   conditions: BerthCondition[];
+  reasons: string[];
+  source_provenance: Provenance;
+}
+
+export interface GeographicReferencePoint {
+  semantic: ReferencePointSemantic;
+  latitude: number;
+  longitude: number;
+  source_description: string;
+  provenance: Provenance;
+}
+
+export interface PortIdentityReference {
+  port_id: "PORT-HAY-POINT";
+  canonical_name: "Port of Hay Point";
+  region: "Queensland";
+  country_iso2: "AU";
+  reference_point: GeographicReferencePoint | null;
+  provenance: Provenance;
+}
+
+export interface TerminalIdentityReference {
+  terminal_id: "DBCT";
+  port_id: "PORT-HAY-POINT";
+  canonical_name: "Dalrymple Bay Coal Terminal";
+  source_commodity_terms: string[];
+  normalized_commodities: CommodityType[];
+  provenance: Provenance;
+}
+
+export interface DbctBerthReference {
+  berth_id: string;
+  source_berth_name: string;
+  canonical_name: string;
+  berth_design_depth_metres: number;
+  depth_datum: "LAT";
+  depth_semantic: "BERTH_DESIGN_DEPTH";
+  max_admissible_vessel_draft_metres: null;
+  source_remarks: string | null;
+  provenance: Provenance;
+}
+
+export interface SharedDepthReference {
+  depth_id: string;
+  semantic: DepthSemantic;
+  source_label: string;
+  metres: number;
+  datum: "LAT";
+  source_minimum_qualifier: boolean;
+  applicable_berth_ids: string[];
+  is_vessel_draft_limit: false;
+  provenance: Provenance;
+}
+
+export interface DesignVesselReference {
+  semantic: TonnageConstraintSemantic;
+  source_label: "Design Vessel Maximum";
+  tonnes: number;
+  tonnage_basis: "UNSPECIFIED_TONNES";
+  applicable_berth_ids: string[];
+  is_absolute_legal_dwt_limit: false;
+  provenance: Provenance;
+}
+
+export interface ShiploaderReference {
+  shiploader_id: string;
+  source_name: string;
+  loading_rate_tonnes_per_hour: number;
+  rate_semantic: LoadingRateSemantic;
+  applicable_berth_ids: string[];
+  is_guaranteed_rate: false;
+  is_expected_productivity: false;
+  provenance: Provenance;
+}
+
+export interface DbctTerminalReferenceSnapshot {
+  schema_version: "1.0";
+  reference_id: string;
+  provider: string;
+  provider_version: string;
+  parser_version: string;
+  created_at: string;
+  record_count: number;
+  port: PortIdentityReference;
+  terminal: TerminalIdentityReference;
+  source: ReferenceSource;
+  related_sources: ReferenceSource[];
+  berths: DbctBerthReference[];
+  shared_depth_references: SharedDepthReference[];
+  design_vessel_reference: DesignVesselReference;
+  shiploaders: ShiploaderReference[];
+}
+
+export interface DbctCompatibilityCondition {
+  code: string;
+  description: string;
+  source_semantic: string;
+}
+
+export interface DbctVesselCompatibilityRequest {
+  vessel: VesselInput;
+  commodity: CommodityType;
+  berth_id: string;
+  reference_id?: string | null;
+}
+
+export interface DbctVesselCompatibilityResult {
+  reference_id: string;
+  port_id: string;
+  terminal_id: string;
+  berth_id: string;
+  overall_status: FeasibilityStatus;
+  checks: FeasibilityCheck[];
+  conditions: DbctCompatibilityCondition[];
   reasons: string[];
   source_provenance: Provenance;
 }

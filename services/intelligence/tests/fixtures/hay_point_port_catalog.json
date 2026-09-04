@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "result": {
+    "title": "Hay Point: Port Procedures and Information for Shipping",
+    "notes": "Port procedures and information for shipping at the Port of Hay Point.",
+    "organization": {
+      "title": "Transport and Main Roads"
+    },
+    "metadata_modified": "2026-07-02T02:03:22.824668",
+    "resources": [
+      {
+        "name": "Port Procedures and Information for Shipping – Port of Hay Point",
+        "format": "PDF",
+        "url": "https://www.publications.qld.gov.au/dataset/c9e7f224-162a-44bb-9bbe-8f356b6c0963/resource/9aae3caf-1e13-4809-8955-42926bc278c2/download/hay-point_ppm_master_hay-point_july_2026.pdf",
+        "last_modified": "2026-07-02T01:58:50.473841"
+      }
+    ]
+  }
+}

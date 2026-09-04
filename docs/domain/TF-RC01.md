@@ -1,149 +1,101 @@
-# TF-RC01 — Prototype Reference Case
+# TF-RC01 — Prototype reference case
 
-> **Reference Case Identifier:** TF-RC01
-> **Type:** Synthetic Procurement Requirement
+> **Reference:** TF-RC01
+>
+> **Demand type:** Synthetic procurement requirement
+>
 > **Status:** Development and testing reference only
-> **Created:** Recovery Phase A — 2026-09-04
+>
+> **Updated:** Recovery Phase B2 — 2026-09-04
 
----
+## Synthetic demand warning
 
-## ⚠️ Synthetic Data Warning
+The procurement requirement and prototype planning assumptions are
+**SYNTHETIC**. They do not represent SAIL, Ministry of Steel, a tender, a
+contract, or any other real enterprise requirement. The installed port and
+terminal facts are separate authoritative references and do not change the
+demand's synthetic provenance.
 
-**This entire reference case is synthetic.**
-
-- The procurement requirement is synthetic (generated for development).
-- No actual freight rate exists for this requirement.
-- No optimization result exists for this requirement.
-- Real port physical facts will be provenance-backed when ingested in Phase B.
-- Vessel characteristics are illustrative only.
-- Modelled maritime routes are for voyage economics modelling, **not for navigation**.
-
----
-
-## Reference Case Summary
-
-| Field | Value |
+| Field | Prototype value |
 |---|---|
-| **Reference** | TF-RC01 |
-| **Commodity** | Coking Coal (metallurgical grade) |
-| **Commodity type** | `COKING_COAL` |
-| **Volume** | ~450,000 MT (synthetic) |
-| **Tolerance** | ±5% |
-| **Planning horizon** | 90 days |
-| **Risk profile** | `BALANCED` |
-| **Data quality** | `SYNTHETIC` throughout |
+| Commodity | Coking coal (`COKING_COAL`) |
+| Required volume | Approximately 450,000 MT — **SYNTHETIC** |
+| Tolerance | ±5% — **SYNTHETIC** |
+| Planning horizon | 90 days — **SYNTHETIC** |
+| Risk profile | `BALANCED` — **SYNTHETIC** |
+| Freight rate | Unknown (`null`) |
+| Optimization result | Unknown; no decision engine exists |
 
----
+## Authoritative origin reference
 
-## Origin Terminal
+The origin is **Dalrymple Bay Coal Terminal (DBCT), within Port of Hay Point,
+Queensland, Australia**. Port and terminal are deliberately separate identities.
 
-**Dalrymple Bay Coal Terminal (DBCT) / Port of Hay Point, Queensland, Australia**
-
-This is the synthetic case's origin label. Its identifiers and operational facts remain
-unknown until they are verified and recorded with provenance in Phase B.
-
-| Field | Value | Provenance |
+| Field | Installed reference | Provenance/limitation |
 |---|---|---|
-| UN/LOCODE | **Unknown — Phase B** | Not yet verified |
-| Operator | **Unknown — Phase B** | Not yet ingested |
-| Coordinates | **Unknown — Phase B** | Not yet ingested |
-| Max vessel DWT | **Unknown — Phase B** | Not yet ingested |
-| Max draft | **Unknown — Phase B** | Not yet ingested |
-| Annual throughput | **Unknown — Phase B** | Not yet ingested |
+| Port ID | `PORT-HAY-POINT` | Queensland Government and DBCT official sources |
+| Terminal ID | `DBCT` | DBCT official sources |
+| Commodity normalization | `COKING_COAL` | Direct DBCT coking-coal statement |
+| Berths | DBCT Berths 1–4 | Official DBCT requirements table |
+| Berth design depths | 19.6 m LAT (1–2); 19.0 m LAT (3–4) | Design depth, not admissible draft |
+| Shared depth references | min. 14.9 m LAT channel; min. 13.1 m LAT non-channel manoeuvring | Separate reference semantics, not draft limits |
+| Design vessel reference | 220,000 tonnes | Basis unspecified; not a legal DWT limit |
+| Coordinate | Unknown (`null`) | No coordinate ingested in Phase B2 |
+| Annual throughput | Unknown (`null`) | Not ingested |
 
-> **Note:** Physical port characteristics (draft limits, vessel size limits, throughput rates) will be populated in Phase B from authoritative sources (DBCT operator publications, port authority data). They are not estimated here.
+The repository artifact is `data/reference/terminals/dbct.json`. Its operational
+facts carry `AUTHORITATIVE`, non-synthetic provenance; TF-RC01's quantity,
+horizon, tolerance, and dates continue to carry `SYNTHETIC` provenance.
 
----
+## India-first purpose
 
-## Destination Alternatives
+DBCT/Hay Point is modeled because it is a plausible overseas coking-coal origin
+supporting Indian steel-sector bulk procurement, East Coast India import
+planning, and later freight/vessel/port decisions. TideForge is not an
+Australian port-analytics product.
 
-The following East Coast Indian ports are candidate discharge ports for this reference case. Physical characteristics will be populated in Phase B from authoritative sources.
+## Destination alternatives
 
-### Paradip Port (Odisha)
+- **Paradip, Odisha:** an authoritative PPA berth snapshot and conservative
+  vessel/berth feasibility engine are installed.
+- **Visakhapatnam, Andhra Pradesh:** operational reference data remains unknown
+  until a later authoritative ingestion phase.
 
-| Field | Value | Provenance |
-|---|---|---|
-| UN/LOCODE | **Unknown — Phase B** | Not yet verified |
-| Operator | **Unknown — Phase B** | Not yet ingested |
-| Max vessel DWT | **Unknown — Phase B** | Not yet ingested |
-| Bulk coal berths | **Unknown — Phase B** | Not yet ingested |
+No maritime distance, route, freight rate, voyage economics, or destination
+choice is calculated in Phase B2.
 
-### Visakhapatnam Port (Andhra Pradesh)
-
-| Field | Value | Provenance |
-|---|---|---|
-| UN/LOCODE | **Unknown — Phase B** | Not yet verified |
-| Operator | **Unknown — Phase B** | Not yet ingested |
-| Max vessel DWT | **Unknown — Phase B** | Not yet ingested |
-| Bulk coal berths | **Unknown — Phase B** | Not yet ingested |
-
-> **Phase B requirement:** Terminal roles and cargo-handling capabilities must be verified
-> from authoritative port or terminal sources before use.
-
----
-
-## Synthetic Procurement Requirement
+## Synthetic procurement object
 
 ```python
-# ⚠️ SYNTHETIC — for development and testing only
-
+# SYNTHETIC — development and testing only
 ProcurementRequirement(
     reference="TF-RC01",
     commodity=CommodityType.COKING_COAL,
     required_volume_mt=450_000.0,       # SYNTHETIC
-    tolerance_pct=0.05,
+    tolerance_pct=0.05,                 # SYNTHETIC
     requirement_date=date(2026, 9, 4),  # SYNTHETIC
     laycan_start=date(2026, 10, 15),    # SYNTHETIC
     laycan_end=date(2026, 10, 25),      # SYNTHETIC
     required_delivery_by=date(2026, 12, 4),  # SYNTHETIC
     risk_profile=RiskProfile.BALANCED,
-    budget_ceiling_usd_per_mt=None,     # Not yet known
+    budget_ceiling_usd_per_mt=None,
     provenance=SYNTHETIC_PROVENANCE,
 )
 ```
 
----
+## Remaining operational unknowns
 
-## Freight Rate
+| Unknown | Why it matters |
+|---|---|
+| DBCT admissible LOA, beam, DWT, and draft rules | Definitive vessel acceptance |
+| Applicable tide and under-keel-clearance rules | Definitive draft assessment |
+| Shiploader-to-berth assignment and expected productivity | Later handling economics |
+| Visakhapatnam authoritative berth data | Destination feasibility |
+| Licensed/authorized freight-market data | Future probabilistic forecasting |
 
-**No freight rate exists for this reference case.**
+## Decision-support disclaimer
 
-A freight rate will be produced by the freight forecasting engine in Phase C, as a probabilistic distribution (p10, p25, p50, p75, p90 in USD/MT). It will not be manually entered.
-
----
-
-## Optimization Result
-
-**No optimization result exists for this reference case.**
-
-The FIX / WAIT / PARTIAL_FIX recommendation will be produced by the portfolio optimization engine in Phase E. It will not be manually determined.
-
----
-
-## Modelled Route Note
-
-The maritime route Dalrymple Bay → Paradip / Visakhapatnam will be **modelled** for voyage economics purposes in Phase D. This modelled route is:
-- An approximation for economic computation (distance, transit time, fuel consumption)
-- Not a navigational route
-- Not suitable for actual vessel routing or navigation
-- Subject to revision when authoritative route data is available
-
----
-
-## Phase B Data Gaps
-
-The following facts are required for full TF-RC01 operationalization but are not yet available:
-
-| Gap | Required For | Phase |
-|---|---|---|
-| DBCT max vessel DWT and draft | Feasibility | B |
-| Paradip bulk coal berth specs | Feasibility | B |
-| Visakhapatnam bulk coal berth specs | Feasibility | B |
-| C5 route Baltic Exchange historical data | Forecasting | C |
-| Dalrymple Bay → Paradip modelled distance | Voyage Economics | D |
-| Dalrymple Bay → Visakhapatnam modelled distance | Voyage Economics | D |
-
----
-
-*TF-RC01 is the canonical reference case for TideForge development and testing.*
-*All computations using this case must carry SYNTHETIC provenance.*
+This system provides procurement/logistics decision support. It is not navigation
+software, pilotage guidance, terminal clearance, vessel acceptance authority, or
+safety-of-navigation advice. Current terminal and maritime authorities remain
+responsible for operational approval.

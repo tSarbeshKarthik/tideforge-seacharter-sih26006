@@ -1,0 +1,382 @@
+{
+  "schema_version": "1.0",
+  "reference_id": "dbct-hay-point-2026-07-02-59f02da8699d",
+  "provider": "DbctTerminalDataProvider",
+  "provider_version": "1.0.0",
+  "parser_version": "1.0.0",
+  "created_at": "2026-09-04T07:34:47.243620Z",
+  "record_count": 4,
+  "port": {
+    "port_id": "PORT-HAY-POINT",
+    "canonical_name": "Port of Hay Point",
+    "region": "Queensland",
+    "country_iso2": "AU",
+    "reference_point": null,
+    "provenance": {
+      "source_name": "Hay Point: Port Procedures and Information for Shipping",
+      "source_url": "https://www.publications.qld.gov.au/dataset/hay-point-port-procedures-and-information-for-shipping",
+      "publisher": "Queensland Department of Transport and Main Roads",
+      "retrieved_at": "2026-09-04T07:34:47.243620Z",
+      "effective_date": null,
+      "license_class": null,
+      "quality_class": "AUTHORITATIVE",
+      "is_synthetic": false,
+      "notes": "Queensland Government catalog metadata establishes the Port of Hay Point identity and current port-procedures document."
+    }
+  },
+  "terminal": {
+    "terminal_id": "DBCT",
+    "port_id": "PORT-HAY-POINT",
+    "canonical_name": "Dalrymple Bay Coal Terminal",
+    "source_commodity_terms": [
+      "coking coal"
+    ],
+    "normalized_commodities": [
+      "COKING_COAL"
+    ],
+    "provenance": {
+      "source_name": "DBCT Home",
+      "source_url": "https://www.dbct.com.au/home",
+      "publisher": "Dalrymple Bay Coal Terminal Pty Ltd",
+      "retrieved_at": "2026-09-04T07:34:47.243620Z",
+      "effective_date": null,
+      "license_class": null,
+      "quality_class": "AUTHORITATIVE",
+      "is_synthetic": false,
+      "notes": "Official DBCT source explicitly describes coking-coal handling."
+    }
+  },
+  "source": {
+    "source_title": "Requirements for Vessels at DBCT",
+    "source_url": "https://www.dbct.com.au/requirements-for-vessels-at-dbct",
+    "document_title": null,
+    "document_url": null,
+    "source_updated_date": null,
+    "retrieved_at": "2026-09-04T07:34:47.243620Z",
+    "content_sha256": "874635d5fd86a409b2b985f4236a0856f1eaab05f55d8ea9b07626624b105477",
+    "content_scope": "normalized semantic DBCT wharf and shiploader tables",
+    "provenance": {
+      "source_name": "Requirements for Vessels at DBCT",
+      "source_url": "https://www.dbct.com.au/requirements-for-vessels-at-dbct",
+      "publisher": "Dalrymple Bay Coal Terminal Pty Ltd",
+      "retrieved_at": "2026-09-04T07:34:47.243620Z",
+      "effective_date": null,
+      "license_class": null,
+      "quality_class": "AUTHORITATIVE",
+      "is_synthetic": false,
+      "notes": "Official DBCT technical table. Design depths are not vessel-draft limits, and Design Vessel Maximum is not promoted to a legal DWT limit."
+    }
+  },
+  "related_sources": [
+    {
+      "source_title": "DBCT Home",
+      "source_url": "https://www.dbct.com.au/home",
+      "document_title": null,
+      "document_url": null,
+      "source_updated_date": null,
+      "retrieved_at": "2026-09-04T07:34:47.243620Z",
+      "content_sha256": "6aeecedc6b55c80051acd7f86edb678cb7dd740fe585bcea590d0d4acdf6f792",
+      "content_scope": "normalized semantic coking-coal capability statement",
+      "provenance": {
+        "source_name": "DBCT Home",
+        "source_url": "https://www.dbct.com.au/home",
+        "publisher": "Dalrymple Bay Coal Terminal Pty Ltd",
+        "retrieved_at": "2026-09-04T07:34:47.243620Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official DBCT source explicitly describes coking-coal handling."
+      }
+    },
+    {
+      "source_title": "DBCT History",
+      "source_url": "https://www.dbct.com.au/history",
+      "document_title": null,
+      "document_url": null,
+      "source_updated_date": null,
+      "retrieved_at": "2026-09-04T07:34:47.243620Z",
+      "content_sha256": "f61bf80f164dcbdb257ab2c8fa460f6c941f8967f79e108b44c31edb70c28d3c",
+      "content_scope": "normalized semantic port/terminal hierarchy statement",
+      "provenance": {
+        "source_name": "DBCT History",
+        "source_url": "https://www.dbct.com.au/history",
+        "publisher": "Dalrymple Bay Coal Terminal Pty Ltd",
+        "retrieved_at": "2026-09-04T07:34:47.243620Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official DBCT source establishes the terminal and Port of Hay Point hierarchy."
+      }
+    },
+    {
+      "source_title": "DBCT Shipping Documents",
+      "source_url": "https://www.dbct.com.au/shipping-documents",
+      "document_title": "DBCT P/L Terminal Information Booklet V7.2",
+      "document_url": "https://www.dbct.com.au/s/DBCT_Terminal-Information-Booklet_V72.pdf",
+      "source_updated_date": null,
+      "retrieved_at": "2026-09-04T07:34:47.243620Z",
+      "content_sha256": "f8294f31d52911ad6efb5e26a56ac21a9e6baeb73c0f2089912987cfd76abf25",
+      "content_scope": "normalized semantic current terminal-booklet listing",
+      "provenance": {
+        "source_name": "DBCT Shipping Documents",
+        "source_url": "https://www.dbct.com.au/shipping-documents",
+        "publisher": "Dalrymple Bay Coal Terminal Pty Ltd",
+        "retrieved_at": "2026-09-04T07:34:47.243620Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official locator for the DBCT Terminal Information Booklet; the booklet is retained as related provenance and not silently merged into parsed facts."
+      }
+    },
+    {
+      "source_title": "Hay Point: Port Procedures and Information for Shipping",
+      "source_url": "https://www.publications.qld.gov.au/dataset/hay-point-port-procedures-and-information-for-shipping",
+      "document_title": "Port Procedures and Information for Shipping – Port of Hay Point",
+      "document_url": "https://www.publications.qld.gov.au/dataset/c9e7f224-162a-44bb-9bbe-8f356b6c0963/resource/9aae3caf-1e13-4809-8955-42926bc278c2/download/hay-point_ppm_master_hay-point_july_2026.pdf",
+      "source_updated_date": "2026-07-02",
+      "retrieved_at": "2026-09-04T07:34:47.243620Z",
+      "content_sha256": "6065fe78308a952d30960f8976625800ddcf5f6bb81b3f1be0f75c5ce6117f2f",
+      "content_scope": "normalized Queensland Government catalog metadata",
+      "provenance": {
+        "source_name": "Hay Point: Port Procedures and Information for Shipping",
+        "source_url": "https://www.publications.qld.gov.au/dataset/hay-point-port-procedures-and-information-for-shipping",
+        "publisher": "Queensland Department of Transport and Main Roads",
+        "retrieved_at": "2026-09-04T07:34:47.243620Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Queensland Government catalog metadata establishes the Port of Hay Point identity and current port-procedures document."
+      }
+    }
+  ],
+  "berths": [
+    {
+      "berth_id": "DBCT-BERTH-1",
+      "source_berth_name": "Berth 1",
+      "canonical_name": "DBCT Berth 1",
+      "berth_design_depth_metres": 19.6,
+      "depth_datum": "LAT",
+      "depth_semantic": "BERTH_DESIGN_DEPTH",
+      "max_admissible_vessel_draft_metres": null,
+      "source_remarks": "Source semantic: Design Depth at Berth.",
+      "provenance": {
+        "source_name": "Requirements for Vessels at DBCT",
+        "source_url": "https://www.dbct.com.au/requirements-for-vessels-at-dbct",
+        "publisher": "Dalrymple Bay Coal Terminal Pty Ltd",
+        "retrieved_at": "2026-09-04T07:34:47.243620Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official DBCT technical table. Design depths are not vessel-draft limits, and Design Vessel Maximum is not promoted to a legal DWT limit."
+      }
+    },
+    {
+      "berth_id": "DBCT-BERTH-2",
+      "source_berth_name": "Berth 2",
+      "canonical_name": "DBCT Berth 2",
+      "berth_design_depth_metres": 19.6,
+      "depth_datum": "LAT",
+      "depth_semantic": "BERTH_DESIGN_DEPTH",
+      "max_admissible_vessel_draft_metres": null,
+      "source_remarks": "Source semantic: Design Depth at Berth.",
+      "provenance": {
+        "source_name": "Requirements for Vessels at DBCT",
+        "source_url": "https://www.dbct.com.au/requirements-for-vessels-at-dbct",
+        "publisher": "Dalrymple Bay Coal Terminal Pty Ltd",
+        "retrieved_at": "2026-09-04T07:34:47.243620Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official DBCT technical table. Design depths are not vessel-draft limits, and Design Vessel Maximum is not promoted to a legal DWT limit."
+      }
+    },
+    {
+      "berth_id": "DBCT-BERTH-3",
+      "source_berth_name": "Berth 3",
+      "canonical_name": "DBCT Berth 3",
+      "berth_design_depth_metres": 19.0,
+      "depth_datum": "LAT",
+      "depth_semantic": "BERTH_DESIGN_DEPTH",
+      "max_admissible_vessel_draft_metres": null,
+      "source_remarks": "Source semantic: Design Depth at Berth.",
+      "provenance": {
+        "source_name": "Requirements for Vessels at DBCT",
+        "source_url": "https://www.dbct.com.au/requirements-for-vessels-at-dbct",
+        "publisher": "Dalrymple Bay Coal Terminal Pty Ltd",
+        "retrieved_at": "2026-09-04T07:34:47.243620Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official DBCT technical table. Design depths are not vessel-draft limits, and Design Vessel Maximum is not promoted to a legal DWT limit."
+      }
+    },
+    {
+      "berth_id": "DBCT-BERTH-4",
+      "source_berth_name": "Berth 4",
+      "canonical_name": "DBCT Berth 4",
+      "berth_design_depth_metres": 19.0,
+      "depth_datum": "LAT",
+      "depth_semantic": "BERTH_DESIGN_DEPTH",
+      "max_admissible_vessel_draft_metres": null,
+      "source_remarks": "Source semantic: Design Depth at Berth.",
+      "provenance": {
+        "source_name": "Requirements for Vessels at DBCT",
+        "source_url": "https://www.dbct.com.au/requirements-for-vessels-at-dbct",
+        "publisher": "Dalrymple Bay Coal Terminal Pty Ltd",
+        "retrieved_at": "2026-09-04T07:34:47.243620Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official DBCT technical table. Design depths are not vessel-draft limits, and Design Vessel Maximum is not promoted to a legal DWT limit."
+      }
+    }
+  ],
+  "shared_depth_references": [
+    {
+      "depth_id": "DBCT-CHANNEL-DEPTH-AT-BERTH",
+      "semantic": "CHANNEL_DEPTH_AT_BERTH",
+      "source_label": "Channel Depth at Berth",
+      "metres": 14.9,
+      "datum": "LAT",
+      "source_minimum_qualifier": true,
+      "applicable_berth_ids": [
+        "DBCT-BERTH-1",
+        "DBCT-BERTH-2",
+        "DBCT-BERTH-3",
+        "DBCT-BERTH-4"
+      ],
+      "is_vessel_draft_limit": false,
+      "provenance": {
+        "source_name": "Requirements for Vessels at DBCT",
+        "source_url": "https://www.dbct.com.au/requirements-for-vessels-at-dbct",
+        "publisher": "Dalrymple Bay Coal Terminal Pty Ltd",
+        "retrieved_at": "2026-09-04T07:34:47.243620Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official DBCT technical table. Design depths are not vessel-draft limits, and Design Vessel Maximum is not promoted to a legal DWT limit."
+      }
+    },
+    {
+      "depth_id": "DBCT-NON-CHANNEL-MANOEUVRING-DEPTH",
+      "semantic": "NON_CHANNEL_MANOEUVRING_DEPTH",
+      "source_label": "Non Channel Maneuvering Depth",
+      "metres": 13.1,
+      "datum": "LAT",
+      "source_minimum_qualifier": true,
+      "applicable_berth_ids": [
+        "DBCT-BERTH-1",
+        "DBCT-BERTH-2",
+        "DBCT-BERTH-3",
+        "DBCT-BERTH-4"
+      ],
+      "is_vessel_draft_limit": false,
+      "provenance": {
+        "source_name": "Requirements for Vessels at DBCT",
+        "source_url": "https://www.dbct.com.au/requirements-for-vessels-at-dbct",
+        "publisher": "Dalrymple Bay Coal Terminal Pty Ltd",
+        "retrieved_at": "2026-09-04T07:34:47.243620Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official DBCT technical table. Design depths are not vessel-draft limits, and Design Vessel Maximum is not promoted to a legal DWT limit."
+      }
+    }
+  ],
+  "design_vessel_reference": {
+    "semantic": "DESIGN_VESSEL_MAXIMUM",
+    "source_label": "Design Vessel Maximum",
+    "tonnes": 220000.0,
+    "tonnage_basis": "UNSPECIFIED_TONNES",
+    "applicable_berth_ids": [
+      "DBCT-BERTH-1",
+      "DBCT-BERTH-2",
+      "DBCT-BERTH-3",
+      "DBCT-BERTH-4"
+    ],
+    "is_absolute_legal_dwt_limit": false,
+    "provenance": {
+      "source_name": "Requirements for Vessels at DBCT",
+      "source_url": "https://www.dbct.com.au/requirements-for-vessels-at-dbct",
+      "publisher": "Dalrymple Bay Coal Terminal Pty Ltd",
+      "retrieved_at": "2026-09-04T07:34:47.243620Z",
+      "effective_date": null,
+      "license_class": null,
+      "quality_class": "AUTHORITATIVE",
+      "is_synthetic": false,
+      "notes": "Official DBCT technical table. Design depths are not vessel-draft limits, and Design Vessel Maximum is not promoted to a legal DWT limit."
+    }
+  },
+  "shiploaders": [
+    {
+      "shiploader_id": "DBCT-SHIPLOADER-1",
+      "source_name": "Shiploader 1",
+      "loading_rate_tonnes_per_hour": 7200.0,
+      "rate_semantic": "PUBLISHED_EQUIPMENT_LOADING_RATE",
+      "applicable_berth_ids": [],
+      "is_guaranteed_rate": false,
+      "is_expected_productivity": false,
+      "provenance": {
+        "source_name": "Requirements for Vessels at DBCT",
+        "source_url": "https://www.dbct.com.au/requirements-for-vessels-at-dbct",
+        "publisher": "Dalrymple Bay Coal Terminal Pty Ltd",
+        "retrieved_at": "2026-09-04T07:34:47.243620Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official DBCT technical table. Design depths are not vessel-draft limits, and Design Vessel Maximum is not promoted to a legal DWT limit."
+      }
+    },
+    {
+      "shiploader_id": "DBCT-SHIPLOADER-2",
+      "source_name": "Shiploader 2",
+      "loading_rate_tonnes_per_hour": 7600.0,
+      "rate_semantic": "PUBLISHED_EQUIPMENT_LOADING_RATE",
+      "applicable_berth_ids": [],
+      "is_guaranteed_rate": false,
+      "is_expected_productivity": false,
+      "provenance": {
+        "source_name": "Requirements for Vessels at DBCT",
+        "source_url": "https://www.dbct.com.au/requirements-for-vessels-at-dbct",
+        "publisher": "Dalrymple Bay Coal Terminal Pty Ltd",
+        "retrieved_at": "2026-09-04T07:34:47.243620Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official DBCT technical table. Design depths are not vessel-draft limits, and Design Vessel Maximum is not promoted to a legal DWT limit."
+      }
+    },
+    {
+      "shiploader_id": "DBCT-SHIPLOADER-3",
+      "source_name": "Shiploader 3",
+      "loading_rate_tonnes_per_hour": 8650.0,
+      "rate_semantic": "PUBLISHED_EQUIPMENT_LOADING_RATE",
+      "applicable_berth_ids": [],
+      "is_guaranteed_rate": false,
+      "is_expected_productivity": false,
+      "provenance": {
+        "source_name": "Requirements for Vessels at DBCT",
+        "source_url": "https://www.dbct.com.au/requirements-for-vessels-at-dbct",
+        "publisher": "Dalrymple Bay Coal Terminal Pty Ltd",
+        "retrieved_at": "2026-09-04T07:34:47.243620Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official DBCT technical table. Design depths are not vessel-draft limits, and Design Vessel Maximum is not promoted to a legal DWT limit."
+      }
+    }
+  ]
+}

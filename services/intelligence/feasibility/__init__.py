@@ -1,5 +1,15 @@
 """Deterministic feasibility engines."""
 
-from feasibility.vessel_berth import ReferenceSelectionError, assess_vessel_berth
+from feasibility.dbct_terminal import assess_dbct_vessel_compatibility
+from feasibility.vessel_berth import (
+    ReferenceSelectionError,
+    aggregate_feasibility_status,
+    assess_vessel_berth,
+)
 
-__all__ = ["ReferenceSelectionError", "assess_vessel_berth"]
+__all__ = [
+    "ReferenceSelectionError",
+    "aggregate_feasibility_status",
+    "assess_dbct_vessel_compatibility",
+    "assess_vessel_berth",
+]

@@ -2,7 +2,7 @@
 TideForge Intelligence Service — FastAPI Application
 SIH2026 · SIH26006 · Ministry of Steel
 
-Recovery Phase B1: authoritative Paradip reference and deterministic feasibility.
+Recovery Phase B2: authoritative India-corridor references and deterministic feasibility.
 """
 
 from __future__ import annotations
@@ -18,15 +18,25 @@ from domain.port_reference import (
     VesselBerthFeasibilityRequest,
     VesselBerthFeasibilityResult,
 )
-from feasibility import ReferenceSelectionError, assess_vessel_berth
-from ports import SnapshotRefreshError, load_snapshot
+from domain.terminal_reference import (
+    DbctTerminalReferenceSnapshot,
+    DbctVesselCompatibilityRequest,
+    DbctVesselCompatibilityResult,
+    PortIdentityReference,
+)
+from feasibility import (
+    ReferenceSelectionError,
+    assess_dbct_vessel_compatibility,
+    assess_vessel_berth,
+)
+from ports import SnapshotRefreshError, load_dbct_snapshot, load_snapshot
 
 app = FastAPI(
     title="TideForge Intelligence API",
     description=(
         "SIH2026 · SIH26006 · Ministry of Steel. "
         "Intelligent freight forecasting and vessel chartering decision service. "
-        "Recovery Phase B1 — authoritative Paradip berth feasibility."
+        "Recovery Phase B2 — authoritative India-corridor port and terminal foundations."
     ),
     version="0.1.0",
     docs_url="/docs",
@@ -71,7 +81,7 @@ async def health() -> HealthResponse:
         status="ok",
         service="tideforge-intelligence",
         version="0.1.0",
-        phase="recovery-phase-b1",
+        phase="recovery-phase-b2",
         timestamp=datetime.now(UTC).isoformat(),
         engines_implemented={
             "forecasting": False,
@@ -109,6 +119,16 @@ def _installed_paradip_snapshot() -> PortReferenceSnapshot:
         ) from exc
 
 
+def _installed_dbct_snapshot() -> DbctTerminalReferenceSnapshot:
+    try:
+        return load_dbct_snapshot()
+    except SnapshotRefreshError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Validated DBCT reference snapshot is unavailable.",
+        ) from exc
+
+
 @_ports_router.get(
     "/paradip/berths",
     response_model=PortReferenceSnapshot,
@@ -134,6 +154,45 @@ async def vessel_berth_feasibility(
     except ReferenceSelectionError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
 
+
+@_ports_router.get(
+    "/hay-point",
+    response_model=PortIdentityReference,
+    summary="Get the Port of Hay Point identity reference",
+)
+async def hay_point_port() -> PortIdentityReference:
+    """Return the port identity without conflating it with DBCT terminal data."""
+    return _installed_dbct_snapshot().port
+
+
+_terminals_router = APIRouter(prefix="/terminals", tags=["Terminals"])
+
+
+@_terminals_router.get(
+    "/dbct",
+    response_model=DbctTerminalReferenceSnapshot,
+    summary="Get the installed authoritative DBCT terminal snapshot",
+)
+async def dbct_terminal() -> DbctTerminalReferenceSnapshot:
+    """Return DBCT as a terminal nested within Port of Hay Point."""
+    return _installed_dbct_snapshot()
+
+
+@_feasibility_router.post(
+    "/dbct-terminal",
+    response_model=DbctVesselCompatibilityResult,
+    summary="Assess conservative DBCT terminal/vessel compatibility",
+)
+async def dbct_vessel_compatibility(
+    request: DbctVesselCompatibilityRequest,
+) -> DbctVesselCompatibilityResult:
+    snapshot = _installed_dbct_snapshot()
+    try:
+        return assess_dbct_vessel_compatibility(request, snapshot)
+    except ReferenceSelectionError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
+
+
 app.include_router(_forecasting_router)
 app.include_router(_feasibility_router, prefix="/v1")
 app.include_router(_voyage_router)
@@ -142,4 +201,5 @@ app.include_router(_optimization_router)
 app.include_router(_decision_router)
 app.include_router(_provenance_router)
 app.include_router(_ports_router, prefix="/v1")
+app.include_router(_terminals_router, prefix="/v1")
 app.include_router(_routes_router)

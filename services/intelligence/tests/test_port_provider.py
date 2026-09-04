@@ -62,7 +62,9 @@ class TestParadipParser:
                 encoding="utf-8"
             )
         )
-        berth_source, policy_source = registry["sources"]
+        sources = {source["source_id"]: source for source in registry["sources"]}
+        berth_source = sources["ppa-berth-specifications"]
+        policy_source = sources["ppa-berthing-policy-fy-2026-27-revised"]
         assert berth_source["content_sha256"] == installed.source.content_sha256
         assert policy_source["content_sha256"] == installed.related_sources[0].content_sha256
 

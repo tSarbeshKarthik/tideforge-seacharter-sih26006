@@ -61,7 +61,7 @@ class _Cell:
     colspan: int
 
 
-class _TableExtractor(HTMLParser):
+class TableExtractor(HTMLParser):
     """Small dependency-free table extractor with rowspan/colspan support."""
 
     def __init__(self) -> None:
@@ -93,7 +93,7 @@ class _TableExtractor(HTMLParser):
         if tag in {"td", "th"} and self._cell_parts is not None and self._row is not None:
             self._row.append(
                 _Cell(
-                    text=_clean_text("".join(self._cell_parts)),
+                    text=clean_text("".join(self._cell_parts)),
                     rowspan=self._cell_rowspan,
                     colspan=self._cell_colspan,
                 )
@@ -122,11 +122,11 @@ def _positive_span(value: str | None) -> int:
     return max(parsed, 1)
 
 
-def _clean_text(value: str) -> str:
+def clean_text(value: str) -> str:
     return " ".join(html.unescape(value).replace("\xa0", " ").split())
 
 
-def _expanded_rows(rows: list[list[_Cell]]) -> list[list[str]]:
+def expanded_rows(rows: list[list[_Cell]]) -> list[list[str]]:
     active: dict[int, tuple[str, int]] = {}
     expanded: list[list[str]] = []
     for row in rows:
@@ -155,7 +155,7 @@ def _expanded_rows(rows: list[list[_Cell]]) -> list[list[str]]:
 def _parse_page_updated_date(source_text: str) -> date | None:
     match = re.search(
         r"Last\s+updated\s+on\s*:\s*(\d{1,2}\s+[A-Za-z]+,?\s+\d{4})",
-        _clean_text(re.sub(r"<[^>]+>", " ", source_text)),
+        clean_text(re.sub(r"<[^>]+>", " ", source_text)),
         flags=re.IGNORECASE,
     )
     if match is None:
@@ -210,7 +210,61 @@ def normalize_handling(source_text: str | None) -> HandlingClassification:
 
 def _canonical_name(source_name: str) -> str:
     match = re.fullmatch(r"Berth\s+No\.\s*\d+\s*\((.+)\)", source_name, re.IGNORECASE)
-    return _clean_text(match.group(1)) if match is not None else source_name
+    return clean_text(match.group(1)) if match is not None else source_name
+
+
+def fetch_official_text(
+    url: str,
+    *,
+    allowed_hosts: frozenset[str],
+    allowed_media_types: frozenset[str],
+    maximum_bytes: int = 5_000_000,
+) -> str:
+    """Retrieve bounded text from an allow-listed official HTTPS host."""
+    parsed = urlparse(url)
+    if parsed.scheme != "https" or parsed.hostname not in allowed_hosts:
+        raise PortSourceError("Provider refused a non-official source URL.")
+    request = Request(  # noqa: S310 - caller fixes and allow-lists the authority URL
+        url,
+        headers={
+            "User-Agent": "TideForge/0.1 authoritative-reference-refresh",
+            "Accept": ",".join(sorted(allowed_media_types)),
+            "Connection": "close",
+        },
+    )
+    last_error: OSError | None = None
+    for _attempt in range(3):
+        try:
+            with urlopen(request, timeout=30) as response:  # noqa: S310
+                response_url = urlparse(response.geturl())
+                if (
+                    response_url.scheme != "https"
+                    or response_url.hostname not in allowed_hosts
+                ):
+                    raise PortSourceError(
+                        "Official source redirected outside its allow-listed HTTPS host."
+                    )
+                content_type = str(response.headers.get_content_type())
+                payload = bytes(response.read(maximum_bytes + 1))
+                charset_value = response.headers.get_content_charset()
+                charset = charset_value if isinstance(charset_value, str) else "utf-8"
+            break
+        except OSError as exc:
+            last_error = exc
+    else:
+        raise PortSourceError(
+            f"Failed to retrieve official source {url} after 3 attempts: {last_error}"
+        ) from last_error
+    if len(payload) > maximum_bytes:
+        raise PortSourceError(
+            f"Official source exceeded the {maximum_bytes}-byte safety limit: {url}"
+        )
+    if content_type not in allowed_media_types:
+        raise PortSourceError(f"Official source returned unexpected media type {content_type}.")
+    try:
+        return payload.decode(charset)
+    except (LookupError, UnicodeDecodeError) as exc:
+        raise PortSourceError("Official source encoding could not be decoded.") from exc
 
 
 def _draft_mentioned_in_remark(remark: str) -> float | None:
@@ -280,43 +334,11 @@ class ParadipPortAuthorityProvider:
     critical_berth_ids = frozenset({"PPA-BERTH-03"})
 
     def _fetch(self, url: str) -> str:
-        parsed = urlparse(url)
-        if parsed.scheme != "https" or parsed.hostname not in {
-            "paradipport.gov.in",
-            "www.paradipport.gov.in",
-        }:
-            raise PortSourceError("Provider refused a non-official source URL.")
-        request = Request(  # noqa: S310 - fixed, allow-listed HTTPS authority URL
+        return fetch_official_text(
             url,
-            headers={
-                "User-Agent": "TideForge/0.1 authoritative-reference-refresh",
-                "Accept": "text/html,application/xhtml+xml",
-                "Connection": "close",
-            },
+            allowed_hosts=frozenset({"paradipport.gov.in", "www.paradipport.gov.in"}),
+            allowed_media_types=frozenset({"text/html", "application/xhtml+xml"}),
         )
-        last_error: OSError | None = None
-        for _attempt in range(3):
-            try:
-                with urlopen(request, timeout=30) as response:  # noqa: S310
-                    content_type = str(response.headers.get_content_type())
-                    payload = bytes(response.read(5_000_001))
-                    charset_value = response.headers.get_content_charset()
-                    charset = charset_value if isinstance(charset_value, str) else "utf-8"
-                break
-            except OSError as exc:
-                last_error = exc
-        else:
-            raise PortSourceError(
-                f"Failed to retrieve official source {url} after 3 attempts: {last_error}"
-            ) from last_error
-        if len(payload) > 5_000_000:
-            raise PortSourceError(f"Official source exceeded the 5 MB safety limit: {url}")
-        if content_type not in {"text/html", "application/xhtml+xml"}:
-            raise PortSourceError(f"Official source returned unexpected media type {content_type}.")
-        try:
-            return payload.decode(charset)
-        except (LookupError, UnicodeDecodeError) as exc:
-            raise PortSourceError("Official source encoding could not be decoded.") from exc
 
     def acquire(self, *, retrieved_at: datetime | None = None) -> PortReferenceSnapshot:
         """Fetch both official pages and return a validated candidate snapshot."""
@@ -390,10 +412,10 @@ class ParadipPortAuthorityProvider:
         return snapshot
 
     def _find_berth_rows(self, source_html: str) -> list[list[str]]:
-        extractor = _TableExtractor()
+        extractor = TableExtractor()
         extractor.feed(source_html)
         for table in extractor.tables:
-            rows = _expanded_rows(table)
+            rows = expanded_rows(table)
             header_index = self._header_index(rows)
             if header_index is None:
                 continue
@@ -464,7 +486,7 @@ class ParadipPortAuthorityProvider:
             (
                 row
                 for row in rows
-                if "Revised Berthing Policy for the FY 2026-27" in _clean_text(
+                if "Revised Berthing Policy for the FY 2026-27" in clean_text(
                     re.sub(r"<[^>]+>", " ", row)
                 )
             ),

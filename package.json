@@ -22,6 +22,7 @@
     "py:typecheck": "cd services/intelligence && mypy domain ports feasibility scripts main.py",
     "py:test": "cd services/intelligence && python -m pytest tests -v",
     "py:refresh:paradip": "cd services/intelligence && python -m scripts.refresh_paradip_reference",
+    "py:refresh:dbct": "cd services/intelligence && python -m scripts.refresh_dbct_reference",
     "verify": "npm run lint && npm run typecheck && npm run build && npm run py:lint && npm run py:typecheck && npm run py:test",
     "audit": "npm audit --audit-level=moderate"
   },

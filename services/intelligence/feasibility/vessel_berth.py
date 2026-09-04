@@ -26,6 +26,13 @@ _SEVERITY = {
 }
 
 
+def aggregate_feasibility_status(
+    checks: list[FeasibilityCheck] | tuple[FeasibilityCheck, ...],
+) -> FeasibilityStatus:
+    """Apply the shared conservative status precedence."""
+    return max((check.status for check in checks), key=_SEVERITY.__getitem__)
+
+
 def _commodity_check(
     berth: BerthReference,
     commodity: CommodityType,
@@ -237,7 +244,7 @@ def assess_vessel_berth(
             )
         )
     all_conditions = tuple(dict.fromkeys((*triggered_conditions, *operational_conditions)))
-    overall = max((check.status for check in checks), key=_SEVERITY.__getitem__)
+    overall = aggregate_feasibility_status(checks)
     return VesselBerthFeasibilityResult(
         reference_id=snapshot.reference_id,
         berth_id=berth.berth_id,
