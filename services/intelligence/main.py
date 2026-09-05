@@ -2,7 +2,7 @@
 TideForge Intelligence Service — FastAPI Application
 SIH2026 · SIH26006 · Ministry of Steel
 
-Recovery Phase D3: deterministic synthetic TF-RC01 reference execution.
+Freight ML foundation with fail-closed model serving.
 """
 
 from __future__ import annotations
@@ -16,6 +16,10 @@ from pydantic import BaseModel
 
 from domain.freight_forecasting import DatasetReadinessReport, FreightDatasetRegistry
 from domain.maritime_routes import MaritimeRouteResult, RouteDistanceRequest
+from domain.ml_forecasting import (
+    FreightForecastExecutionRequest,
+    FreightForecastExecutionResult,
+)
 from domain.port_operations import (
     AuthoritativePortBerthFeasibilityRequest,
     AuthoritativePortBerthFeasibilityResult,
@@ -42,7 +46,10 @@ from feasibility import (
 )
 from forecasting import (
     DatasetRegistryError,
+    ModelRegistryError,
+    forecast_from_registry,
     load_freight_dataset_registry,
+    load_model_registry,
     readiness_for_dataset,
 )
 from ports import (
@@ -62,7 +69,8 @@ app = FastAPI(
         "SIH2026 · SIH26006 · Ministry of Steel. "
         "Intelligent freight forecasting and vessel chartering decision service. "
         "Recovery Phase D3 — reproducible maritime routing, transparent voyage "
-        "economics, and a synthetic reference calculation; no forecast engine."
+        "economics, and a synthetic reference calculation. Forecast serving "
+        "fails closed until an approved target and evaluated artifact are installed."
     ),
     version="0.1.0",
     docs_url="/docs",
@@ -107,10 +115,10 @@ async def health() -> HealthResponse:
         status="ok",
         service="tideforge-intelligence",
         version="0.1.0",
-        phase="recovery-phase-d3",
+        phase="freight-ml-foundation",
         timestamp=datetime.now(UTC).isoformat(),
         engines_implemented={
-            "forecasting": False,
+            "forecasting": True,
             "feasibility": True,
             "voyage": True,
             "routing": True,
@@ -260,6 +268,25 @@ async def freight_dataset_readiness(dataset_id: str) -> DatasetReadinessReport:
             detail=f"Unknown freight dataset identifier: {dataset_id}",
         )
     return report
+
+
+@_freight_router.post(
+    "/forecast",
+    response_model=FreightForecastExecutionResult,
+    summary="Forecast from an installed, evaluated freight model or fail closed",
+)
+async def freight_forecast(
+    request: FreightForecastExecutionRequest,
+) -> FreightForecastExecutionResult:
+    """Never train on request and never substitute synthetic or unapproved target data."""
+    try:
+        registry = load_model_registry()
+    except ModelRegistryError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Validated freight model registry is unavailable.",
+        ) from exc
+    return forecast_from_registry(request, registry)
 
 
 @_ports_router.get(

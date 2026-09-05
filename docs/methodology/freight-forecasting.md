@@ -1,5 +1,8 @@
 # Freight forecasting methodology and data-readiness policy
 
+> The implemented ML pipeline and current target-data-blocked status are documented in
+> [`ml-freight-forecasting.md`](ml-freight-forecasting.md).
+
 ## Phase C1 boundary
 
 Phase C1 defines contracts, lineage, provider capabilities, and deterministic

@@ -1,4 +1,4 @@
-"""Freight forecasting contracts and intake safety; no model implementation."""
+"""Freight ingestion, evaluation, modeling, and fail-closed serving boundaries."""
 
 from forecasting.providers import (
     DatasetAccessError,
@@ -20,6 +20,11 @@ from forecasting.registry import (
     load_freight_route_registry,
     readiness_for_dataset,
 )
+from forecasting.runtime import (
+    ModelRegistryError,
+    forecast_from_registry,
+    load_model_registry,
+)
 
 __all__ = [
     "DEFAULT_FREIGHT_DATASET_REGISTRY_PATH",
@@ -29,11 +34,14 @@ __all__ = [
     "FreightDataProvider",
     "FreightDatasetAccessRequest",
     "FreightDatasetPackage",
+    "ModelRegistryError",
     "SyntheticPrototypeProvider",
     "assess_dataset_readiness",
     "content_sha256",
+    "forecast_from_registry",
     "load_freight_dataset_registry",
     "load_freight_route_registry",
+    "load_model_registry",
     "readiness_for_dataset",
     "verify_manifest_checksum",
 ]

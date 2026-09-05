@@ -78,3 +78,9 @@ junit.xml
 *.log
 *.tmp
 .cache/
+
+# ----- Untrusted / provenance-unresolved incoming data -----
+data/incoming/**
+!data/incoming/.gitkeep
+!data/incoming/friends/
+!data/incoming/friends/.gitkeep

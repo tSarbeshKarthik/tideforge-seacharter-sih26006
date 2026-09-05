@@ -75,6 +75,15 @@ These rules are **absolute**. No agent may override them.
   conversion requires a versioned methodology and explicit lineage.
 - Freight forecasting evaluation must use chronological or walk-forward splits;
   random train/test splitting is prohibited.
+- ML is never assumed superior to persistence; promotion requires measured out-of-sample evidence.
+- Final chronological test data cannot guide tuning or model selection.
+- Market-index forecasts are not route freight rates, and no implicit index-to-USD/MT
+  conversion is permitted.
+- Monthly macro features require explicit point-in-time availability timestamps.
+- External source mappings must use validated labels and schemas, not unchecked positions.
+- Continuous freight regression must not be described with a generic "accuracy percentage."
+- Data-rights limitations must propagate into evaluation artifacts and forecast outputs.
+- Synthetic or research-only performance must never be presented as enterprise or SAIL evidence.
 
 ### Voyage Economics Integrity
 
@@ -217,8 +226,10 @@ npm run audit
 **Phase B (complete):** LandFree foundation plus authoritative Paradip,
 Visakhapatnam, and DBCT/Hay Point reference ingestion and feasibility.
 
-**Phase C (foundation complete):** Freight data contracts and readiness exist;
-no trained forecasting engine exists.
+**Phase C (pipeline implemented, target blocked):** Freight contracts,
+source-specific ingestion, point-in-time features, chronological evaluation,
+gradient boosting, quantile support, and fail-closed API integration exist. No
+model has been trained because no approved freight target dataset is installed.
 
 **Phase D (current):** Transparent voyage economics, existing berth
 feasibility, Phase D2 reproducible open-source maritime-route approximation,
@@ -272,5 +283,5 @@ See `docs/domain/TF-RC01.md` for the prototype reference case (synthetic, coking
 
 ---
 
-*Last updated: Phase D3 TF-RC01 reference voyage — 2026-09-05*
+*Last updated: freight ML foundation — 2026-09-05*
 *Authoritative for all agents until superseded by a team ADR.*
