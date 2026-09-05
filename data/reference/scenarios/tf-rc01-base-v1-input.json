@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "TF-RC01-BASE",
+  "scenario_version": "1.0",
+  "title": "TF-RC01 — Prototype Reference Voyage",
+  "banner": "Prototype scenario result — not an observed SAIL voyage, market freight rate, charter quote, or Baltic assessment.",
+  "calculation_as_of": "2026-09-05T12:00:00Z",
+  "route_artifact": "data/reference/routes/tf-rc01-dbct-paradip-v2.json",
+  "origin_berth_id": "DBCT-BERTH-1",
+  "destination_berth_id": "PPA-BERTH-03",
+  "vessel": {
+    "id": "00000000-0000-0000-0000-00000000d301",
+    "imo_number": null,
+    "name": "TF-SYN-PANAMAX-01",
+    "size_class": "PANAMAX",
+    "deadweight_tonnes": 82000.0,
+    "loa_metres": 229.0,
+    "beam_metres": 32.26,
+    "draft_laden_metres": 14.0,
+    "speed_laden_knots": null,
+    "fuel_consumption_mt_per_day": null,
+    "flag_iso2": null,
+    "provenance": {
+      "source_name": "TideForge TF-RC01 scenario definition",
+      "source_url": null,
+      "publisher": "TideForge",
+      "retrieved_at": "2026-09-05T12:00:00Z",
+      "effective_date": null,
+      "license_class": null,
+      "quality_class": "SYNTHETIC",
+      "is_synthetic": true,
+      "notes": "Synthetic reference vessel for deterministic prototype evaluation only; not an actual ship and not representative of all Panamax vessels."
+    },
+    "notes": "Explicit supplied scenario dimensions; no class-based inference and no real IMO identity."
+  },
+  "commodity": "COKING_COAL",
+  "parcel_tonnage_mt": "75000",
+  "laden_speed": {
+    "knots": "12.5",
+    "input_reference": "ASSUMP-LADEN-SPEED",
+    "provenance": {
+      "source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Scenario assumption, not an empirical fleet average or observed voyage speed."
+    }
+  },
+  "loading_rate": {
+    "metric_tonnes_per_hour": "4000",
+    "input_reference": "ASSUMP-LOADING-RATE",
+    "provenance": {
+      "source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Scenario productivity, not an observed DBCT loading result or equipment guarantee."
+    }
+  },
+  "discharge_rate": {
+    "metric_tonnes_per_hour": "3000",
+    "input_reference": "ASSUMP-DISCHARGE-RATE",
+    "provenance": {
+      "source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Scenario productivity, not an observed Paradip discharge result or terminal guarantee."
+    }
+  },
+  "loading_wait": {
+    "hours": "12",
+    "input_reference": "ASSUMP-LOADING-WAIT",
+    "provenance": {
+      "source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Scenario waiting time; not an observed port call."
+    }
+  },
+  "discharge_wait": {
+    "hours": "18",
+    "input_reference": "ASSUMP-DISCHARGE-WAIT",
+    "provenance": {
+      "source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Scenario waiting time; not an observed port call."
+    }
+  },
+  "other_port_wait": {
+    "hours": "6",
+    "input_reference": "ASSUMP-OTHER-WAIT",
+    "provenance": {
+      "source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Scenario waiting time; not an observed port call."
+    }
+  },
+  "fuel_consumption": {
+    "rates": [
+      {
+        "operating_mode": "LADEN_SAILING", "fuel_type": "VLSFO", "other_fuel_name": null,
+        "metric_tonnes_per_day": "30", "input_reference": "ASSUMP-FUEL-LADEN",
+        "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Scenario consumption, not an actual vessel performance record."}
+      },
+      {
+        "operating_mode": "PORT_IDLE", "fuel_type": "VLSFO", "other_fuel_name": null,
+        "metric_tonnes_per_day": "3", "input_reference": "ASSUMP-FUEL-PORT-IDLE",
+        "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Scenario consumption, not an actual vessel performance record."}
+      },
+      {
+        "operating_mode": "PORT_WORKING", "fuel_type": "VLSFO", "other_fuel_name": null,
+        "metric_tonnes_per_day": "5", "input_reference": "ASSUMP-FUEL-PORT-WORKING",
+        "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Scenario consumption, not an actual vessel performance record."}
+      }
+    ],
+    "is_complete_for_vessel": true
+  },
+  "bunker_prices": [
+    {
+      "fuel_type": "VLSFO", "other_fuel_name": null, "amount_per_metric_tonne": "650",
+      "currency": "USD", "unit": "CURRENCY_PER_METRIC_TONNE",
+      "as_of": "2026-09-05T00:00:00Z", "input_reference": "ASSUMP-BUNKER-VLSFO",
+      "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic bunker-price assumption; not current market data or a supplier quote."}
+    }
+  ],
+  "time_charter_hire": {
+    "amount_per_day": "20000", "currency": "USD", "unit": "CURRENCY_PER_DAY",
+    "days_method": "DERIVED_TOTAL_VOYAGE", "explicit_applicable_days": null,
+    "ballast_positioning_included": true, "input_reference": "ASSUMP-HIRE",
+    "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic time-charter hire assumption; not a charter quote, fixture, Baltic assessment, or current market rate."}
+  },
+  "cost_sections": [
+    {
+      "section_type": "ORIGIN_PORT", "coverage_status": "COMPLETE", "explicit_zero_confirmed": false,
+      "input_reference": "ASSUMP-ORIGIN-COSTS",
+      "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic DBCT/Hay Point port-cost scenario; not an official tariff or invoice."},
+      "lines": [
+        {"cost_id": "TFRC01-ORIGIN-PORT-DUES", "category": "PORT_DUES", "description": "Synthetic origin port-dues assumption", "amount": "50000", "currency": "USD", "direction": "CHARGE", "calculation_method": "Explicit supplied scenario amount", "input_references": ["ASSUMP-ORIGIN-COSTS"], "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Not an official tariff or invoice."}},
+        {"cost_id": "TFRC01-ORIGIN-PILOTAGE", "category": "PILOTAGE", "description": "Synthetic origin pilotage-cost assumption", "amount": "25000", "currency": "USD", "direction": "CHARGE", "calculation_method": "Explicit supplied scenario amount", "input_references": ["ASSUMP-ORIGIN-COSTS"], "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Not an official tariff or invoice."}},
+        {"cost_id": "TFRC01-ORIGIN-TOWAGE", "category": "TOWAGE", "description": "Synthetic origin towage-cost assumption", "amount": "30000", "currency": "USD", "direction": "CHARGE", "calculation_method": "Explicit supplied scenario amount", "input_references": ["ASSUMP-ORIGIN-COSTS"], "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Not an official tariff or invoice."}},
+        {"cost_id": "TFRC01-ORIGIN-AGENCY", "category": "AGENCY", "description": "Synthetic origin agency-cost assumption", "amount": "10000", "currency": "USD", "direction": "CHARGE", "calculation_method": "Explicit supplied scenario amount", "input_references": ["ASSUMP-ORIGIN-COSTS"], "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Not an official tariff or invoice."}}
+      ]
+    },
+    {
+      "section_type": "DESTINATION_PORT", "coverage_status": "COMPLETE", "explicit_zero_confirmed": false,
+      "input_reference": "ASSUMP-DESTINATION-COSTS",
+      "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic Paradip port-cost scenario; not a PPA tariff or invoice."},
+      "lines": [
+        {"cost_id": "TFRC01-DEST-PORT-DUES", "category": "PORT_DUES", "description": "Synthetic destination port-dues assumption", "amount": "60000", "currency": "USD", "direction": "CHARGE", "calculation_method": "Explicit supplied scenario amount", "input_references": ["ASSUMP-DESTINATION-COSTS"], "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Not a PPA tariff or invoice."}},
+        {"cost_id": "TFRC01-DEST-PILOTAGE", "category": "PILOTAGE", "description": "Synthetic destination pilotage-cost assumption", "amount": "20000", "currency": "USD", "direction": "CHARGE", "calculation_method": "Explicit supplied scenario amount", "input_references": ["ASSUMP-DESTINATION-COSTS"], "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Not a PPA tariff or invoice."}},
+        {"cost_id": "TFRC01-DEST-TOWAGE", "category": "TOWAGE", "description": "Synthetic destination towage-cost assumption", "amount": "25000", "currency": "USD", "direction": "CHARGE", "calculation_method": "Explicit supplied scenario amount", "input_references": ["ASSUMP-DESTINATION-COSTS"], "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Not a PPA tariff or invoice."}},
+        {"cost_id": "TFRC01-DEST-AGENCY", "category": "AGENCY", "description": "Synthetic destination agency-cost assumption", "amount": "10000", "currency": "USD", "direction": "CHARGE", "calculation_method": "Explicit supplied scenario amount", "input_references": ["ASSUMP-DESTINATION-COSTS"], "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Not a PPA tariff or invoice."}}
+      ]
+    },
+    {
+      "section_type": "TRANSIT", "coverage_status": "COMPLETE", "lines": [], "explicit_zero_confirmed": true, "input_reference": "ASSUMP-TRANSIT-ZERO",
+      "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Explicit scenario assumption that no separate canal/transit charge is modelled."}
+    },
+    {
+      "section_type": "COMMERCIAL_ADJUSTMENTS", "coverage_status": "COMPLETE", "lines": [], "explicit_zero_confirmed": true, "input_reference": "ASSUMP-COMMERCIAL-ZERO",
+      "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Explicit scenario assumption of zero demurrage/despatch; not an observed commercial outcome."}
+    },
+    {
+      "section_type": "OTHER", "coverage_status": "COMPLETE", "lines": [], "explicit_zero_confirmed": true, "input_reference": "ASSUMP-OTHER-ZERO",
+      "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Explicit scenario assumption that no additional cost category is modelled."}
+    }
+  ],
+  "economic_assumptions": [
+    {"assumption_id": "ASSUMP-PARCEL", "label": "Prototype parcel tonnage", "classification": "SCENARIO_ASSUMPTION", "value_description": "75,000 metric tonnes", "notes": "Synthetic procurement input, not a SAIL requirement.", "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"assumption_id": "ASSUMP-VESSEL", "label": "Synthetic reference vessel", "classification": "SCENARIO_ASSUMPTION", "value_description": "TF-SYN-PANAMAX-01 explicit particulars", "notes": "Not an actual or representative vessel.", "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"assumption_id": "ASSUMP-LADEN-SPEED", "label": "Laden speed", "classification": "SCENARIO_ASSUMPTION", "value_description": "12.5 knots", "notes": null, "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"assumption_id": "ASSUMP-LOADING-RATE", "label": "Loading productivity", "classification": "SCENARIO_ASSUMPTION", "value_description": "4,000 MT/hour", "notes": null, "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"assumption_id": "ASSUMP-DISCHARGE-RATE", "label": "Discharge productivity", "classification": "SCENARIO_ASSUMPTION", "value_description": "3,000 MT/hour", "notes": null, "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"assumption_id": "ASSUMP-LOADING-WAIT", "label": "Loading wait", "classification": "SCENARIO_ASSUMPTION", "value_description": "12 hours", "notes": null, "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"assumption_id": "ASSUMP-DISCHARGE-WAIT", "label": "Discharge wait", "classification": "SCENARIO_ASSUMPTION", "value_description": "18 hours", "notes": null, "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"assumption_id": "ASSUMP-OTHER-WAIT", "label": "Other port wait", "classification": "SCENARIO_ASSUMPTION", "value_description": "6 hours", "notes": null, "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"assumption_id": "ASSUMP-FUEL-LADEN", "label": "Laden VLSFO consumption", "classification": "SCENARIO_ASSUMPTION", "value_description": "30 MT/day", "notes": null, "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"assumption_id": "ASSUMP-FUEL-PORT-IDLE", "label": "Port-idle VLSFO consumption", "classification": "SCENARIO_ASSUMPTION", "value_description": "3 MT/day", "notes": null, "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"assumption_id": "ASSUMP-FUEL-PORT-WORKING", "label": "Port-working VLSFO consumption", "classification": "SCENARIO_ASSUMPTION", "value_description": "5 MT/day", "notes": null, "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"assumption_id": "ASSUMP-BUNKER-VLSFO", "label": "VLSFO bunker price", "classification": "SCENARIO_ASSUMPTION", "value_description": "USD 650/MT", "notes": "Not market data.", "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"assumption_id": "ASSUMP-HIRE", "label": "Time-charter hire", "classification": "SCENARIO_ASSUMPTION", "value_description": "USD 20,000/day over derived total voyage days", "notes": "Not a quote, fixture, market rate, or Baltic assessment.", "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"assumption_id": "ASSUMP-ORIGIN-COSTS", "label": "Origin port costs", "classification": "SCENARIO_ASSUMPTION", "value_description": "USD 115,000 supplied synthetic lines", "notes": "Not official DBCT/Hay Point tariffs.", "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"assumption_id": "ASSUMP-DESTINATION-COSTS", "label": "Destination port costs", "classification": "SCENARIO_ASSUMPTION", "value_description": "USD 115,000 supplied synthetic lines", "notes": "Not official PPA tariffs.", "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"assumption_id": "ASSUMP-TRANSIT-ZERO", "label": "Transit costs", "classification": "SCENARIO_ASSUMPTION", "value_description": "Explicit scenario zero", "notes": "No separate canal/transit charge modelled.", "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"assumption_id": "ASSUMP-COMMERCIAL-ZERO", "label": "Commercial adjustments", "classification": "SCENARIO_ASSUMPTION", "value_description": "Explicit scenario zero", "notes": "No demurrage or despatch modelled.", "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"assumption_id": "ASSUMP-OTHER-ZERO", "label": "Other costs", "classification": "SCENARIO_ASSUMPTION", "value_description": "Explicit scenario zero", "notes": "No other cost category modelled.", "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}}
+  ],
+  "classified_inputs": [
+    {"input_id": "FACT-DBCT-IDENTITY", "label": "DBCT and Port of Hay Point identity", "classification": "AUTHORITATIVE_OBSERVED", "value_description": "Dalrymple Bay Coal Terminal in the Port of Hay Point", "notes": null, "provenance": {"source_name": "DBCT History", "source_url": "https://www.dbct.com.au/history", "publisher": "Dalrymple Bay Coal Terminal Pty Ltd", "retrieved_at": "2026-09-04T07:34:47.243620Z", "effective_date": null, "license_class": null, "quality_class": "AUTHORITATIVE", "is_synthetic": false, "notes": "Official terminal/port hierarchy."}},
+    {"input_id": "FACT-DBCT-BERTHS", "label": "DBCT berth restrictions and equipment capability", "classification": "AUTHORITATIVE_OBSERVED", "value_description": "Installed DBCT authoritative snapshot; design-depth and equipment semantics retained without promoting them to operating guarantees", "notes": null, "provenance": {"source_name": "Requirements for Vessels at DBCT", "source_url": "https://www.dbct.com.au/requirements-for-vessels-at-dbct", "publisher": "Dalrymple Bay Coal Terminal Pty Ltd", "retrieved_at": "2026-09-04T07:34:47.243620Z", "effective_date": null, "license_class": null, "quality_class": "AUTHORITATIVE", "is_synthetic": false, "notes": "Official DBCT technical table."}},
+    {"input_id": "FACT-HAY-POINT-BRAVO", "label": "Hay Point Pilot Boarding Area Bravo", "classification": "AUTHORITATIVE_OBSERVED", "value_description": "21°13.3' S, 149°21.2' E; default pilot boarding position for arrivals", "notes": "Maritime-access reference, not a berth or certified ocean waypoint.", "provenance": {"source_name": "Port Procedures and Information for Shipping – Port of Hay Point, July 2026", "source_url": "https://www.publications.qld.gov.au/dataset/c9e7f224-162a-44bb-9bbe-8f356b6c0963/resource/9aae3caf-1e13-4809-8955-42926bc278c2", "publisher": "Queensland Department of Transport and Main Roads / Maritime Safety Queensland", "retrieved_at": "2026-09-05T00:00:00Z", "effective_date": null, "license_class": "CC-BY-4.0", "quality_class": "AUTHORITATIVE", "is_synthetic": false, "notes": "Official pilot-boarding reference."}},
+    {"input_id": "FACT-PARADIP-BERTH", "label": "Paradip berth restrictions", "classification": "AUTHORITATIVE_OBSERVED", "value_description": "PPA-BERTH-03 New Coal Import Berth authoritative snapshot", "notes": null, "provenance": {"source_name": "Berth Specifications", "source_url": "https://paradipport.gov.in/berth-specifications/", "publisher": "Paradip Port Authority", "retrieved_at": "2026-09-04T02:52:35.397332Z", "effective_date": null, "license_class": null, "quality_class": "AUTHORITATIVE", "is_synthetic": false, "notes": "Official normalized berth table."}},
+    {"input_id": "FACT-PARADIP-PORT-POINT", "label": "Paradip port-level maritime reference", "classification": "AUTHORITATIVE_OBSERVED", "value_description": "20°15'58.63\"N, 86°40'27.34\"E port location", "notes": "Not an exact pilot boarding location.", "provenance": {"source_name": "Know Your Port – Location", "source_url": "https://paradipport.gov.in/know-your-port/", "publisher": "Paradip Port Authority", "retrieved_at": "2026-09-05T00:00:00Z", "effective_date": null, "license_class": null, "quality_class": "AUTHORITATIVE", "is_synthetic": false, "notes": "Official port location."}},
+    {"input_id": "FACT-MARITIME-ROUTE", "label": "SCGraph maritime-route approximation", "classification": "AUTHORITATIVE_OBSERVED", "value_description": "Versioned SCGraph 3.4.1/Marnet result with fingerprint and supersession lineage", "notes": "Analytical approximation, not a passage plan.", "provenance": {"source_name": "SCGraph 3.4.1 with Marnet maritime network", "source_url": "https://github.com/connor-makowski/scgraph/tree/3.4.1", "publisher": "SCGraph open-source project", "retrieved_at": "2026-09-05T00:00:00Z", "effective_date": null, "license_class": "MIT; Marnet-derived source attribution: searoute-py Apache-2.0", "quality_class": "PUBLIC_THIRD_PARTY", "is_synthetic": false, "notes": "Reproducible analytical route calculation."}},
+    {"input_id": "ASSUMP-PROCUREMENT", "label": "Procurement and parcel", "classification": "SCENARIO_ASSUMPTION", "value_description": "Synthetic coking-coal prototype; 75,000 MT evaluated parcel", "notes": "Not a SAIL record.", "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"input_id": "ASSUMP-VESSEL-PARTICULARS", "label": "Reference vessel particulars", "classification": "SCENARIO_ASSUMPTION", "value_description": "TF-SYN-PANAMAX-01; 82,000 DWT, 229 m LOA, 32.26 m beam, 14.0 m laden draft; IMO null", "notes": "Not representative of all Panamax vessels.", "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"input_id": "ASSUMP-SPEED", "label": "Laden speed", "classification": "SCENARIO_ASSUMPTION", "value_description": "12.5 knots", "notes": null, "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"input_id": "ASSUMP-LOADING", "label": "Loading productivity", "classification": "SCENARIO_ASSUMPTION", "value_description": "4,000 MT/hour", "notes": null, "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"input_id": "ASSUMP-DISCHARGE", "label": "Discharge productivity", "classification": "SCENARIO_ASSUMPTION", "value_description": "3,000 MT/hour", "notes": null, "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"input_id": "ASSUMP-WAITS", "label": "Waiting times", "classification": "SCENARIO_ASSUMPTION", "value_description": "12 h loading, 18 h discharge, 6 h other port wait", "notes": null, "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"input_id": "ASSUMP-FUEL", "label": "VLSFO consumption", "classification": "SCENARIO_ASSUMPTION", "value_description": "30 MT/day laden, 3 MT/day port idle, 5 MT/day port working", "notes": null, "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"input_id": "ASSUMP-BUNKER", "label": "Bunker price", "classification": "SCENARIO_ASSUMPTION", "value_description": "USD 650/MT VLSFO", "notes": "Not current market data.", "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"input_id": "ASSUMP-HIRE-RATE", "label": "Time-charter hire", "classification": "SCENARIO_ASSUMPTION", "value_description": "USD 20,000/day over derived voyage days", "notes": "Not a fixture, quote, or market assessment.", "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"input_id": "ASSUMP-PORT-COSTS", "label": "Origin and destination port costs", "classification": "SCENARIO_ASSUMPTION", "value_description": "Explicit synthetic lines totalling USD 115,000 at each end", "notes": "Not official tariffs or invoices.", "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"input_id": "ASSUMP-EXPLICIT-ZEROS", "label": "Transit, commercial adjustment, and other costs", "classification": "SCENARIO_ASSUMPTION", "value_description": "Explicit scenario zeros", "notes": "Zeros are confirmed assumptions, not substitutions for missing values.", "provenance": {"source_name": "TideForge TF-RC01 scenario definition", "source_url": null, "publisher": "TideForge", "retrieved_at": "2026-09-05T12:00:00Z", "effective_date": null, "license_class": null, "quality_class": "SYNTHETIC", "is_synthetic": true, "notes": "Synthetic scenario assumption."}},
+    {"input_id": "UNKNOWN-PARADIP-PILOT-COORDINATE", "label": "Exact Paradip pilot boarding coordinate", "classification": "UNKNOWN", "value_description": null, "notes": "PPA prose is not converted into an invented coordinate.", "provenance": {"source_name": null, "source_url": null, "publisher": null, "retrieved_at": null, "effective_date": null, "license_class": null, "quality_class": "UNKNOWN", "is_synthetic": false, "notes": "Current authoritative exact coordinate not installed."}},
+    {"input_id": "UNKNOWN-DBCT-OPERATING-LIMITS", "label": "DBCT admissible LOA, beam, and vessel-draft limits", "classification": "UNKNOWN", "value_description": null, "notes": "Design references are not promoted to legal acceptance limits.", "provenance": {"source_name": null, "source_url": null, "publisher": null, "retrieved_at": null, "effective_date": null, "license_class": null, "quality_class": "UNKNOWN", "is_synthetic": false, "notes": "No authoritative admissible limit encoded in the installed snapshot."}},
+    {"input_id": "UNKNOWN-ACTUAL-COMMERCIAL-VOYAGE", "label": "Actual SAIL voyage, market freight, charter quote, and verified savings", "classification": "UNKNOWN", "value_description": null, "notes": "No such evidence is claimed by this prototype.", "provenance": {"source_name": null, "source_url": null, "publisher": null, "retrieved_at": null, "effective_date": null, "license_class": null, "quality_class": "UNKNOWN", "is_synthetic": false, "notes": "Deliberately unresolved."}}
+  ],
+  "provenance": {
+    "source_name": "TideForge TF-RC01 scenario definition",
+    "source_url": null,
+    "publisher": "TideForge",
+    "retrieved_at": "2026-09-05T12:00:00Z",
+    "effective_date": null,
+    "license_class": null,
+    "quality_class": "SYNTHETIC",
+    "is_synthetic": true,
+    "notes": "Synthetic prototype scenario for deterministic engine validation only; must never drive live chartering decisions."
+  }
+}

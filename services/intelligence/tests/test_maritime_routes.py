@@ -69,16 +69,24 @@ def provider(**updates: Any) -> ScgraphMaritimeDistanceProvider:
     return ScgraphMaritimeDistanceProvider(**kwargs)
 
 
-def test_endpoint_coordinates_are_authoritative_port_references() -> None:
-    endpoints = load_route_endpoint_registry().endpoints
-    assert {item.location_id for item in endpoints} == {"DBCT", "PORT-PARADIP"}
-    assert all(item.coordinate_quality == "AUTHORITATIVE_PORT_REFERENCE" for item in endpoints)
-    assert all(item.reference_point is not None for item in endpoints)
+def test_endpoint_coordinates_preserve_asymmetric_authoritative_semantics() -> None:
+    endpoints = {
+        item.location_id: item for item in load_route_endpoint_registry().endpoints
+    }
+    assert set(endpoints) == {"DBCT", "PORT-PARADIP"}
+    assert endpoints["DBCT"].coordinate_quality == (
+        "AUTHORITATIVE_PILOT_BOARDING_REFERENCE"
+    )
+    assert endpoints["PORT-PARADIP"].coordinate_quality == (
+        "AUTHORITATIVE_PORT_LEVEL_MARITIME_REFERENCE"
+    )
+    assert all(item.reference_point is not None for item in endpoints.values())
     assert all(
         item.reference_point is not None
-        and item.reference_point.provenance.quality_class == ProvenanceQuality.AUTHORITATIVE
+        and item.reference_point.provenance.quality_class
+        == ProvenanceQuality.AUTHORITATIVE
         and not item.reference_point.provenance.is_synthetic
-        for item in endpoints
+        for item in endpoints.values()
     )
 
 
@@ -108,14 +116,14 @@ def test_distance_uses_explicit_kilometre_to_nautical_mile_conversion() -> None:
     assert result.distance.provider_unit == "km"
     assert result.distance.method == "kilometres / 1.852"
     assert result.distance.nautical_miles == result.distance.provider_value / Decimal("1.852")
-    assert result.distance.nautical_miles == Decimal("4919.489737383106911447084233")
+    assert result.distance.nautical_miles == Decimal("4916.595275967742440604751620")
 
 
 def test_geometry_is_valid_geojson_longitude_latitude() -> None:
     geometry = provider().distance(request()).geometry
     assert geometry is not None
     assert geometry.type == "LineString"
-    assert geometry.coordinates[0] == (149.316667, -21.266667)
+    assert geometry.coordinates[0] == (149.35333333333332, -21.221666666666668)
     assert geometry.coordinates[-1] == (86.67426111111111, 20.26628611111111)
     assert len(geometry.coordinates) == 35
 
@@ -140,7 +148,9 @@ def test_snap_metadata_and_large_snap_warning_are_exposed() -> None:
     result = provider().distance(request())
     assert result.origin.snap is not None
     assert result.destination.snap is not None
-    assert result.origin.snap.snap_distance_nm > Decimal("41")
+    assert result.origin.snap.snap_distance_nm == Decimal(
+        "38.58812233539595032397408207"
+    )
     assert result.origin.snap.exceeds_warning_threshold is True
     assert result.destination.snap.snap_distance_nm < Decimal("17")
     assert result.destination.snap.exceeds_warning_threshold is False
@@ -159,7 +169,7 @@ def test_geodesic_lower_bound_and_route_ratio_are_reported() -> None:
     checks = provider().distance(request()).sanity_checks
     assert checks is not None
     assert checks.geodesic_lower_bound_passed is True
-    assert checks.geodesic_lower_bound_nm == Decimal("4441.341882412103131749460043")
+    assert checks.geodesic_lower_bound_nm == Decimal("4441.774476500109611231101512")
     assert Decimal("1.10") < checks.maritime_to_geodesic_ratio < Decimal("1.11")
 
 
@@ -361,3 +371,38 @@ def test_tf_rc01_reference_artifact_validates_and_preserves_warning() -> None:
         "a63ede0bdf547eee1478e53cfc56ba7b97a679c986b98fa2a548f82a98fc17f2"
     )
     assert route.origin.snap is not None and route.origin.snap.exceeds_warning_threshold
+
+
+def test_tf_rc01_v2_artifact_supersedes_but_does_not_overwrite_v1() -> None:
+    from domain.maritime_routes import MaritimeRouteResult
+
+    v1_path = REPOSITORY_ROOT / "data/reference/routes/tf-rc01-dbct-paradip.json"
+    v2_path = REPOSITORY_ROOT / "data/reference/routes/tf-rc01-dbct-paradip-v2.json"
+    v1 = MaritimeRouteResult.model_validate_json(v1_path.read_text(encoding="utf-8"))
+    v2 = MaritimeRouteResult.model_validate_json(v2_path.read_text(encoding="utf-8"))
+    assert v1.fingerprint is not None and v2.fingerprint is not None
+    assert v2.lineage is not None
+    assert v2.lineage.supersedes_fingerprint == v1.fingerprint.fingerprint
+    assert v2.fingerprint.fingerprint == (
+        "db8f3bcf2b7459c8d876ccbf65088b783d0d0a2213ebe2bc9709f74b5f594895"
+    )
+    assert v1.origin.snap is not None and v2.origin.snap is not None
+    assert v2.origin.snap.snap_distance_nm < v1.origin.snap.snap_distance_nm
+    assert v2.origin.snap.exceeds_warning_threshold is True
+
+
+def test_v2_artifact_fingerprint_is_reproduced_offline() -> None:
+    from domain.maritime_routes import MaritimeRouteResult
+
+    artifact_path = REPOSITORY_ROOT / "data/reference/routes/tf-rc01-dbct-paradip-v2.json"
+    artifact = MaritimeRouteResult.model_validate_json(
+        artifact_path.read_text(encoding="utf-8")
+    )
+    recalculated = provider(
+        clock=lambda: artifact.calculated_at,
+        network_version=artifact.network_version,
+    ).distance(
+        request(route_id=artifact.route_id)
+    )
+    assert recalculated.fingerprint == artifact.fingerprint
+    assert recalculated.distance == artifact.distance

@@ -183,6 +183,13 @@ class Vessel(BaseModel):
     provenance: Provenance = Field(default=UNKNOWN_PROVENANCE)
     notes: str | None = None
 
+    @model_validator(mode="after")
+    def reject_real_identity_for_synthetic_vessel(self) -> Vessel:
+        """Keep synthetic reference vessels disjoint from real ship identities."""
+        if self.provenance.is_synthetic and self.imo_number is not None:
+            raise ValueError("Synthetic reference vessels must not receive an IMO number.")
+        return self
+
 
 # ── ProcurementRequirement ────────────────────────────────────────────────────
 

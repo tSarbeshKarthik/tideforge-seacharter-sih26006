@@ -1,0 +1,1908 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "TF-RC01-BASE",
+  "scenario_version": "1.0",
+  "title": "TF-RC01 — Prototype Reference Voyage",
+  "banner": "Prototype scenario result — not an observed SAIL voyage, market freight rate, charter quote, or Baltic assessment.",
+  "status": "CALCULATED_WITH_FEASIBILITY_CAVEATS",
+  "analytical_economics_completed": true,
+  "operationally_executable": false,
+  "route_artifact": "data/reference/routes/tf-rc01-dbct-paradip-v2.json",
+  "route": {
+    "schema_version": "1.0",
+    "route_id": "TF-RC01-DBCT-PARADIP-V2",
+    "label": "Open-source maritime-route approximation",
+    "status": "RESOLVED",
+    "failure_code": null,
+    "provider_id": "SCGraph",
+    "provider_version": "3.4.1",
+    "network_id": "marnet",
+    "network_version": "scgraph-3.4.1@04a46a3161d0c5cb57164a844c06df0589e11d5d",
+    "network_sha256": "de1ee5c22a19e248219c6eb83a50e61709cdebb56f7cd7067ac368a89f61d515",
+    "origin": {
+      "reference": {
+        "location_id": "DBCT",
+        "name": "Dalrymple Bay Coal Terminal / Port of Hay Point",
+        "port_id": "PORT-HAY-POINT",
+        "terminal_id": "DBCT",
+        "coordinate_quality": "AUTHORITATIVE_PILOT_BOARDING_REFERENCE",
+        "reference_point": {
+          "semantic": "PILOT_BOARDING_REFERENCE",
+          "latitude": -21.221666666666668,
+          "longitude": 149.35333333333332,
+          "source_description": "Decimal conversion of Queensland Government Pilot Boarding Area Bravo at 21°13.3' S, 149°21.2' E. The source identifies Bravo as the default pilot boarding position for arrivals.",
+          "provenance": {
+            "source_name": "Port Procedures and Information for Shipping – Port of Hay Point, July 2026",
+            "source_url": "https://www.publications.qld.gov.au/dataset/c9e7f224-162a-44bb-9bbe-8f356b6c0963/resource/9aae3caf-1e13-4809-8955-42926bc278c2",
+            "publisher": "Queensland Department of Transport and Main Roads / Maritime Safety Queensland",
+            "retrieved_at": "2026-09-05T00:00:00Z",
+            "effective_date": null,
+            "license_class": "CC-BY-4.0",
+            "quality_class": "AUTHORITATIVE",
+            "is_synthetic": false,
+            "notes": "Official pilot-boarding reference for maritime-access modelling. The source says vessels must not approach closer to the berths than pilot boarding positions without a port pilot aboard. It is not a DBCT berth, shiploader coordinate, official ocean-route waypoint, or certified route point."
+          }
+        },
+        "notes": "Hay Point maritime-access reference only. Terminal identity remains DBCT, but this coordinate does not locate a DBCT berth or shiploader."
+      },
+      "snap": {
+        "requested_coordinate": {
+          "latitude": -21.221666666666668,
+          "longitude": 149.35333333333332
+        },
+        "snapped_coordinate": {
+          "latitude": -21.0,
+          "longitude": 150.0
+        },
+        "snap_distance_nm": "38.58812233539595032397408207",
+        "warning_threshold_nm": "25",
+        "exceeds_warning_threshold": true
+      }
+    },
+    "destination": {
+      "reference": {
+        "location_id": "PORT-PARADIP",
+        "name": "Paradip Port",
+        "port_id": "PORT-PARADIP",
+        "terminal_id": null,
+        "coordinate_quality": "AUTHORITATIVE_PORT_LEVEL_MARITIME_REFERENCE",
+        "reference_point": {
+          "semantic": "PORT_LEVEL_MARITIME_REFERENCE",
+          "latitude": 20.26628611111111,
+          "longitude": 86.67426111111111,
+          "source_description": "Decimal conversion of the Paradip Port Authority location 20°15'58.63\"N, 86°40'27.34\"E; port-level analytical reference only.",
+          "provenance": {
+            "source_name": "Know Your Port – Location",
+            "source_url": "https://paradipport.gov.in/know-your-port/",
+            "publisher": "Paradip Port Authority",
+            "retrieved_at": "2026-09-05T00:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "AUTHORITATIVE",
+            "is_synthetic": false,
+            "notes": "Official DMS coordinate converted deterministically to decimal degrees. It is not a berth coordinate or certified navigation point."
+          }
+        },
+        "notes": "Authoritative port-level maritime reference. PPA describes its pilot boarding ground approximately in prose, but no current authoritative exact coordinate is installed; no pilot coordinate is derived or invented."
+      },
+      "snap": {
+        "requested_coordinate": {
+          "latitude": 20.26628611111111,
+          "longitude": 86.67426111111111
+        },
+        "snapped_coordinate": {
+          "latitude": 20.0,
+          "longitude": 86.7709
+        },
+        "snap_distance_nm": "16.89059959316904967602591793",
+        "warning_threshold_nm": "25",
+        "exceeds_warning_threshold": false
+      }
+    },
+    "geometry": {
+      "type": "LineString",
+      "coordinates": [
+        [
+          149.35333333333332,
+          -21.221666666666668
+        ],
+        [
+          150.0,
+          -21.0
+        ],
+        [
+          148.7391,
+          -20.0
+        ],
+        [
+          147.1,
+          -18.7
+        ],
+        [
+          146.0,
+          -16.7
+        ],
+        [
+          145.4,
+          -14.7
+        ],
+        [
+          142.133,
+          -10.55
+        ],
+        [
+          138.7553,
+          -10.0
+        ],
+        [
+          137.1476,
+          -9.7382
+        ],
+        [
+          136.8834,
+          -9.6952
+        ],
+        [
+          132.0,
+          -8.9
+        ],
+        [
+          127.45,
+          -8.3167
+        ],
+        [
+          125.7,
+          -8.0
+        ],
+        [
+          122.6,
+          -6.3
+        ],
+        [
+          121.0,
+          -5.5
+        ],
+        [
+          119.2,
+          -5.9
+        ],
+        [
+          119.1055,
+          -5.879
+        ],
+        [
+          116.95,
+          -5.4
+        ],
+        [
+          114.1001,
+          -4.5797
+        ],
+        [
+          113.756,
+          -4.4807
+        ],
+        [
+          110.7,
+          -3.6
+        ],
+        [
+          107.3,
+          -1.5
+        ],
+        [
+          105.1654,
+          0.0
+        ],
+        [
+          103.6,
+          1.1
+        ],
+        [
+          102.0,
+          2.0
+        ],
+        [
+          100.6,
+          3.2
+        ],
+        [
+          97.0,
+          7.0
+        ],
+        [
+          95.523,
+          10.0
+        ],
+        [
+          95.1751,
+          10.7066
+        ],
+        [
+          93.3,
+          14.4
+        ],
+        [
+          89.7274,
+          18.8489
+        ],
+        [
+          88.803,
+          20.0
+        ],
+        [
+          88.0,
+          21.0
+        ],
+        [
+          86.7709,
+          20.0
+        ],
+        [
+          86.67426111111111,
+          20.26628611111111
+        ]
+      ]
+    },
+    "distance": {
+      "provider_value": "9105.534451092259",
+      "provider_unit": "km",
+      "nautical_miles": "4916.595275967742440604751620",
+      "method": "kilometres / 1.852",
+      "standard": "SI nautical mile = exactly 1852 metres"
+    },
+    "calculated_at": "2026-09-05T12:00:00Z",
+    "route_classification": "MARITIME_ROUTE_APPROXIMATION",
+    "fingerprint": {
+      "provider_id": "SCGraph",
+      "provider_version": "3.4.1",
+      "network_version": "scgraph-3.4.1@04a46a3161d0c5cb57164a844c06df0589e11d5d",
+      "origin": {
+        "latitude": -21.221666666666668,
+        "longitude": 149.35333333333332
+      },
+      "destination": {
+        "latitude": 20.26628611111111,
+        "longitude": 86.67426111111111
+      },
+      "routing_options": {
+        "algorithm": "dijkstra",
+        "snap_warning_threshold_nm": "25",
+        "route_ratio_review_threshold": "2",
+        "excluded_passages": []
+      },
+      "result_hash": "32d742378a62af10c187abcf8529bf8dd69ade943b4cc819f1e8d892a587e70a",
+      "fingerprint": "db8f3bcf2b7459c8d876ccbf65088b783d0d0a2213ebe2bc9709f74b5f594895"
+    },
+    "lineage": {
+      "artifact_version": "2.0",
+      "supersedes_artifact": "data/reference/routes/tf-rc01-dbct-paradip.json",
+      "supersedes_fingerprint": "a63ede0bdf547eee1478e53cfc56ba7b97a679c986b98fa2a548f82a98fc17f2",
+      "change_reason": "Harden the origin endpoint from a Hay Point port reference to authoritative Pilot Boarding Area Bravo while preserving the prior route artifact."
+    },
+    "sanity_checks": {
+      "geodesic_lower_bound_nm": "4441.774476500109611231101512",
+      "maritime_to_geodesic_ratio": "1.106898898622553943178292000",
+      "geodesic_lower_bound_passed": true,
+      "geometry_valid": true,
+      "antimeridian_crossing": false
+    },
+    "provenance": {
+      "source_name": "SCGraph 3.4.1 with Marnet maritime network",
+      "source_url": "https://github.com/connor-makowski/scgraph/tree/3.4.1",
+      "publisher": "SCGraph open-source project",
+      "retrieved_at": "2026-09-05T00:00:00Z",
+      "effective_date": null,
+      "license_class": "MIT; Marnet-derived source attribution: searoute-py Apache-2.0",
+      "quality_class": "PUBLIC_THIRD_PARTY",
+      "is_synthetic": false,
+      "notes": "Derived analytical route using network scgraph-3.4.1@04a46a3161d0c5cb57164a844c06df0589e11d5d, SHA-256 de1ee5c22a19e248219c6eb83a50e61709cdebb56f7cd7067ac368a89f61d515. TideForge route distances generated from the open-source routing graph are analytical approximations for procurement/voyage-economics modelling and are not certified navigational routes or passage plans."
+    },
+    "warnings": [
+      "TideForge route distances generated from the open-source routing graph are analytical approximations for procurement/voyage-economics modelling and are not certified navigational routes or passage plans.",
+      "Origin graph snap distance 38.58812233539595032397408207 NM exceeds the configured 25 NM review threshold."
+    ],
+    "navigational_disclaimer": "TideForge route distances generated from the open-source routing graph are analytical approximations for procurement/voyage-economics modelling and are not certified navigational routes or passage plans."
+  },
+  "vessel": {
+    "id": "00000000-0000-0000-0000-00000000d301",
+    "imo_number": null,
+    "name": "TF-SYN-PANAMAX-01",
+    "size_class": "PANAMAX",
+    "deadweight_tonnes": 82000.0,
+    "loa_metres": 229.0,
+    "beam_metres": 32.26,
+    "draft_laden_metres": 14.0,
+    "speed_laden_knots": null,
+    "fuel_consumption_mt_per_day": null,
+    "flag_iso2": null,
+    "provenance": {
+      "source_name": "TideForge TF-RC01 scenario definition",
+      "source_url": null,
+      "publisher": "TideForge",
+      "retrieved_at": "2026-09-05T12:00:00Z",
+      "effective_date": null,
+      "license_class": null,
+      "quality_class": "SYNTHETIC",
+      "is_synthetic": true,
+      "notes": "Synthetic reference vessel for deterministic prototype evaluation only; not an actual ship and not representative of all Panamax vessels."
+    },
+    "notes": "Explicit supplied scenario dimensions; no class-based inference and no real IMO identity."
+  },
+  "origin_feasibility": {
+    "reference_id": "dbct-hay-point-2026-07-02-59f02da8699d",
+    "port_id": "PORT-HAY-POINT",
+    "terminal_id": "DBCT",
+    "berth_id": "DBCT-BERTH-1",
+    "overall_status": "UNKNOWN",
+    "checks": [
+      {
+        "check": "COMMODITY",
+        "status": "FEASIBLE",
+        "reason_code": "TERMINAL_COMMODITY_MATCH",
+        "reason": "Requested COKING_COAL matches DBCT's direct official coking-coal source statement.",
+        "actual_value": "COKING_COAL",
+        "limit_value": "COKING_COAL"
+      },
+      {
+        "check": "LOA",
+        "status": "UNKNOWN",
+        "reason_code": "DBCT_ADMISSIBLE_LOA_LIMIT_UNPUBLISHED",
+        "reason": "Vessel LOA is 229 m, but the parsed official source does not publish an admissible DBCT vessel LOA limit.",
+        "actual_value": 229.0,
+        "limit_value": null
+      },
+      {
+        "check": "BEAM",
+        "status": "UNKNOWN",
+        "reason_code": "DBCT_ADMISSIBLE_BEAM_LIMIT_UNPUBLISHED",
+        "reason": "Vessel BEAM is 32.26 m, but the parsed official source does not publish an admissible DBCT vessel BEAM limit.",
+        "actual_value": 32.26,
+        "limit_value": null
+      },
+      {
+        "check": "DRAFT",
+        "status": "UNKNOWN",
+        "reason_code": "BERTH_DESIGN_DEPTH_NOT_DRAFT_LIMIT",
+        "reason": "Vessel draft 14 m is below the published 19.6 m LAT berth design depth, but design depth is not an admissible vessel-draft limit and UKC/tide rules are absent.",
+        "actual_value": 14.0,
+        "limit_value": 19.6
+      },
+      {
+        "check": "DESIGN_VESSEL_TONNAGE",
+        "status": "CONDITIONAL",
+        "reason_code": "DESIGN_VESSEL_REFERENCE_REQUIRES_TERMINAL_CONFIRMATION",
+        "reason": "Vessel DWT is 82000 t and the source states a 220000 t Design Vessel Maximum, but these values cannot be treated as directly comparable because the source does not identify the design value's tonnage basis or define it as an absolute legal DWT acceptance limit.",
+        "actual_value": 82000.0,
+        "limit_value": 220000.0
+      }
+    ],
+    "conditions": [
+      {
+        "code": "DEPTH_REFERENCE_REQUIRES_UKC_AND_TIDE_ASSESSMENT",
+        "description": "Published design/channel/manoeuvring depths cannot independently establish admissible vessel draft.",
+        "source_semantic": "BERTH_DESIGN_DEPTH"
+      },
+      {
+        "code": "TERMINAL_VESSEL_ACCEPTANCE_REQUIRED",
+        "description": "The design-vessel reference is not an absolute legal DWT acceptance limit.",
+        "source_semantic": "DESIGN_VESSEL_MAXIMUM"
+      }
+    ],
+    "reasons": [
+      "Requested COKING_COAL matches DBCT's direct official coking-coal source statement.",
+      "Vessel LOA is 229 m, but the parsed official source does not publish an admissible DBCT vessel LOA limit.",
+      "Vessel BEAM is 32.26 m, but the parsed official source does not publish an admissible DBCT vessel BEAM limit.",
+      "Vessel draft 14 m is below the published 19.6 m LAT berth design depth, but design depth is not an admissible vessel-draft limit and UKC/tide rules are absent.",
+      "Vessel DWT is 82000 t and the source states a 220000 t Design Vessel Maximum, but these values cannot be treated as directly comparable because the source does not identify the design value's tonnage basis or define it as an absolute legal DWT acceptance limit."
+    ],
+    "source_provenance": {
+      "source_name": "Requirements for Vessels at DBCT",
+      "source_url": "https://www.dbct.com.au/requirements-for-vessels-at-dbct",
+      "publisher": "Dalrymple Bay Coal Terminal Pty Ltd",
+      "retrieved_at": "2026-09-04T07:34:47.243620Z",
+      "effective_date": null,
+      "license_class": null,
+      "quality_class": "AUTHORITATIVE",
+      "is_synthetic": false,
+      "notes": "Official DBCT technical table. Design depths are not vessel-draft limits, and Design Vessel Maximum is not promoted to a legal DWT limit."
+    }
+  },
+  "destination_feasibility": {
+    "reference_id": "ppa-paradip-berths-2026-02-23-481d55d9dbd8",
+    "berth_id": "PPA-BERTH-03",
+    "overall_status": "FEASIBLE",
+    "checks": [
+      {
+        "check": "COMMODITY",
+        "status": "FEASIBLE",
+        "reason_code": "COMMODITY_MATCH",
+        "reason": "Requested COKING_COAL matches the source-derived commodity mapping.",
+        "actual_value": "COKING_COAL",
+        "limit_value": "COKING_COAL"
+      },
+      {
+        "check": "LOA",
+        "status": "FEASIBLE",
+        "reason_code": "LOA_WITHIN_LIMIT",
+        "reason": "Vessel LOA 229 m is within the admissible 300 m limit.",
+        "actual_value": 229.0,
+        "limit_value": 300.0
+      },
+      {
+        "check": "BEAM",
+        "status": "FEASIBLE",
+        "reason_code": "BEAM_WITHIN_LIMIT",
+        "reason": "Vessel BEAM 32.26 m is within the admissible 46 m limit.",
+        "actual_value": 32.26,
+        "limit_value": 46.0
+      },
+      {
+        "check": "DRAFT",
+        "status": "FEASIBLE",
+        "reason_code": "DRAFT_WITHIN_LIMIT",
+        "reason": "Vessel DRAFT 14 m is within the admissible 16 m limit.",
+        "actual_value": 14.0,
+        "limit_value": 16.0
+      }
+    ],
+    "conditions": [],
+    "reasons": [
+      "Requested COKING_COAL matches the source-derived commodity mapping.",
+      "Vessel LOA 229 m is within the admissible 300 m limit.",
+      "Vessel BEAM 32.26 m is within the admissible 46 m limit.",
+      "Vessel DRAFT 14 m is within the admissible 16 m limit."
+    ],
+    "source_provenance": {
+      "source_name": "Berth Specifications",
+      "source_url": "https://paradipport.gov.in/berth-specifications/",
+      "publisher": "Paradip Port Authority",
+      "retrieved_at": "2026-09-04T02:52:35.397332Z",
+      "effective_date": null,
+      "license_class": null,
+      "quality_class": "AUTHORITATIVE",
+      "is_synthetic": false,
+      "notes": "Official page update date is stored separately from effective_date; the page does not state that its update date is an operational effective date."
+    }
+  },
+  "feasibility_gate": {
+    "aggregate_status": "UNKNOWN",
+    "permits_analytical_economics": true,
+    "operationally_cleared": false,
+    "evaluation_order": "ORIGIN_AND_DESTINATION_FEASIBILITY_BEFORE_VOYAGE_ECONOMICS",
+    "notes": [
+      "Analytical economics may proceed through CONDITIONAL or UNKNOWN status, but the result is not operational clearance.",
+      "Any REJECTED material constraint blocks voyage-economics execution."
+    ]
+  },
+  "economics_result": {
+    "schema_version": "1.0",
+    "engine_version": "voyage-economics-1.0.0",
+    "voyage_id": "TF-RC01-BASE-V1",
+    "voyage_reference": "TF-RC01 — Prototype Reference Voyage",
+    "calculated_at": "2026-09-05T12:00:00Z",
+    "cost_semantic": "IMPLIED_VOYAGE_ECONOMIC_COST",
+    "market_freight_rate": null,
+    "feasibility_status": "UNKNOWN",
+    "feasibility_warnings": [
+      "DBCT: UNKNOWN: Requested COKING_COAL matches DBCT's direct official coking-coal source statement.",
+      "DBCT: UNKNOWN: Vessel LOA is 229 m, but the parsed official source does not publish an admissible DBCT vessel LOA limit.",
+      "DBCT: UNKNOWN: Vessel BEAM is 32.26 m, but the parsed official source does not publish an admissible DBCT vessel BEAM limit.",
+      "DBCT: UNKNOWN: Vessel draft 14 m is below the published 19.6 m LAT berth design depth, but design depth is not an admissible vessel-draft limit and UKC/tide rules are absent.",
+      "DBCT: UNKNOWN: Vessel DWT is 82000 t and the source states a 220000 t Design Vessel Maximum, but these values cannot be treated as directly comparable because the source does not identify the design value's tonnage basis or define it as an absolute legal DWT acceptance limit.",
+      "Synthetic assumption retained: ASSUMP-PARCEL",
+      "Synthetic assumption retained: ASSUMP-VESSEL",
+      "Synthetic assumption retained: ASSUMP-LADEN-SPEED",
+      "Synthetic assumption retained: ASSUMP-LOADING-RATE",
+      "Synthetic assumption retained: ASSUMP-DISCHARGE-RATE",
+      "Synthetic assumption retained: ASSUMP-LOADING-WAIT",
+      "Synthetic assumption retained: ASSUMP-DISCHARGE-WAIT",
+      "Synthetic assumption retained: ASSUMP-OTHER-WAIT",
+      "Synthetic assumption retained: ASSUMP-FUEL-LADEN",
+      "Synthetic assumption retained: ASSUMP-FUEL-PORT-IDLE",
+      "Synthetic assumption retained: ASSUMP-FUEL-PORT-WORKING",
+      "Synthetic assumption retained: ASSUMP-BUNKER-VLSFO",
+      "Synthetic assumption retained: ASSUMP-HIRE",
+      "Synthetic assumption retained: ASSUMP-ORIGIN-COSTS",
+      "Synthetic assumption retained: ASSUMP-DESTINATION-COSTS",
+      "Synthetic assumption retained: ASSUMP-TRANSIT-ZERO",
+      "Synthetic assumption retained: ASSUMP-COMMERCIAL-ZERO",
+      "Synthetic assumption retained: ASSUMP-OTHER-ZERO",
+      "Synthetic datum retained: ASSUMP-LADEN-SPEED",
+      "Synthetic datum retained: ASSUMP-LOADING-RATE",
+      "Synthetic datum retained: ASSUMP-DISCHARGE-RATE",
+      "Synthetic datum retained: ASSUMP-LOADING-WAIT",
+      "Synthetic datum retained: ASSUMP-DISCHARGE-WAIT",
+      "Synthetic datum retained: ASSUMP-OTHER-WAIT",
+      "Synthetic datum retained: ASSUMP-HIRE",
+      "Synthetic datum retained: ASSUMP-FUEL-LADEN",
+      "Synthetic datum retained: ASSUMP-FUEL-PORT-IDLE",
+      "Synthetic datum retained: ASSUMP-FUEL-PORT-WORKING",
+      "Synthetic datum retained: ASSUMP-BUNKER-VLSFO",
+      "Synthetic datum retained: ASSUMP-ORIGIN-COSTS",
+      "Synthetic datum retained: ASSUMP-ORIGIN-COSTS",
+      "Synthetic datum retained: ASSUMP-ORIGIN-COSTS",
+      "Synthetic datum retained: ASSUMP-ORIGIN-COSTS",
+      "Synthetic datum retained: ASSUMP-ORIGIN-COSTS",
+      "Synthetic datum retained: ASSUMP-DESTINATION-COSTS",
+      "Synthetic datum retained: ASSUMP-DESTINATION-COSTS",
+      "Synthetic datum retained: ASSUMP-DESTINATION-COSTS",
+      "Synthetic datum retained: ASSUMP-DESTINATION-COSTS",
+      "Synthetic datum retained: ASSUMP-DESTINATION-COSTS",
+      "Synthetic datum retained: ASSUMP-TRANSIT-ZERO",
+      "Synthetic datum retained: ASSUMP-COMMERCIAL-ZERO",
+      "Synthetic datum retained: ASSUMP-OTHER-ZERO",
+      "Synthetic datum retained: request",
+      "laden distance uses MARITIME_ROUTE_APPROXIMATION."
+    ],
+    "executable": false,
+    "timeline": {
+      "ballast_sea_days": null,
+      "laden_sea_days": "16.38865091989247480201583873",
+      "loading_days": "0.78125",
+      "discharge_days": "1.041666666666666666666666667",
+      "loading_wait_days": "0.5",
+      "discharge_wait_days": "0.75",
+      "other_port_wait_days": "0.25",
+      "total_voyage_days": "19.71156758655914146868250540",
+      "calculation_lineage": [
+        {
+          "component": "LADEN_SEA",
+          "duration_days": "16.38865091989247480201583873",
+          "calculation_method": "nautical_miles (MARITIME_ROUTE_APPROXIMATION) / knots / 24",
+          "input_references": [
+            "MARITIME-ROUTE-DB8F3BCF2B7459C8D876CCBF65088B783D0D0A2213EBE2BC9709F74B5F594895",
+            "ASSUMP-LADEN-SPEED"
+          ]
+        },
+        {
+          "component": "LOADING",
+          "duration_days": "0.78125",
+          "calculation_method": "parcel_tonnage_mt / loading_mt_per_hour / 24",
+          "input_references": [
+            "ASSUMP-LOADING-RATE"
+          ]
+        },
+        {
+          "component": "DISCHARGE",
+          "duration_days": "1.041666666666666666666666667",
+          "calculation_method": "parcel_tonnage_mt / discharge_mt_per_hour / 24",
+          "input_references": [
+            "ASSUMP-DISCHARGE-RATE"
+          ]
+        },
+        {
+          "component": "LOADING_WAIT",
+          "duration_days": "0.5",
+          "calculation_method": "explicit_hours / 24",
+          "input_references": [
+            "ASSUMP-LOADING-WAIT"
+          ]
+        },
+        {
+          "component": "DISCHARGE_WAIT",
+          "duration_days": "0.75",
+          "calculation_method": "explicit_hours / 24",
+          "input_references": [
+            "ASSUMP-DISCHARGE-WAIT"
+          ]
+        },
+        {
+          "component": "OTHER_PORT_WAIT",
+          "duration_days": "0.25",
+          "calculation_method": "explicit_hours / 24",
+          "input_references": [
+            "ASSUMP-OTHER-WAIT"
+          ]
+        },
+        {
+          "component": "TOTAL_VOYAGE",
+          "duration_days": "19.71156758655914146868250540",
+          "calculation_method": "sum of all applicable known timeline components",
+          "input_references": [
+            "MARITIME-ROUTE-DB8F3BCF2B7459C8D876CCBF65088B783D0D0A2213EBE2BC9709F74B5F594895",
+            "ASSUMP-LADEN-SPEED",
+            "ASSUMP-LOADING-RATE",
+            "ASSUMP-DISCHARGE-RATE",
+            "ASSUMP-LOADING-WAIT",
+            "ASSUMP-DISCHARGE-WAIT",
+            "ASSUMP-OTHER-WAIT"
+          ]
+        }
+      ]
+    },
+    "fuel_breakdown": [
+      {
+        "activity": "LADEN_SEA",
+        "operating_mode": "LADEN_SAILING",
+        "fuel_type": "VLSFO",
+        "other_fuel_name": null,
+        "duration_days": "16.38865091989247480201583873",
+        "consumption_rate_mt_per_day": "30",
+        "quantity_metric_tonnes": "491.6595275967742440604751619",
+        "bunker_price_per_metric_tonne": "650",
+        "cost_amount": "319578.6929379032586393088552",
+        "currency": "USD",
+        "input_references": [
+          "ASSUMP-FUEL-LADEN",
+          "ASSUMP-BUNKER-VLSFO"
+        ]
+      },
+      {
+        "activity": "LOADING",
+        "operating_mode": "PORT_WORKING",
+        "fuel_type": "VLSFO",
+        "other_fuel_name": null,
+        "duration_days": "0.78125",
+        "consumption_rate_mt_per_day": "5",
+        "quantity_metric_tonnes": "3.90625",
+        "bunker_price_per_metric_tonne": "650",
+        "cost_amount": "2539.06250",
+        "currency": "USD",
+        "input_references": [
+          "ASSUMP-FUEL-PORT-WORKING",
+          "ASSUMP-BUNKER-VLSFO"
+        ]
+      },
+      {
+        "activity": "DISCHARGING",
+        "operating_mode": "PORT_WORKING",
+        "fuel_type": "VLSFO",
+        "other_fuel_name": null,
+        "duration_days": "1.041666666666666666666666667",
+        "consumption_rate_mt_per_day": "5",
+        "quantity_metric_tonnes": "5.208333333333333333333333335",
+        "bunker_price_per_metric_tonne": "650",
+        "cost_amount": "3385.416666666666666666666668",
+        "currency": "USD",
+        "input_references": [
+          "ASSUMP-FUEL-PORT-WORKING",
+          "ASSUMP-BUNKER-VLSFO"
+        ]
+      },
+      {
+        "activity": "LOADING_WAIT",
+        "operating_mode": "PORT_IDLE",
+        "fuel_type": "VLSFO",
+        "other_fuel_name": null,
+        "duration_days": "0.5",
+        "consumption_rate_mt_per_day": "3",
+        "quantity_metric_tonnes": "1.5",
+        "bunker_price_per_metric_tonne": "650",
+        "cost_amount": "975.0",
+        "currency": "USD",
+        "input_references": [
+          "ASSUMP-FUEL-PORT-IDLE",
+          "ASSUMP-BUNKER-VLSFO"
+        ]
+      },
+      {
+        "activity": "DISCHARGE_WAIT",
+        "operating_mode": "PORT_IDLE",
+        "fuel_type": "VLSFO",
+        "other_fuel_name": null,
+        "duration_days": "0.75",
+        "consumption_rate_mt_per_day": "3",
+        "quantity_metric_tonnes": "2.25",
+        "bunker_price_per_metric_tonne": "650",
+        "cost_amount": "1462.50",
+        "currency": "USD",
+        "input_references": [
+          "ASSUMP-FUEL-PORT-IDLE",
+          "ASSUMP-BUNKER-VLSFO"
+        ]
+      },
+      {
+        "activity": "OTHER_PORT_WAIT",
+        "operating_mode": "PORT_IDLE",
+        "fuel_type": "VLSFO",
+        "other_fuel_name": null,
+        "duration_days": "0.25",
+        "consumption_rate_mt_per_day": "3",
+        "quantity_metric_tonnes": "0.75",
+        "bunker_price_per_metric_tonne": "650",
+        "cost_amount": "487.50",
+        "currency": "USD",
+        "input_references": [
+          "ASSUMP-FUEL-PORT-IDLE",
+          "ASSUMP-BUNKER-VLSFO"
+        ]
+      }
+    ],
+    "cost_lines": [
+      {
+        "cost_line_id": "FUEL-LADEN_SEA-VLSFO",
+        "category": "LADEN_BUNKER",
+        "description": "LADEN_SEA VLSFO consumption",
+        "amount": "319578.6929379032586393088552",
+        "currency": "USD",
+        "direction": "CHARGE",
+        "calculation_method": "duration_days * consumption_mt_per_day * bunker_price_per_mt",
+        "input_references": [
+          "ASSUMP-FUEL-LADEN",
+          "ASSUMP-BUNKER-VLSFO"
+        ],
+        "provenance": [
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Scenario consumption, not an actual vessel performance record."
+          },
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Synthetic bunker-price assumption; not current market data or a supplier quote."
+          }
+        ]
+      },
+      {
+        "cost_line_id": "FUEL-LOADING-VLSFO",
+        "category": "PORT_WORKING_BUNKER",
+        "description": "LOADING VLSFO consumption",
+        "amount": "2539.06250",
+        "currency": "USD",
+        "direction": "CHARGE",
+        "calculation_method": "duration_days * consumption_mt_per_day * bunker_price_per_mt",
+        "input_references": [
+          "ASSUMP-FUEL-PORT-WORKING",
+          "ASSUMP-BUNKER-VLSFO"
+        ],
+        "provenance": [
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Scenario consumption, not an actual vessel performance record."
+          },
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Synthetic bunker-price assumption; not current market data or a supplier quote."
+          }
+        ]
+      },
+      {
+        "cost_line_id": "FUEL-DISCHARGING-VLSFO",
+        "category": "PORT_WORKING_BUNKER",
+        "description": "DISCHARGING VLSFO consumption",
+        "amount": "3385.416666666666666666666668",
+        "currency": "USD",
+        "direction": "CHARGE",
+        "calculation_method": "duration_days * consumption_mt_per_day * bunker_price_per_mt",
+        "input_references": [
+          "ASSUMP-FUEL-PORT-WORKING",
+          "ASSUMP-BUNKER-VLSFO"
+        ],
+        "provenance": [
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Scenario consumption, not an actual vessel performance record."
+          },
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Synthetic bunker-price assumption; not current market data or a supplier quote."
+          }
+        ]
+      },
+      {
+        "cost_line_id": "FUEL-LOADING_WAIT-VLSFO",
+        "category": "WAITING_BUNKER",
+        "description": "LOADING_WAIT VLSFO consumption",
+        "amount": "975.0",
+        "currency": "USD",
+        "direction": "CHARGE",
+        "calculation_method": "duration_days * consumption_mt_per_day * bunker_price_per_mt",
+        "input_references": [
+          "ASSUMP-FUEL-PORT-IDLE",
+          "ASSUMP-BUNKER-VLSFO"
+        ],
+        "provenance": [
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Scenario consumption, not an actual vessel performance record."
+          },
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Synthetic bunker-price assumption; not current market data or a supplier quote."
+          }
+        ]
+      },
+      {
+        "cost_line_id": "FUEL-DISCHARGE_WAIT-VLSFO",
+        "category": "WAITING_BUNKER",
+        "description": "DISCHARGE_WAIT VLSFO consumption",
+        "amount": "1462.50",
+        "currency": "USD",
+        "direction": "CHARGE",
+        "calculation_method": "duration_days * consumption_mt_per_day * bunker_price_per_mt",
+        "input_references": [
+          "ASSUMP-FUEL-PORT-IDLE",
+          "ASSUMP-BUNKER-VLSFO"
+        ],
+        "provenance": [
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Scenario consumption, not an actual vessel performance record."
+          },
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Synthetic bunker-price assumption; not current market data or a supplier quote."
+          }
+        ]
+      },
+      {
+        "cost_line_id": "FUEL-OTHER_PORT_WAIT-VLSFO",
+        "category": "WAITING_BUNKER",
+        "description": "OTHER_PORT_WAIT VLSFO consumption",
+        "amount": "487.50",
+        "currency": "USD",
+        "direction": "CHARGE",
+        "calculation_method": "duration_days * consumption_mt_per_day * bunker_price_per_mt",
+        "input_references": [
+          "ASSUMP-FUEL-PORT-IDLE",
+          "ASSUMP-BUNKER-VLSFO"
+        ],
+        "provenance": [
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Scenario consumption, not an actual vessel performance record."
+          },
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Synthetic bunker-price assumption; not current market data or a supplier quote."
+          }
+        ]
+      },
+      {
+        "cost_line_id": "TFRC01-ORIGIN-PORT-DUES",
+        "category": "PORT_DUES",
+        "description": "Synthetic origin port-dues assumption",
+        "amount": "50000",
+        "currency": "USD",
+        "direction": "CHARGE",
+        "calculation_method": "Explicit supplied scenario amount",
+        "input_references": [
+          "ASSUMP-ORIGIN-COSTS"
+        ],
+        "provenance": [
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Not an official tariff or invoice."
+          }
+        ]
+      },
+      {
+        "cost_line_id": "TFRC01-ORIGIN-PILOTAGE",
+        "category": "PILOTAGE",
+        "description": "Synthetic origin pilotage-cost assumption",
+        "amount": "25000",
+        "currency": "USD",
+        "direction": "CHARGE",
+        "calculation_method": "Explicit supplied scenario amount",
+        "input_references": [
+          "ASSUMP-ORIGIN-COSTS"
+        ],
+        "provenance": [
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Not an official tariff or invoice."
+          }
+        ]
+      },
+      {
+        "cost_line_id": "TFRC01-ORIGIN-TOWAGE",
+        "category": "TOWAGE",
+        "description": "Synthetic origin towage-cost assumption",
+        "amount": "30000",
+        "currency": "USD",
+        "direction": "CHARGE",
+        "calculation_method": "Explicit supplied scenario amount",
+        "input_references": [
+          "ASSUMP-ORIGIN-COSTS"
+        ],
+        "provenance": [
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Not an official tariff or invoice."
+          }
+        ]
+      },
+      {
+        "cost_line_id": "TFRC01-ORIGIN-AGENCY",
+        "category": "AGENCY",
+        "description": "Synthetic origin agency-cost assumption",
+        "amount": "10000",
+        "currency": "USD",
+        "direction": "CHARGE",
+        "calculation_method": "Explicit supplied scenario amount",
+        "input_references": [
+          "ASSUMP-ORIGIN-COSTS"
+        ],
+        "provenance": [
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Not an official tariff or invoice."
+          }
+        ]
+      },
+      {
+        "cost_line_id": "TFRC01-DEST-PORT-DUES",
+        "category": "PORT_DUES",
+        "description": "Synthetic destination port-dues assumption",
+        "amount": "60000",
+        "currency": "USD",
+        "direction": "CHARGE",
+        "calculation_method": "Explicit supplied scenario amount",
+        "input_references": [
+          "ASSUMP-DESTINATION-COSTS"
+        ],
+        "provenance": [
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Not a PPA tariff or invoice."
+          }
+        ]
+      },
+      {
+        "cost_line_id": "TFRC01-DEST-PILOTAGE",
+        "category": "PILOTAGE",
+        "description": "Synthetic destination pilotage-cost assumption",
+        "amount": "20000",
+        "currency": "USD",
+        "direction": "CHARGE",
+        "calculation_method": "Explicit supplied scenario amount",
+        "input_references": [
+          "ASSUMP-DESTINATION-COSTS"
+        ],
+        "provenance": [
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Not a PPA tariff or invoice."
+          }
+        ]
+      },
+      {
+        "cost_line_id": "TFRC01-DEST-TOWAGE",
+        "category": "TOWAGE",
+        "description": "Synthetic destination towage-cost assumption",
+        "amount": "25000",
+        "currency": "USD",
+        "direction": "CHARGE",
+        "calculation_method": "Explicit supplied scenario amount",
+        "input_references": [
+          "ASSUMP-DESTINATION-COSTS"
+        ],
+        "provenance": [
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Not a PPA tariff or invoice."
+          }
+        ]
+      },
+      {
+        "cost_line_id": "TFRC01-DEST-AGENCY",
+        "category": "AGENCY",
+        "description": "Synthetic destination agency-cost assumption",
+        "amount": "10000",
+        "currency": "USD",
+        "direction": "CHARGE",
+        "calculation_method": "Explicit supplied scenario amount",
+        "input_references": [
+          "ASSUMP-DESTINATION-COSTS"
+        ],
+        "provenance": [
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Not a PPA tariff or invoice."
+          }
+        ]
+      },
+      {
+        "cost_line_id": "TIME-CHARTER-HIRE",
+        "category": "HIRE",
+        "description": "Explicit time-charter hire",
+        "amount": "394231.3517311828293736501080",
+        "currency": "USD",
+        "direction": "CHARGE",
+        "calculation_method": "daily_hire * applicable_days (DERIVED_TOTAL_VOYAGE)",
+        "input_references": [
+          "ASSUMP-HIRE"
+        ],
+        "provenance": [
+          {
+            "source_name": "TideForge TF-RC01 scenario definition",
+            "source_url": null,
+            "publisher": "TideForge",
+            "retrieved_at": "2026-09-05T12:00:00Z",
+            "effective_date": null,
+            "license_class": null,
+            "quality_class": "SYNTHETIC",
+            "is_synthetic": true,
+            "notes": "Synthetic time-charter hire assumption; not a charter quote, fixture, Baltic assessment, or current market rate."
+          }
+        ]
+      }
+    ],
+    "known_cost_subtotal": "952659.5238357527546796256299",
+    "total_voyage_cost": "952659.5238357527546796256299",
+    "implied_voyage_economic_cost_per_delivered_tonne": "12.70212698447670339572834173",
+    "delivered_tonnage_mt": "75000",
+    "delivered_tonnage_basis": "PARCEL_TONNAGE",
+    "completeness_status": "COMPLETE",
+    "missing_inputs": [],
+    "assumptions": [
+      {
+        "assumption_id": "MARITIME-ROUTE-DB8F3BCF2B7459C8D876CCBF65088B783D0D0A2213EBE2BC9709F74B5F594895",
+        "label": "Open-source maritime-route approximation",
+        "classification": "MODEL_ESTIMATED",
+        "value_description": "SCGraph 3.4.1 / scgraph-3.4.1@04a46a3161d0c5cb57164a844c06df0589e11d5d analytical route",
+        "provenance": {
+          "source_name": "SCGraph 3.4.1 with Marnet maritime network",
+          "source_url": "https://github.com/connor-makowski/scgraph/tree/3.4.1",
+          "publisher": "SCGraph open-source project",
+          "retrieved_at": "2026-09-05T00:00:00Z",
+          "effective_date": null,
+          "license_class": "MIT; Marnet-derived source attribution: searoute-py Apache-2.0",
+          "quality_class": "PUBLIC_THIRD_PARTY",
+          "is_synthetic": false,
+          "notes": "Derived analytical route using network scgraph-3.4.1@04a46a3161d0c5cb57164a844c06df0589e11d5d, SHA-256 de1ee5c22a19e248219c6eb83a50e61709cdebb56f7cd7067ac368a89f61d515. TideForge route distances generated from the open-source routing graph are analytical approximations for procurement/voyage-economics modelling and are not certified navigational routes or passage plans."
+        },
+        "notes": "TideForge route distances generated from the open-source routing graph are analytical approximations for procurement/voyage-economics modelling and are not certified navigational routes or passage plans."
+      },
+      {
+        "assumption_id": "ASSUMP-PARCEL",
+        "label": "Prototype parcel tonnage",
+        "classification": "SCENARIO_ASSUMPTION",
+        "value_description": "75,000 metric tonnes",
+        "provenance": {
+          "source_name": "TideForge TF-RC01 scenario definition",
+          "source_url": null,
+          "publisher": "TideForge",
+          "retrieved_at": "2026-09-05T12:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "SYNTHETIC",
+          "is_synthetic": true,
+          "notes": "Synthetic scenario assumption."
+        },
+        "notes": "Synthetic procurement input, not a SAIL requirement."
+      },
+      {
+        "assumption_id": "ASSUMP-VESSEL",
+        "label": "Synthetic reference vessel",
+        "classification": "SCENARIO_ASSUMPTION",
+        "value_description": "TF-SYN-PANAMAX-01 explicit particulars",
+        "provenance": {
+          "source_name": "TideForge TF-RC01 scenario definition",
+          "source_url": null,
+          "publisher": "TideForge",
+          "retrieved_at": "2026-09-05T12:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "SYNTHETIC",
+          "is_synthetic": true,
+          "notes": "Synthetic scenario assumption."
+        },
+        "notes": "Not an actual or representative vessel."
+      },
+      {
+        "assumption_id": "ASSUMP-LADEN-SPEED",
+        "label": "Laden speed",
+        "classification": "SCENARIO_ASSUMPTION",
+        "value_description": "12.5 knots",
+        "provenance": {
+          "source_name": "TideForge TF-RC01 scenario definition",
+          "source_url": null,
+          "publisher": "TideForge",
+          "retrieved_at": "2026-09-05T12:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "SYNTHETIC",
+          "is_synthetic": true,
+          "notes": "Synthetic scenario assumption."
+        },
+        "notes": null
+      },
+      {
+        "assumption_id": "ASSUMP-LOADING-RATE",
+        "label": "Loading productivity",
+        "classification": "SCENARIO_ASSUMPTION",
+        "value_description": "4,000 MT/hour",
+        "provenance": {
+          "source_name": "TideForge TF-RC01 scenario definition",
+          "source_url": null,
+          "publisher": "TideForge",
+          "retrieved_at": "2026-09-05T12:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "SYNTHETIC",
+          "is_synthetic": true,
+          "notes": "Synthetic scenario assumption."
+        },
+        "notes": null
+      },
+      {
+        "assumption_id": "ASSUMP-DISCHARGE-RATE",
+        "label": "Discharge productivity",
+        "classification": "SCENARIO_ASSUMPTION",
+        "value_description": "3,000 MT/hour",
+        "provenance": {
+          "source_name": "TideForge TF-RC01 scenario definition",
+          "source_url": null,
+          "publisher": "TideForge",
+          "retrieved_at": "2026-09-05T12:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "SYNTHETIC",
+          "is_synthetic": true,
+          "notes": "Synthetic scenario assumption."
+        },
+        "notes": null
+      },
+      {
+        "assumption_id": "ASSUMP-LOADING-WAIT",
+        "label": "Loading wait",
+        "classification": "SCENARIO_ASSUMPTION",
+        "value_description": "12 hours",
+        "provenance": {
+          "source_name": "TideForge TF-RC01 scenario definition",
+          "source_url": null,
+          "publisher": "TideForge",
+          "retrieved_at": "2026-09-05T12:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "SYNTHETIC",
+          "is_synthetic": true,
+          "notes": "Synthetic scenario assumption."
+        },
+        "notes": null
+      },
+      {
+        "assumption_id": "ASSUMP-DISCHARGE-WAIT",
+        "label": "Discharge wait",
+        "classification": "SCENARIO_ASSUMPTION",
+        "value_description": "18 hours",
+        "provenance": {
+          "source_name": "TideForge TF-RC01 scenario definition",
+          "source_url": null,
+          "publisher": "TideForge",
+          "retrieved_at": "2026-09-05T12:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "SYNTHETIC",
+          "is_synthetic": true,
+          "notes": "Synthetic scenario assumption."
+        },
+        "notes": null
+      },
+      {
+        "assumption_id": "ASSUMP-OTHER-WAIT",
+        "label": "Other port wait",
+        "classification": "SCENARIO_ASSUMPTION",
+        "value_description": "6 hours",
+        "provenance": {
+          "source_name": "TideForge TF-RC01 scenario definition",
+          "source_url": null,
+          "publisher": "TideForge",
+          "retrieved_at": "2026-09-05T12:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "SYNTHETIC",
+          "is_synthetic": true,
+          "notes": "Synthetic scenario assumption."
+        },
+        "notes": null
+      },
+      {
+        "assumption_id": "ASSUMP-FUEL-LADEN",
+        "label": "Laden VLSFO consumption",
+        "classification": "SCENARIO_ASSUMPTION",
+        "value_description": "30 MT/day",
+        "provenance": {
+          "source_name": "TideForge TF-RC01 scenario definition",
+          "source_url": null,
+          "publisher": "TideForge",
+          "retrieved_at": "2026-09-05T12:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "SYNTHETIC",
+          "is_synthetic": true,
+          "notes": "Synthetic scenario assumption."
+        },
+        "notes": null
+      },
+      {
+        "assumption_id": "ASSUMP-FUEL-PORT-IDLE",
+        "label": "Port-idle VLSFO consumption",
+        "classification": "SCENARIO_ASSUMPTION",
+        "value_description": "3 MT/day",
+        "provenance": {
+          "source_name": "TideForge TF-RC01 scenario definition",
+          "source_url": null,
+          "publisher": "TideForge",
+          "retrieved_at": "2026-09-05T12:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "SYNTHETIC",
+          "is_synthetic": true,
+          "notes": "Synthetic scenario assumption."
+        },
+        "notes": null
+      },
+      {
+        "assumption_id": "ASSUMP-FUEL-PORT-WORKING",
+        "label": "Port-working VLSFO consumption",
+        "classification": "SCENARIO_ASSUMPTION",
+        "value_description": "5 MT/day",
+        "provenance": {
+          "source_name": "TideForge TF-RC01 scenario definition",
+          "source_url": null,
+          "publisher": "TideForge",
+          "retrieved_at": "2026-09-05T12:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "SYNTHETIC",
+          "is_synthetic": true,
+          "notes": "Synthetic scenario assumption."
+        },
+        "notes": null
+      },
+      {
+        "assumption_id": "ASSUMP-BUNKER-VLSFO",
+        "label": "VLSFO bunker price",
+        "classification": "SCENARIO_ASSUMPTION",
+        "value_description": "USD 650/MT",
+        "provenance": {
+          "source_name": "TideForge TF-RC01 scenario definition",
+          "source_url": null,
+          "publisher": "TideForge",
+          "retrieved_at": "2026-09-05T12:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "SYNTHETIC",
+          "is_synthetic": true,
+          "notes": "Synthetic scenario assumption."
+        },
+        "notes": "Not market data."
+      },
+      {
+        "assumption_id": "ASSUMP-HIRE",
+        "label": "Time-charter hire",
+        "classification": "SCENARIO_ASSUMPTION",
+        "value_description": "USD 20,000/day over derived total voyage days",
+        "provenance": {
+          "source_name": "TideForge TF-RC01 scenario definition",
+          "source_url": null,
+          "publisher": "TideForge",
+          "retrieved_at": "2026-09-05T12:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "SYNTHETIC",
+          "is_synthetic": true,
+          "notes": "Synthetic scenario assumption."
+        },
+        "notes": "Not a quote, fixture, market rate, or Baltic assessment."
+      },
+      {
+        "assumption_id": "ASSUMP-ORIGIN-COSTS",
+        "label": "Origin port costs",
+        "classification": "SCENARIO_ASSUMPTION",
+        "value_description": "USD 115,000 supplied synthetic lines",
+        "provenance": {
+          "source_name": "TideForge TF-RC01 scenario definition",
+          "source_url": null,
+          "publisher": "TideForge",
+          "retrieved_at": "2026-09-05T12:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "SYNTHETIC",
+          "is_synthetic": true,
+          "notes": "Synthetic scenario assumption."
+        },
+        "notes": "Not official DBCT/Hay Point tariffs."
+      },
+      {
+        "assumption_id": "ASSUMP-DESTINATION-COSTS",
+        "label": "Destination port costs",
+        "classification": "SCENARIO_ASSUMPTION",
+        "value_description": "USD 115,000 supplied synthetic lines",
+        "provenance": {
+          "source_name": "TideForge TF-RC01 scenario definition",
+          "source_url": null,
+          "publisher": "TideForge",
+          "retrieved_at": "2026-09-05T12:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "SYNTHETIC",
+          "is_synthetic": true,
+          "notes": "Synthetic scenario assumption."
+        },
+        "notes": "Not official PPA tariffs."
+      },
+      {
+        "assumption_id": "ASSUMP-TRANSIT-ZERO",
+        "label": "Transit costs",
+        "classification": "SCENARIO_ASSUMPTION",
+        "value_description": "Explicit scenario zero",
+        "provenance": {
+          "source_name": "TideForge TF-RC01 scenario definition",
+          "source_url": null,
+          "publisher": "TideForge",
+          "retrieved_at": "2026-09-05T12:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "SYNTHETIC",
+          "is_synthetic": true,
+          "notes": "Synthetic scenario assumption."
+        },
+        "notes": "No separate canal/transit charge modelled."
+      },
+      {
+        "assumption_id": "ASSUMP-COMMERCIAL-ZERO",
+        "label": "Commercial adjustments",
+        "classification": "SCENARIO_ASSUMPTION",
+        "value_description": "Explicit scenario zero",
+        "provenance": {
+          "source_name": "TideForge TF-RC01 scenario definition",
+          "source_url": null,
+          "publisher": "TideForge",
+          "retrieved_at": "2026-09-05T12:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "SYNTHETIC",
+          "is_synthetic": true,
+          "notes": "Synthetic scenario assumption."
+        },
+        "notes": "No demurrage or despatch modelled."
+      },
+      {
+        "assumption_id": "ASSUMP-OTHER-ZERO",
+        "label": "Other costs",
+        "classification": "SCENARIO_ASSUMPTION",
+        "value_description": "Explicit scenario zero",
+        "provenance": {
+          "source_name": "TideForge TF-RC01 scenario definition",
+          "source_url": null,
+          "publisher": "TideForge",
+          "retrieved_at": "2026-09-05T12:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "SYNTHETIC",
+          "is_synthetic": true,
+          "notes": "Synthetic scenario assumption."
+        },
+        "notes": "No other cost category modelled."
+      }
+    ],
+    "quoted_market_freight": null,
+    "provenance": {
+      "source_name": "TideForge TF-RC01 scenario definition",
+      "source_url": null,
+      "publisher": "TideForge",
+      "retrieved_at": "2026-09-05T12:00:00Z",
+      "effective_date": null,
+      "license_class": null,
+      "quality_class": "SYNTHETIC",
+      "is_synthetic": true,
+      "notes": "Synthetic prototype scenario for deterministic engine validation only; must never drive live chartering decisions."
+    }
+  },
+  "classified_inputs": [
+    {
+      "input_id": "FACT-DBCT-IDENTITY",
+      "label": "DBCT and Port of Hay Point identity",
+      "classification": "AUTHORITATIVE_OBSERVED",
+      "value_description": "Dalrymple Bay Coal Terminal in the Port of Hay Point",
+      "provenance": {
+        "source_name": "DBCT History",
+        "source_url": "https://www.dbct.com.au/history",
+        "publisher": "Dalrymple Bay Coal Terminal Pty Ltd",
+        "retrieved_at": "2026-09-04T07:34:47.243620Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official terminal/port hierarchy."
+      },
+      "notes": null
+    },
+    {
+      "input_id": "FACT-DBCT-BERTHS",
+      "label": "DBCT berth restrictions and equipment capability",
+      "classification": "AUTHORITATIVE_OBSERVED",
+      "value_description": "Installed DBCT authoritative snapshot; design-depth and equipment semantics retained without promoting them to operating guarantees",
+      "provenance": {
+        "source_name": "Requirements for Vessels at DBCT",
+        "source_url": "https://www.dbct.com.au/requirements-for-vessels-at-dbct",
+        "publisher": "Dalrymple Bay Coal Terminal Pty Ltd",
+        "retrieved_at": "2026-09-04T07:34:47.243620Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official DBCT technical table."
+      },
+      "notes": null
+    },
+    {
+      "input_id": "FACT-HAY-POINT-BRAVO",
+      "label": "Hay Point Pilot Boarding Area Bravo",
+      "classification": "AUTHORITATIVE_OBSERVED",
+      "value_description": "21°13.3' S, 149°21.2' E; default pilot boarding position for arrivals",
+      "provenance": {
+        "source_name": "Port Procedures and Information for Shipping – Port of Hay Point, July 2026",
+        "source_url": "https://www.publications.qld.gov.au/dataset/c9e7f224-162a-44bb-9bbe-8f356b6c0963/resource/9aae3caf-1e13-4809-8955-42926bc278c2",
+        "publisher": "Queensland Department of Transport and Main Roads / Maritime Safety Queensland",
+        "retrieved_at": "2026-09-05T00:00:00Z",
+        "effective_date": null,
+        "license_class": "CC-BY-4.0",
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official pilot-boarding reference."
+      },
+      "notes": "Maritime-access reference, not a berth or certified ocean waypoint."
+    },
+    {
+      "input_id": "FACT-PARADIP-BERTH",
+      "label": "Paradip berth restrictions",
+      "classification": "AUTHORITATIVE_OBSERVED",
+      "value_description": "PPA-BERTH-03 New Coal Import Berth authoritative snapshot",
+      "provenance": {
+        "source_name": "Berth Specifications",
+        "source_url": "https://paradipport.gov.in/berth-specifications/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-04T02:52:35.397332Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official normalized berth table."
+      },
+      "notes": null
+    },
+    {
+      "input_id": "FACT-PARADIP-PORT-POINT",
+      "label": "Paradip port-level maritime reference",
+      "classification": "AUTHORITATIVE_OBSERVED",
+      "value_description": "20°15'58.63\"N, 86°40'27.34\"E port location",
+      "provenance": {
+        "source_name": "Know Your Port – Location",
+        "source_url": "https://paradipport.gov.in/know-your-port/",
+        "publisher": "Paradip Port Authority",
+        "retrieved_at": "2026-09-05T00:00:00Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "AUTHORITATIVE",
+        "is_synthetic": false,
+        "notes": "Official port location."
+      },
+      "notes": "Not an exact pilot boarding location."
+    },
+    {
+      "input_id": "FACT-MARITIME-ROUTE",
+      "label": "SCGraph maritime-route approximation",
+      "classification": "AUTHORITATIVE_OBSERVED",
+      "value_description": "Versioned SCGraph 3.4.1/Marnet result with fingerprint and supersession lineage",
+      "provenance": {
+        "source_name": "SCGraph 3.4.1 with Marnet maritime network",
+        "source_url": "https://github.com/connor-makowski/scgraph/tree/3.4.1",
+        "publisher": "SCGraph open-source project",
+        "retrieved_at": "2026-09-05T00:00:00Z",
+        "effective_date": null,
+        "license_class": "MIT; Marnet-derived source attribution: searoute-py Apache-2.0",
+        "quality_class": "PUBLIC_THIRD_PARTY",
+        "is_synthetic": false,
+        "notes": "Reproducible analytical route calculation."
+      },
+      "notes": "Analytical approximation, not a passage plan."
+    },
+    {
+      "input_id": "ASSUMP-PROCUREMENT",
+      "label": "Procurement and parcel",
+      "classification": "SCENARIO_ASSUMPTION",
+      "value_description": "Synthetic coking-coal prototype; 75,000 MT evaluated parcel",
+      "provenance": {
+        "source_name": "TideForge TF-RC01 scenario definition",
+        "source_url": null,
+        "publisher": "TideForge",
+        "retrieved_at": "2026-09-05T12:00:00Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "SYNTHETIC",
+        "is_synthetic": true,
+        "notes": "Synthetic scenario assumption."
+      },
+      "notes": "Not a SAIL record."
+    },
+    {
+      "input_id": "ASSUMP-VESSEL-PARTICULARS",
+      "label": "Reference vessel particulars",
+      "classification": "SCENARIO_ASSUMPTION",
+      "value_description": "TF-SYN-PANAMAX-01; 82,000 DWT, 229 m LOA, 32.26 m beam, 14.0 m laden draft; IMO null",
+      "provenance": {
+        "source_name": "TideForge TF-RC01 scenario definition",
+        "source_url": null,
+        "publisher": "TideForge",
+        "retrieved_at": "2026-09-05T12:00:00Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "SYNTHETIC",
+        "is_synthetic": true,
+        "notes": "Synthetic scenario assumption."
+      },
+      "notes": "Not representative of all Panamax vessels."
+    },
+    {
+      "input_id": "ASSUMP-SPEED",
+      "label": "Laden speed",
+      "classification": "SCENARIO_ASSUMPTION",
+      "value_description": "12.5 knots",
+      "provenance": {
+        "source_name": "TideForge TF-RC01 scenario definition",
+        "source_url": null,
+        "publisher": "TideForge",
+        "retrieved_at": "2026-09-05T12:00:00Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "SYNTHETIC",
+        "is_synthetic": true,
+        "notes": "Synthetic scenario assumption."
+      },
+      "notes": null
+    },
+    {
+      "input_id": "ASSUMP-LOADING",
+      "label": "Loading productivity",
+      "classification": "SCENARIO_ASSUMPTION",
+      "value_description": "4,000 MT/hour",
+      "provenance": {
+        "source_name": "TideForge TF-RC01 scenario definition",
+        "source_url": null,
+        "publisher": "TideForge",
+        "retrieved_at": "2026-09-05T12:00:00Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "SYNTHETIC",
+        "is_synthetic": true,
+        "notes": "Synthetic scenario assumption."
+      },
+      "notes": null
+    },
+    {
+      "input_id": "ASSUMP-DISCHARGE",
+      "label": "Discharge productivity",
+      "classification": "SCENARIO_ASSUMPTION",
+      "value_description": "3,000 MT/hour",
+      "provenance": {
+        "source_name": "TideForge TF-RC01 scenario definition",
+        "source_url": null,
+        "publisher": "TideForge",
+        "retrieved_at": "2026-09-05T12:00:00Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "SYNTHETIC",
+        "is_synthetic": true,
+        "notes": "Synthetic scenario assumption."
+      },
+      "notes": null
+    },
+    {
+      "input_id": "ASSUMP-WAITS",
+      "label": "Waiting times",
+      "classification": "SCENARIO_ASSUMPTION",
+      "value_description": "12 h loading, 18 h discharge, 6 h other port wait",
+      "provenance": {
+        "source_name": "TideForge TF-RC01 scenario definition",
+        "source_url": null,
+        "publisher": "TideForge",
+        "retrieved_at": "2026-09-05T12:00:00Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "SYNTHETIC",
+        "is_synthetic": true,
+        "notes": "Synthetic scenario assumption."
+      },
+      "notes": null
+    },
+    {
+      "input_id": "ASSUMP-FUEL",
+      "label": "VLSFO consumption",
+      "classification": "SCENARIO_ASSUMPTION",
+      "value_description": "30 MT/day laden, 3 MT/day port idle, 5 MT/day port working",
+      "provenance": {
+        "source_name": "TideForge TF-RC01 scenario definition",
+        "source_url": null,
+        "publisher": "TideForge",
+        "retrieved_at": "2026-09-05T12:00:00Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "SYNTHETIC",
+        "is_synthetic": true,
+        "notes": "Synthetic scenario assumption."
+      },
+      "notes": null
+    },
+    {
+      "input_id": "ASSUMP-BUNKER",
+      "label": "Bunker price",
+      "classification": "SCENARIO_ASSUMPTION",
+      "value_description": "USD 650/MT VLSFO",
+      "provenance": {
+        "source_name": "TideForge TF-RC01 scenario definition",
+        "source_url": null,
+        "publisher": "TideForge",
+        "retrieved_at": "2026-09-05T12:00:00Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "SYNTHETIC",
+        "is_synthetic": true,
+        "notes": "Synthetic scenario assumption."
+      },
+      "notes": "Not current market data."
+    },
+    {
+      "input_id": "ASSUMP-HIRE-RATE",
+      "label": "Time-charter hire",
+      "classification": "SCENARIO_ASSUMPTION",
+      "value_description": "USD 20,000/day over derived voyage days",
+      "provenance": {
+        "source_name": "TideForge TF-RC01 scenario definition",
+        "source_url": null,
+        "publisher": "TideForge",
+        "retrieved_at": "2026-09-05T12:00:00Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "SYNTHETIC",
+        "is_synthetic": true,
+        "notes": "Synthetic scenario assumption."
+      },
+      "notes": "Not a fixture, quote, or market assessment."
+    },
+    {
+      "input_id": "ASSUMP-PORT-COSTS",
+      "label": "Origin and destination port costs",
+      "classification": "SCENARIO_ASSUMPTION",
+      "value_description": "Explicit synthetic lines totalling USD 115,000 at each end",
+      "provenance": {
+        "source_name": "TideForge TF-RC01 scenario definition",
+        "source_url": null,
+        "publisher": "TideForge",
+        "retrieved_at": "2026-09-05T12:00:00Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "SYNTHETIC",
+        "is_synthetic": true,
+        "notes": "Synthetic scenario assumption."
+      },
+      "notes": "Not official tariffs or invoices."
+    },
+    {
+      "input_id": "ASSUMP-EXPLICIT-ZEROS",
+      "label": "Transit, commercial adjustment, and other costs",
+      "classification": "SCENARIO_ASSUMPTION",
+      "value_description": "Explicit scenario zeros",
+      "provenance": {
+        "source_name": "TideForge TF-RC01 scenario definition",
+        "source_url": null,
+        "publisher": "TideForge",
+        "retrieved_at": "2026-09-05T12:00:00Z",
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "SYNTHETIC",
+        "is_synthetic": true,
+        "notes": "Synthetic scenario assumption."
+      },
+      "notes": "Zeros are confirmed assumptions, not substitutions for missing values."
+    },
+    {
+      "input_id": "UNKNOWN-PARADIP-PILOT-COORDINATE",
+      "label": "Exact Paradip pilot boarding coordinate",
+      "classification": "UNKNOWN",
+      "value_description": null,
+      "provenance": {
+        "source_name": null,
+        "source_url": null,
+        "publisher": null,
+        "retrieved_at": null,
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "UNKNOWN",
+        "is_synthetic": false,
+        "notes": "Current authoritative exact coordinate not installed."
+      },
+      "notes": "PPA prose is not converted into an invented coordinate."
+    },
+    {
+      "input_id": "UNKNOWN-DBCT-OPERATING-LIMITS",
+      "label": "DBCT admissible LOA, beam, and vessel-draft limits",
+      "classification": "UNKNOWN",
+      "value_description": null,
+      "provenance": {
+        "source_name": null,
+        "source_url": null,
+        "publisher": null,
+        "retrieved_at": null,
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "UNKNOWN",
+        "is_synthetic": false,
+        "notes": "No authoritative admissible limit encoded in the installed snapshot."
+      },
+      "notes": "Design references are not promoted to legal acceptance limits."
+    },
+    {
+      "input_id": "UNKNOWN-ACTUAL-COMMERCIAL-VOYAGE",
+      "label": "Actual SAIL voyage, market freight, charter quote, and verified savings",
+      "classification": "UNKNOWN",
+      "value_description": null,
+      "provenance": {
+        "source_name": null,
+        "source_url": null,
+        "publisher": null,
+        "retrieved_at": null,
+        "effective_date": null,
+        "license_class": null,
+        "quality_class": "UNKNOWN",
+        "is_synthetic": false,
+        "notes": "Deliberately unresolved."
+      },
+      "notes": "No such evidence is claimed by this prototype."
+    }
+  ],
+  "synthetic_content": {
+    "denominator": "classified_input_records",
+    "classified_record_count": 20,
+    "synthetic_record_count": 11,
+    "synthetic_record_percentage": "55",
+    "contains_synthetic_data": true,
+    "decision_safe": false
+  },
+  "generated_at": "2026-09-05T12:00:00Z",
+  "engine_version": "tf-rc01-reference-case-1.0.0",
+  "provenance": {
+    "source_name": "TideForge TF-RC01 scenario definition",
+    "source_url": null,
+    "publisher": "TideForge",
+    "retrieved_at": "2026-09-05T12:00:00Z",
+    "effective_date": null,
+    "license_class": null,
+    "quality_class": "SYNTHETIC",
+    "is_synthetic": true,
+    "notes": "Synthetic prototype scenario for deterministic engine validation only; must never drive live chartering decisions."
+  }
+}

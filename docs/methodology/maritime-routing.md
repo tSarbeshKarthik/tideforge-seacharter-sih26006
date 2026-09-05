@@ -110,24 +110,27 @@ validation remains `UNRESOLVED` and no comparison number is invented.
 
 ## TF-RC01 reference calculation
 
-The installed reference artifact
-`data/reference/routes/tf-rc01-dbct-paradip.json` records the deterministic
-DBCT / Port of Hay Point to Paradip calculation:
+The original Phase D2 artifact remains at
+`data/reference/routes/tf-rc01-dbct-paradip.json`. The installed Phase D3
+artifact `data/reference/routes/tf-rc01-dbct-paradip-v2.json` supersedes it
+without overwriting its history. Phase D3 uses official Hay Point Pilot Boarding
+Area Bravo and retains the authoritative Paradip port-level reference:
 
 | Field | Result |
 |---|---:|
-| Provider route length | 9,110.894993633514 km |
-| Converted distance | 4,919.489737383106911447084233 NM |
-| Great-circle lower bound | 4,441.341882412103131749460043 NM |
-| Maritime/geodesic ratio | 1.107658421177727611641467471 |
-| Hay Point graph snap | 41.48258774876165226781857451 NM — review warning |
+| Provider route length | 9,105.534451092259 km |
+| Converted distance | 4,916.595275967742440604751620 NM |
+| Great-circle lower bound | 4,441.774476500109611231101512 NM |
+| Maritime/geodesic ratio | 1.106898898622553943178292000 |
+| Hay Point graph snap | 38.58812233539595032397408207 NM — review warning |
 | Paradip graph snap | 16.89059959316904967602591793 NM |
 | Geometry | 35 coordinate pairs |
 
-The approximately 41.48 NM Hay Point snap exceeds the default 25 NM threshold.
-The reference remains usable as a visibly qualified analytical approximation,
-not a certified or berth-to-berth distance. A nearer validated graph/endpoint
-combination should supersede it when available.
+Bravo reduces the origin snap by 2.89446541336570194384449244 NM, but the
+remaining approximately 38.59 NM snap still exceeds the default 25 NM threshold.
+The reference remains a visibly qualified analytical approximation, not a
+certified or berth-to-berth distance. The coordinate was not manipulated to
+remove the warning.
 
 ## Voyage-economics handoff and future replacement
 

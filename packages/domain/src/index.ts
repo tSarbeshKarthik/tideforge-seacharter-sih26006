@@ -90,7 +90,11 @@ export type OperationalConditionType =
 
 export type MovementPeriod = "DAY" | "NIGHT";
 
-export type ReferencePointSemantic = "PORT_REFERENCE_POINT" | "TERMINAL_REFERENCE_POINT";
+export type ReferencePointSemantic =
+  | "PORT_REFERENCE_POINT"
+  | "TERMINAL_REFERENCE_POINT"
+  | "PILOT_BOARDING_REFERENCE"
+  | "PORT_LEVEL_MARITIME_REFERENCE";
 
 export type DepthSemantic =
   | "BERTH_DESIGN_DEPTH"
@@ -787,6 +791,8 @@ export type RouteFailureCode =
 export type CoordinateQuality =
   | "AUTHORITATIVE_PORT_REFERENCE"
   | "AUTHORITATIVE_TERMINAL_REFERENCE"
+  | "AUTHORITATIVE_PILOT_BOARDING_REFERENCE"
+  | "AUTHORITATIVE_PORT_LEVEL_MARITIME_REFERENCE"
   | "OTHER_APPROXIMATION";
 export type RouteValidationStatus =
   | "WITHIN_TOLERANCE"
@@ -867,6 +873,13 @@ export interface RouteCalculationFingerprint {
   fingerprint: string;
 }
 
+export interface RouteArtifactLineage {
+  artifact_version: string;
+  supersedes_artifact: string;
+  supersedes_fingerprint: string;
+  change_reason: string;
+}
+
 export interface MaritimeRouteResult {
   schema_version: "1.0";
   route_id: string;
@@ -885,6 +898,7 @@ export interface MaritimeRouteResult {
   calculated_at: string;
   route_classification: "MARITIME_ROUTE_APPROXIMATION";
   fingerprint: RouteCalculationFingerprint | null;
+  lineage: RouteArtifactLineage | null;
   sanity_checks: RouteSanityChecks | null;
   provenance: Provenance;
   warnings: string[];
@@ -937,6 +951,7 @@ export type AssumptionClass =
   | "USER_SUPPLIED"
   | "MODEL_ESTIMATED"
   | "SCENARIO"
+  | "SCENARIO_ASSUMPTION"
   | "SYNTHETIC"
   | "UNKNOWN";
 export type DeliveredTonnageBasis = "PARCEL_TONNAGE" | "EXPLICIT_DELIVERED_TONNAGE";
@@ -1189,5 +1204,63 @@ export interface VoyageEconomicsResult {
   missing_inputs: string[];
   assumptions: EconomicsAssumption[];
   quoted_market_freight: FreightMarketObservation | null;
+  provenance: Provenance;
+}
+
+export type ScenarioInputClass =
+  | "AUTHORITATIVE_OBSERVED"
+  | "SCENARIO_ASSUMPTION"
+  | "UNKNOWN";
+
+export interface ScenarioInputRecord {
+  input_id: string;
+  label: string;
+  classification: ScenarioInputClass;
+  value_description: string | null;
+  provenance: Provenance;
+  notes: string | null;
+}
+
+export interface FeasibilityGate {
+  aggregate_status: FeasibilityStatus;
+  permits_analytical_economics: boolean;
+  operationally_cleared: false;
+  evaluation_order: "ORIGIN_AND_DESTINATION_FEASIBILITY_BEFORE_VOYAGE_ECONOMICS";
+  notes: string[];
+}
+
+export interface SyntheticContentSummary {
+  denominator: "classified_input_records";
+  classified_record_count: number;
+  synthetic_record_count: number;
+  synthetic_record_percentage: DecimalOutput;
+  contains_synthetic_data: true;
+  decision_safe: false;
+}
+
+export type ReferenceScenarioStatus =
+  | "CALCULATED_WITH_FEASIBILITY_CAVEATS"
+  | "BLOCKED_BY_FEASIBILITY";
+
+export interface TfRc01ReferenceCaseResult {
+  schema_version: "1.0";
+  scenario_id: "TF-RC01-BASE";
+  scenario_version: "1.0";
+  title: "TF-RC01 — Prototype Reference Voyage";
+  banner: "Prototype scenario result — not an observed SAIL voyage, market freight rate, charter quote, or Baltic assessment.";
+  status: ReferenceScenarioStatus;
+  analytical_economics_completed: boolean;
+  operationally_executable: false;
+  route_artifact: string;
+  route: MaritimeRouteResult;
+  vessel: Vessel;
+  origin_feasibility: DbctVesselCompatibilityResult;
+  destination_feasibility: VesselBerthFeasibilityResult;
+  feasibility_gate: FeasibilityGate;
+  economics_result: VoyageEconomicsResult | null;
+  classified_inputs: ScenarioInputRecord[];
+  synthetic_content: SyntheticContentSummary;
+  generated_at: string;
+  engine_version: "tf-rc01-reference-case-1.0.0";
   provenance: Provenance;
 }

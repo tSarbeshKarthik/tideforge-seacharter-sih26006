@@ -88,6 +88,10 @@ These rules are **absolute**. No agent may override them.
   conversion direction; deterministic calculations never fetch live FX silently.
 - Scenario assumptions must remain distinguishable from observed facts.
 - Voyage economics must preserve and must never override port feasibility.
+- TF-RC01 scenario economics are not historical or live market evidence.
+- Synthetic reference vessels never receive real IMO numbers.
+- Demo scenario values must remain visibly labelled as assumptions.
+- No scenario result may be advertised as verified savings.
 
 ---
 
@@ -217,8 +221,9 @@ Visakhapatnam, and DBCT/Hay Point reference ingestion and feasibility.
 no trained forecasting engine exists.
 
 **Phase D (current):** Transparent voyage economics, existing berth
-feasibility, and Phase D2 reproducible open-source maritime-route approximation.
-There is no prediction, optimization, or certified navigational routing.
+feasibility, Phase D2 reproducible open-source maritime-route approximation,
+and the Phase D3 deterministic synthetic TF-RC01 reference calculation. There
+is no prediction, optimization, or certified navigational routing.
 
 **Phase E:** Monte Carlo simulation and risk-aware portfolio optimization.
 
@@ -252,6 +257,8 @@ When citing data sources, use these quality classes (from `packages/domain`):
 5. Port and terminal endpoint coordinates require provenance.
 6. Route-approximation status must survive into voyage economics and optimization.
 7. A future licensed or enterprise distance source may replace or validate the provider without redesigning the economics engine.
+8. Pilot boarding, berth, port-centre, and generic maritime references are different location semantics and must not be conflated.
+9. Do not derive approximate pilot coordinates from prose unless the value is explicitly encoded as a derived approximation and approved.
 
 > TideForge route distances generated from the open-source routing graph are
 > analytical approximations for procurement/voyage-economics modelling and are
@@ -265,5 +272,5 @@ See `docs/domain/TF-RC01.md` for the prototype reference case (synthetic, coking
 
 ---
 
-*Last updated: Phase D2 reproducible maritime routing — 2026-09-05*
+*Last updated: Phase D3 TF-RC01 reference voyage — 2026-09-05*
 *Authoritative for all agents until superseded by a team ADR.*

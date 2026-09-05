@@ -12,8 +12,8 @@
       "quality_class": "AUTHORITATIVE",
       "is_synthetic": false,
       "content_sha256": null,
-      "reference_artifact": "data/reference/routes/maritime-endpoints.json",
-      "notes": "Official port-level Hay Point coordinate; not a DBCT berth coordinate or navigational waypoint. Raw page checksum was not retained, so it remains null."
+      "reference_artifact": "data/reference/routes/tf-rc01-dbct-paradip.json",
+      "notes": "Historical Phase D2 port-level Hay Point coordinate retained only in the superseded route artifact; not a DBCT berth coordinate or navigational waypoint. Raw page checksum was not retained, so it remains null."
     },
     {
       "source_id": "ppa-know-your-port-coordinate",
@@ -56,7 +56,7 @@
       "license_class": "MIT; derived-source attribution Apache-2.0",
       "is_synthetic": false,
       "content_sha256": "de1ee5c22a19e248219c6eb83a50e61709cdebb56f7cd7067ac368a89f61d515",
-      "reference_artifact": "data/reference/routes/tf-rc01-dbct-paradip.json",
+      "reference_artifact": "data/reference/routes/tf-rc01-dbct-paradip-v2.json",
       "notes": "Modified from the searoute-py Marnet dataset; route output is analytical derived data, not authoritative observation."
     },
     {
@@ -218,10 +218,11 @@
       "effective_date": null,
       "retrieved_at": "2026-09-04T07:34:47.243620Z",
       "quality_class": "AUTHORITATIVE",
+      "license_class": "CC-BY-4.0",
       "is_synthetic": false,
       "content_sha256": "6065fe78308a952d30960f8976625800ddcf5f6bb81b3f1be0f75c5ce6117f2f",
-      "reference_artifact": "data/reference/terminals/dbct.json",
-      "notes": "Official Queensland Government catalog metadata; update date is not treated as an effective date."
+      "reference_artifact": "data/reference/routes/maritime-endpoints.json",
+      "notes": "Official Queensland Government document and catalog metadata. Phase D3 uses Pilot Boarding Area Bravo from the July 2026 document; update date is not treated as an effective date."
     }
   ]
 }

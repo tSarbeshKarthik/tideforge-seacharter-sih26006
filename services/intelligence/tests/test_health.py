@@ -31,7 +31,7 @@ class TestHealthEndpoint:
 
     def test_health_phase(self, client: TestClient) -> None:
         data = client.get("/health").json()
-        assert data["phase"] == "recovery-phase-d2"
+        assert data["phase"] == "recovery-phase-d3"
 
     def test_health_engines_not_implemented(self, client: TestClient) -> None:
         data = client.get("/health").json()

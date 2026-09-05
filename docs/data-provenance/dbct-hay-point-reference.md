@@ -21,12 +21,14 @@ treated as interchangeable. No authoritative reference coordinate was needed
 for the verified Phase B2 terminal facts, so the B2 terminal artifact's
 `reference_point` remains `null`.
 
-Phase D2 separately registers the Australian Government's Port of Hay Point
-coordinate (-21.266667, 149.316667) as an authoritative **port-level analytical
-routing reference**. It is not represented as a DBCT berth coordinate,
-navigational waypoint, or retroactive amendment to the B2 terminal snapshot.
-Its independent provenance is retained in
-`data/reference/routes/maritime-endpoints.json`.
+Phase D3 registers Queensland Government **Pilot Boarding Area Bravo** at
+21°13.3′ S, 149°21.2′ E as an authoritative `PILOT_BOARDING_REFERENCE`. The
+source identifies Bravo as the default pilot boarding position for arrivals and
+states that vessels must not approach closer to the berths than pilot boarding
+positions without a port pilot aboard. This is a maritime-access reference, not
+a DBCT berth, shiploader, official ocean-route waypoint, certified route point,
+or retroactive amendment to the B2 terminal snapshot. Its independent provenance
+is retained in `data/reference/routes/maritime-endpoints.json`.
 
 ## Official sources and freshness
 

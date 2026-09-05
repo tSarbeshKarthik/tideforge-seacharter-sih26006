@@ -115,6 +115,7 @@ class AssumptionClass(StrEnum):
     USER_SUPPLIED = "USER_SUPPLIED"
     MODEL_ESTIMATED = "MODEL_ESTIMATED"
     SCENARIO = "SCENARIO"
+    SCENARIO_ASSUMPTION = "SCENARIO_ASSUMPTION"
     SYNTHETIC = "SYNTHETIC"
     UNKNOWN = "UNKNOWN"
 
@@ -153,10 +154,19 @@ class EconomicsAssumption(StrictEconomicsModel):
 
     @model_validator(mode="after")
     def validate_synthetic_label(self) -> EconomicsAssumption:
-        if self.classification == AssumptionClass.SYNTHETIC and not self.provenance.is_synthetic:
-            raise ValueError("SYNTHETIC assumptions require synthetic provenance.")
-        if self.provenance.is_synthetic and self.classification != AssumptionClass.SYNTHETIC:
-            raise ValueError("Synthetic provenance must remain visibly classified as SYNTHETIC.")
+        synthetic_classes = {
+            AssumptionClass.SYNTHETIC,
+            AssumptionClass.SCENARIO_ASSUMPTION,
+        }
+        if self.classification in synthetic_classes and not self.provenance.is_synthetic:
+            raise ValueError(
+                f"{self.classification.value} assumptions require synthetic provenance."
+            )
+        if self.provenance.is_synthetic and self.classification not in synthetic_classes:
+            raise ValueError(
+                "Synthetic provenance must remain visibly classified as SYNTHETIC or "
+                "SCENARIO_ASSUMPTION."
+            )
         return self
 
 
@@ -465,9 +475,10 @@ class VoyageEconomicsRequest(StrictEconomicsModel):
             linked_assumption = assumptions_by_id.get(reference)
             if linked_assumption is None:
                 continue
-            assumption_is_synthetic = (
-                linked_assumption.classification == AssumptionClass.SYNTHETIC
-            )
+            assumption_is_synthetic = linked_assumption.classification in {
+                AssumptionClass.SYNTHETIC,
+                AssumptionClass.SCENARIO_ASSUMPTION,
+            }
             if provenance.is_synthetic != assumption_is_synthetic:
                 raise ValueError(
                     "Direct datum synthetic status must match its assumption classification."

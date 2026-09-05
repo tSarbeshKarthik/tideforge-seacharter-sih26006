@@ -4,10 +4,11 @@
 
 **SIH2026 · SIH26006 · Ministry of Steel**
 
-Recovery Phase D2: reproducible open-source maritime-route approximations,
+Recovery Phase D3: reproducible open-source maritime-route approximations,
 transparent deterministic voyage economics, freight-data contracts/readiness,
-and authoritative port feasibility. No forecasting model, charter optimizer,
-or navigational service is trained or served.
+authoritative port feasibility, and the explicitly synthetic TF-RC01 reference
+calculation. No forecasting model, charter optimizer, or navigational service is
+trained or served.
 
 ### Setup
 
@@ -49,3 +50,7 @@ pytest tests/ -v
 | `provenance/` | ✅ Foundation | Source provenance and dataset lineage contracts |
 | `ports/` | ✅ B3 | Authoritative PPA, VPA, and DBCT providers with safe refresh |
 | `routes/` | ✅ D2 | Offline checksum-pinned SCGraph/Marnet analytical routing |
+| `reference_cases/` | ✅ D3 | Feasibility-first deterministic synthetic TF-RC01 orchestration |
+
+`GET /v1/reference-cases/tf-rc01` serves the checked-in prototype result. It is
+not live data and exposes no market freight rate.

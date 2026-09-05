@@ -176,10 +176,10 @@ def _aggregate_feasibility(
     statuses = {item.status for item in request.feasibility_assessments}
     if FeasibilityStatus.REJECTED in statuses:
         aggregate = FeasibilityStatus.REJECTED
-    elif FeasibilityStatus.CONDITIONAL in statuses:
-        aggregate = FeasibilityStatus.CONDITIONAL
     elif FeasibilityStatus.UNKNOWN in statuses:
         aggregate = FeasibilityStatus.UNKNOWN
+    elif FeasibilityStatus.CONDITIONAL in statuses:
+        aggregate = FeasibilityStatus.CONDITIONAL
     else:
         aggregate = FeasibilityStatus.FEASIBLE
     warnings = tuple(

@@ -55,6 +55,12 @@ class RouteFailureCode(StrEnum):
 class CoordinateQuality(StrEnum):
     AUTHORITATIVE_PORT_REFERENCE = "AUTHORITATIVE_PORT_REFERENCE"
     AUTHORITATIVE_TERMINAL_REFERENCE = "AUTHORITATIVE_TERMINAL_REFERENCE"
+    AUTHORITATIVE_PILOT_BOARDING_REFERENCE = (
+        "AUTHORITATIVE_PILOT_BOARDING_REFERENCE"
+    )
+    AUTHORITATIVE_PORT_LEVEL_MARITIME_REFERENCE = (
+        "AUTHORITATIVE_PORT_LEVEL_MARITIME_REFERENCE"
+    )
     OTHER_APPROXIMATION = "OTHER_APPROXIMATION"
 
 
@@ -168,6 +174,13 @@ class RouteCalculationFingerprint(StrictRouteModel):
     fingerprint: str = Field(pattern=r"^[a-f0-9]{64}$")
 
 
+class RouteArtifactLineage(StrictRouteModel):
+    artifact_version: str = Field(min_length=1)
+    supersedes_artifact: str = Field(min_length=1)
+    supersedes_fingerprint: str = Field(pattern=r"^[a-f0-9]{64}$")
+    change_reason: str = Field(min_length=1)
+
+
 class MaritimeRouteResult(StrictRouteModel):
     schema_version: Literal["1.0"] = "1.0"
     route_id: str
@@ -190,6 +203,7 @@ class MaritimeRouteResult(StrictRouteModel):
         DistanceBasis.MARITIME_ROUTE_APPROXIMATION
     )
     fingerprint: RouteCalculationFingerprint | None = None
+    lineage: RouteArtifactLineage | None = None
     sanity_checks: RouteSanityChecks | None = None
     provenance: Provenance
     warnings: tuple[str, ...]

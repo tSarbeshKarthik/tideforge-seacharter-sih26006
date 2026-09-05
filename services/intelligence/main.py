@@ -2,7 +2,7 @@
 TideForge Intelligence Service — FastAPI Application
 SIH2026 · SIH26006 · Ministry of Steel
 
-Recovery Phase D2: reproducible maritime routing and voyage economics.
+Recovery Phase D3: deterministic synthetic TF-RC01 reference execution.
 """
 
 from __future__ import annotations
@@ -26,6 +26,7 @@ from domain.port_reference import (
     VesselBerthFeasibilityRequest,
     VesselBerthFeasibilityResult,
 )
+from domain.reference_cases import TfRc01ReferenceCaseResult
 from domain.terminal_reference import (
     DbctTerminalReferenceSnapshot,
     DbctVesselCompatibilityRequest,
@@ -50,6 +51,7 @@ from ports import (
     load_snapshot,
     load_visakhapatnam_snapshot,
 )
+from reference_cases import load_tf_rc01_result
 from routes import ScgraphMaritimeDistanceProvider
 from routes.scgraph import RouteEndpointNotFoundError, RouteReferenceError
 from voyage import calculate_voyage_economics
@@ -59,8 +61,8 @@ app = FastAPI(
     description=(
         "SIH2026 · SIH26006 · Ministry of Steel. "
         "Intelligent freight forecasting and vessel chartering decision service. "
-        "Recovery Phase D2 — reproducible maritime routing and transparent voyage "
-        "economics; no forecast engine."
+        "Recovery Phase D3 — reproducible maritime routing, transparent voyage "
+        "economics, and a synthetic reference calculation; no forecast engine."
     ),
     version="0.1.0",
     docs_url="/docs",
@@ -105,7 +107,7 @@ async def health() -> HealthResponse:
         status="ok",
         service="tideforge-intelligence",
         version="0.1.0",
-        phase="recovery-phase-d2",
+        phase="recovery-phase-d3",
         timestamp=datetime.now(UTC).isoformat(),
         engines_implemented={
             "forecasting": False,
@@ -133,6 +135,7 @@ _provenance_router = APIRouter(prefix="/provenance", tags=["Provenance"])
 _ports_router = APIRouter(prefix="/ports", tags=["Ports"])
 _routes_router = APIRouter(prefix="/routes", tags=["Routes"])
 _freight_router = APIRouter(prefix="/freight", tags=["Freight data"])
+_reference_cases_router = APIRouter(prefix="/reference-cases", tags=["Reference cases"])
 
 
 @_voyage_router.post(
@@ -143,6 +146,22 @@ _freight_router = APIRouter(prefix="/freight", tags=["Freight data"])
 async def voyage_economics(request: VoyageEconomicsRequest) -> VoyageEconomicsResult:
     """Calculate supplied voyage inputs without market-price or route-data lookup."""
     return calculate_voyage_economics(request)
+
+
+@_reference_cases_router.get(
+    "/tf-rc01",
+    response_model=TfRc01ReferenceCaseResult,
+    summary="Get the deterministic synthetic TF-RC01 prototype result",
+)
+async def tf_rc01_reference_case() -> TfRc01ReferenceCaseResult:
+    """Expose the checked-in prototype artifact; this endpoint is not live market data."""
+    try:
+        return load_tf_rc01_result()
+    except (OSError, ValueError) as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Validated TF-RC01 prototype result is unavailable.",
+        ) from exc
 
 
 @lru_cache(maxsize=1)
@@ -344,3 +363,4 @@ app.include_router(_ports_router, prefix="/v1")
 app.include_router(_terminals_router, prefix="/v1")
 app.include_router(_routes_router, prefix="/v1")
 app.include_router(_freight_router, prefix="/v1")
+app.include_router(_reference_cases_router, prefix="/v1")
