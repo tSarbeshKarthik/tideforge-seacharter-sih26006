@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "entries": [
+    {
+      "source_id": "WORLD-BANK-PINK-SHEET-20260902",
+      "use_status": "APPROVED_SUPPORTING_FEATURE",
+      "target_compatibility": "COMPATIBLE",
+      "missing_observation_counts": {
+        "WB_BRENT": 0,
+        "WB_WTI": 264,
+        "WB_COAL_AUSTRALIAN": 120,
+        "WB_COAL_SOUTH_AFRICAN": 288
+      },
+      "metadata": {
+        "dataset_title": "World Bank Commodity Price Data (The Pink Sheet)",
+        "source_identity": "World Bank Commodity Price Data (The Pink Sheet)",
+        "source_reference": "https://www.worldbank.org/en/research/commodity-markets",
+        "update_date": "2026-09-02",
+        "frequency": "MONTHLY",
+        "content_sha256": "9fdcfa8a2aed9a1bb545a10c1a5ce036c6a0acd4766f450424ca800b4b5a0225",
+        "row_count": 800,
+        "period_start": "1960-01-01",
+        "period_end": "2026-08-01",
+        "series_units": {
+          "WB_BRENT": "($/bbl)",
+          "WB_WTI": "($/bbl)",
+          "WB_COAL_AUSTRALIAN": "($/mt)",
+          "WB_COAL_SOUTH_AFRICAN": "($/mt)"
+        },
+        "provenance_quality": "PUBLIC_THIRD_PARTY",
+        "licence_basis": "Creative Commons Attribution 4.0 under the World Bank Dataset Terms of Use.",
+        "limitations": [
+          "Monthly values become model-available only from the next month.",
+          "Australian coal is an external market feature, not coking-coal target data."
+        ]
+      },
+      "notes": [
+        "The importer validated series labels and original units directly from the supplied workbook.",
+        "The target period 2012-08-01 through 2019-07-31 is fully within source coverage."
+      ]
+    },
+    {
+      "source_id": "WTI-DCOILWTICO-INCOMING-20260905",
+      "use_status": "BLOCKED",
+      "target_compatibility": "NO_TEMPORAL_OVERLAP",
+      "missing_observation_counts": {
+        "WTI_DCOILWTICO": 57
+      },
+      "metadata": {
+        "dataset_title": "DCOILWTICO daily WTI observations",
+        "source_identity": "DCOILWTICO source identity unresolved from CSV alone",
+        "source_reference": null,
+        "update_date": null,
+        "frequency": "DAILY",
+        "content_sha256": "b5d8e699fac30649ab4aeda73d66ed9fd8a568c89f9f05e610d32fcde639f256",
+        "row_count": 1305,
+        "period_start": "2021-09-01",
+        "period_end": "2026-09-01",
+        "series_units": {
+          "WTI_DCOILWTICO": "USD per barrel"
+        },
+        "provenance_quality": "UNKNOWN",
+        "licence_basis": null,
+        "limitations": [
+          "Missing values remain unknown; no forward-fill is performed.",
+          "Without a publication timestamp, a daily value is available next day.",
+          "Publisher and use rights require an accompanying provenance manifest."
+        ]
+      },
+      "notes": [
+        "The DCOILWTICO identifier is consistent with an official FRED series sourced from the U.S. Energy Information Administration, but the supplied file contains no evidence establishing that download path.",
+        "Coverage starts after the target candidate ends, so this file cannot support the supplied target evaluation."
+      ]
+    }
+  ]
+}

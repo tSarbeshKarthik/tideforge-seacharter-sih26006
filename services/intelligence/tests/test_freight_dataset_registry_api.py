@@ -12,6 +12,7 @@ from domain.freight_forecasting import DatasetRegistryEntry, FreightDatasetRegis
 from forecasting import (
     DatasetRegistryError,
     assess_dataset_readiness,
+    load_external_source_registry,
     load_freight_dataset_registry,
     load_freight_route_registry,
 )
@@ -37,10 +38,27 @@ def populated_registry() -> FreightDatasetRegistry:
     )
 
 
-def test_installed_registry_is_valid_and_intentionally_empty() -> None:
+def test_installed_registry_records_blocked_incoming_target_metadata() -> None:
     registry = load_freight_dataset_registry()
     assert registry.schema_version == "1.0"
-    assert registry.entries == ()
+    assert len(registry.entries) == 1
+    entry = registry.entries[0]
+    assert entry.manifest.dataset_id == "INCOMING-PI-CANDIDATE-20260905"
+    assert entry.manifest.provenance.source_name is None
+    assert entry.readiness.status == "NOT_READY"
+    assert any("LICENCE_UNKNOWN" in item for item in entry.readiness.critical_errors)
+
+
+def test_installed_external_source_registry_preserves_audited_statuses() -> None:
+    registry = load_external_source_registry()
+    entries = {entry.source_id: entry for entry in registry.entries}
+    pink = entries["WORLD-BANK-PINK-SHEET-20260902"]
+    assert pink.use_status == "APPROVED_SUPPORTING_FEATURE"
+    assert pink.missing_observation_counts["WB_COAL_SOUTH_AFRICAN"] == 288
+    wti = entries["WTI-DCOILWTICO-INCOMING-20260905"]
+    assert wti.use_status == "BLOCKED"
+    assert wti.target_compatibility == "NO_TEMPORAL_OVERLAP"
+    assert wti.metadata.source_reference is None
 
 
 def test_internal_route_registry_is_valid_and_not_a_commercial_benchmark() -> None:
@@ -62,7 +80,10 @@ def test_malformed_registry_is_rejected(tmp_path: Path) -> None:
 def test_dataset_list_api_returns_metadata_only(client: TestClient) -> None:
     response = client.get("/v1/freight/datasets")
     assert response.status_code == 200
-    assert response.json() == {"schema_version": "1.0", "entries": []}
+    payload = response.json()
+    assert payload["schema_version"] == "1.0"
+    assert len(payload["entries"]) == 1
+    assert payload["entries"][0]["readiness"]["status"] == "NOT_READY"
     assert "filesystem" not in response.text.casefold()
     assert "raw_observations" not in response.text
 

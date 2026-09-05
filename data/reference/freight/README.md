@@ -1,8 +1,15 @@
 # Freight dataset registry
 
-`dataset_registry.json` is a metadata-only catalog of freight datasets that
-have actually been imported and assessed. It remains intentionally empty
-because no legitimate historical freight target dataset has been supplied.
+`dataset_registry.json` is a metadata-only catalog of freight datasets and
+incoming target candidates that have been assessed. A candidate remains in
+the catalog with `NOT_READY` status when its source identity or usage rights
+are unresolved; registration is not approval and raw observations are not
+stored here.
+
+`supporting_source_registry.json` records the immutable import metadata,
+missingness, provenance status, and target compatibility of audited external
+feature sources. Approval in this registry applies only to supporting-feature
+use and never promotes an unresolved freight target.
 
 `model_registry.json` is the corresponding evaluated-model catalog. It records
 `TARGET_DATA_BLOCKED` and contains no entries: no model, final-test metric, or

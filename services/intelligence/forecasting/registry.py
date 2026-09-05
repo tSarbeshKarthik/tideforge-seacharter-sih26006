@@ -10,6 +10,7 @@ from domain.freight_forecasting import (
     FreightDatasetRegistry,
     FreightRouteRegistry,
 )
+from forecasting.source_ingestion import ExternalSourceRegistry
 
 DEFAULT_FREIGHT_DATASET_REGISTRY_PATH = (
     Path(__file__).resolve().parents[3]
@@ -24,6 +25,13 @@ DEFAULT_FREIGHT_ROUTE_REGISTRY_PATH = (
     / "reference"
     / "freight"
     / "routes.json"
+)
+DEFAULT_EXTERNAL_SOURCE_REGISTRY_PATH = (
+    Path(__file__).resolve().parents[3]
+    / "data"
+    / "reference"
+    / "freight"
+    / "supporting_source_registry.json"
 )
 
 
@@ -47,6 +55,15 @@ def load_freight_route_registry(
         return FreightRouteRegistry.model_validate_json(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError, ValueError) as exc:
         raise DatasetRegistryError(f"Invalid freight route registry: {exc}") from exc
+
+
+def load_external_source_registry(
+    path: Path = DEFAULT_EXTERNAL_SOURCE_REGISTRY_PATH,
+) -> ExternalSourceRegistry:
+    try:
+        return ExternalSourceRegistry.model_validate_json(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        raise DatasetRegistryError(f"Invalid external source registry: {exc}") from exc
 
 
 def readiness_for_dataset(

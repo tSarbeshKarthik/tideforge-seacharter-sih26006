@@ -34,7 +34,7 @@ def _synthetic_pink_sheet(path: Path, *, shifted_bug: bool = False) -> None:
                 "Crude oil, Dubai",
                 "Crude oil, Brent",
                 "Crude oil, WTI",
-                "Coal, South African",
+                "Coal, South African **",
                 "Coal, Australian",
             ]
         )
@@ -51,7 +51,7 @@ def _synthetic_pink_sheet(path: Path, *, shifted_bug: bool = False) -> None:
             ]
         )
     sheet.append(["", "$/bbl", "$/bbl", "$/bbl", "$/bbl", "$/mt", "$/mt"])
-    sheet.append(["2026M01", 70.0, 71.0, 72.0, 73.0, 101.0, 81.0])
+    sheet.append(["2026M01", 70.0, 71.0, 72.0, 73.0, 101.0, "�"])
     sheet.append(["2026M02", 74.0, 75.0, 76.0, 77.0, 102.0, 82.0])
     workbook.save(path)
 
@@ -64,7 +64,7 @@ def test_pink_sheet_uses_validated_brent_and_australian_coal_labels(tmp_path: Pa
     assert january["WB_BRENT"].value == 71.0
     assert january["WB_WTI"].value == 73.0
     assert january["WB_COAL_AUSTRALIAN"].value == 101.0
-    assert january["WB_COAL_SOUTH_AFRICAN"].value == 81.0
+    assert january["WB_COAL_SOUTH_AFRICAN"].value is None
 
 
 def test_pink_sheet_metadata_checksum_units_and_coverage_are_preserved(tmp_path: Path) -> None:

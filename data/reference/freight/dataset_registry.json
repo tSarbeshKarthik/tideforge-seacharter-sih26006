@@ -1,4 +1,89 @@
 {
   "schema_version": "1.0",
-  "entries": []
+  "entries": [
+    {
+      "manifest": {
+        "schema_version": "1.0",
+        "dataset_id": "INCOMING-PI-CANDIDATE-20260905",
+        "dataset_version": "sha256:38f43ae99bbf",
+        "title": "Supplied dry-bulk index candidate (identity unresolved)",
+        "provider_category": "RESEARCH",
+        "provider_name": "Unknown (not supplied)",
+        "licence_class": null,
+        "licence_status": "UNKNOWN",
+        "source_reference": null,
+        "imported_at": "2026-09-05T07:46:16Z",
+        "observation_period_start": "2012-08-01",
+        "observation_period_end": "2019-07-31",
+        "observation_count": 1749,
+        "measure_types": ["MARKET_INDEX"],
+        "route_coverage": ["MARKET-PANAMAX"],
+        "vessel_class_coverage": ["PANAMAX"],
+        "is_synthetic": false,
+        "content_sha256": "38f43ae99bbf7e3b65af7ee5470905a5868ddd3752c143fc97087bf82a6d55f9",
+        "quality_status": "VALIDATED_WITH_WARNINGS",
+        "known_limitations": [
+          "Original source, publisher, and licence/use basis were not supplied.",
+          "PI semantics cannot be attributed to SAIL, Baltic Exchange, or another provider.",
+          "Input rows are reverse chronological.",
+          "CTI is missing in 846 of 1,749 rows; all seven fields are complete only for 903 rows from 2015-12-16 through 2019-07-31.",
+          "Point-in-time publication timestamps and revision policy are unknown."
+        ],
+        "provenance": {
+          "source_name": null,
+          "source_url": null,
+          "publisher": null,
+          "retrieved_at": null,
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "UNKNOWN",
+          "is_synthetic": false,
+          "notes": "Metadata-only registration of an incoming research candidate; no source identity is inferred from column names."
+        }
+      },
+      "readiness": {
+        "dataset_id": "INCOMING-PI-CANDIDATE-20260905",
+        "dataset_version": "sha256:38f43ae99bbf",
+        "status": "NOT_READY",
+        "observation_coverage": {
+          "observation_count": 1749,
+          "period_start": "2012-08-01",
+          "period_end": "2019-07-31",
+          "temporal_coverage_days": 2555,
+          "maximum_observed_gap_days": 11
+        },
+        "route_coverage": ["MARKET-PANAMAX"],
+        "vessel_class_coverage": ["PANAMAX"],
+        "measure_types": ["MARKET_INDEX"],
+        "missingness_counts": {
+          "vessel_imo_number": 1749,
+          "vessel_name": 1749,
+          "commodity": 1749,
+          "parcel_tonnage": 1749,
+          "origin_location_id": 1749,
+          "destination_location_id": 1749,
+          "fixture_date": 1749,
+          "laycan_start": 1749,
+          "laycan_end": 1749
+        },
+        "provenance_quality": "UNKNOWN",
+        "licence_status": "UNKNOWN",
+        "synthetic_observation_percentage": 0.0,
+        "critical_errors": [
+          "PROVENANCE_MISSING: source identity and quality must be established.",
+          "OBSERVATION_PROVENANCE_MISSING: 1749 observation(s) lack established source provenance.",
+          "LICENCE_UNKNOWN: dataset usage rights are not established."
+        ],
+        "warnings": [
+          "SOURCE_WARNINGS: the manifest records known quality limitations."
+        ],
+        "configuration": {
+          "minimum_temporal_coverage_days": 0,
+          "maximum_gap_days": null,
+          "require_single_measure_type": true,
+          "allow_mixed_real_and_synthetic": false
+        }
+      }
+    }
+  ]
 }

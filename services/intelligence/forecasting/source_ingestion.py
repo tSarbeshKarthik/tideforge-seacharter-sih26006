@@ -10,6 +10,7 @@ import re
 from datetime import UTC, date, datetime, timedelta
 from enum import StrEnum
 from pathlib import Path
+from typing import Literal
 
 from openpyxl import load_workbook  # type: ignore[import-untyped]
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -24,6 +25,16 @@ class SourceSchemaError(ValueError):
 class SourceFrequency(StrEnum):
     DAILY = "DAILY"
     MONTHLY = "MONTHLY"
+
+
+class ExternalSourceUseStatus(StrEnum):
+    APPROVED_SUPPORTING_FEATURE = "APPROVED_SUPPORTING_FEATURE"
+    BLOCKED = "BLOCKED"
+
+
+class TargetCompatibilityStatus(StrEnum):
+    COMPATIBLE = "COMPATIBLE"
+    NO_TEMPORAL_OVERLAP = "NO_TEMPORAL_OVERLAP"
 
 
 class ExternalSeriesObservation(BaseModel):
@@ -78,6 +89,54 @@ class ExternalSourceDataset(BaseModel):
     observations: tuple[ExternalSeriesObservation, ...]
 
 
+class ExternalSourceRegistryEntry(BaseModel):
+    """Metadata-only registration for an audited supporting-feature source."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    source_id: str = Field(pattern=r"^[A-Z0-9][A-Z0-9._-]{2,127}$")
+    use_status: ExternalSourceUseStatus
+    target_compatibility: TargetCompatibilityStatus
+    missing_observation_counts: dict[str, int]
+    metadata: SourceImportMetadata
+    notes: tuple[str, ...] = ()
+
+    @model_validator(mode="after")
+    def validate_registration(self) -> ExternalSourceRegistryEntry:
+        if set(self.missing_observation_counts) != set(self.metadata.series_units):
+            raise ValueError("Missingness counts must cover every registered source series.")
+        if any(
+            count < 0 or count > self.metadata.row_count
+            for count in self.missing_observation_counts.values()
+        ):
+            raise ValueError("Source missingness counts must be within the imported row count.")
+        if (
+            self.use_status == ExternalSourceUseStatus.APPROVED_SUPPORTING_FEATURE
+            and self.metadata.provenance_quality == ProvenanceQuality.UNKNOWN
+        ):
+            raise ValueError("An UNKNOWN-provenance source cannot be approved as a feature.")
+        if (
+            self.target_compatibility == TargetCompatibilityStatus.NO_TEMPORAL_OVERLAP
+            and self.use_status != ExternalSourceUseStatus.BLOCKED
+        ):
+            raise ValueError("A non-overlapping source must remain blocked for this target.")
+        return self
+
+
+class ExternalSourceRegistry(BaseModel):
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    schema_version: Literal["1.0"] = "1.0"
+    entries: tuple[ExternalSourceRegistryEntry, ...] = ()
+
+    @model_validator(mode="after")
+    def validate_unique_sources(self) -> ExternalSourceRegistry:
+        source_ids = [entry.source_id for entry in self.entries]
+        if len(source_ids) != len(set(source_ids)):
+            raise ValueError("External source registry identifiers must be unique.")
+        return self
+
+
 PINK_SHEET_TITLE = "World Bank Commodity Price Data (The Pink Sheet)"
 PINK_SHEET_SHEET = "Monthly Prices"
 PINK_SHEET_SOURCE = "World Bank Commodity Price Data (The Pink Sheet)"
@@ -94,6 +153,7 @@ PINK_SHEET_EXPECTED_COLUMNS = {
     "WB_COAL_AUSTRALIAN": 5,
     "WB_COAL_SOUTH_AFRICAN": 6,
 }
+PINK_SHEET_MISSING_MARKERS = {"", "-", "..", "…", "—", "�"}
 
 
 def _sha256(payload: bytes) -> str:
@@ -136,6 +196,11 @@ def _parse_update_date(values: list[object]) -> date | None:
     return None
 
 
+def _pink_sheet_label(value: object) -> str:
+    """Normalize only the Pink Sheet's documented trailing footnote asterisks."""
+    return re.sub(r"\s*\*+\s*$", "", str(value).strip())
+
+
 def import_pink_sheet(path: Path) -> ExternalSourceDataset:
     """Parse the supported Pink Sheet workbook by validated semantic labels."""
     payload = path.read_bytes()
@@ -166,9 +231,9 @@ def import_pink_sheet(path: Path) -> ExternalSourceDataset:
     detected_columns: dict[str, int] = {}
     for row_index, row in enumerate(rows[:20]):
         candidate = {
-            label_to_series[str(value).strip()]: column_index
+            label_to_series[_pink_sheet_label(value)]: column_index
             for column_index, value in enumerate(row)
-            if str(value).strip() in label_to_series
+            if _pink_sheet_label(value) in label_to_series
         }
         if set(candidate) == set(PINK_SHEET_LABELS):
             header_index = row_index
@@ -180,7 +245,12 @@ def import_pink_sheet(path: Path) -> ExternalSourceDataset:
         raise SourceSchemaError(
             "Pink Sheet label-to-column mapping changed; importer refuses positional ambiguity."
         )
-    if str(rows[header_index][0]).strip().lower() not in {"date", "month", "period"}:
+    period_heading = rows[header_index][0]
+    if period_heading is not None and str(period_heading).strip().lower() not in {
+        "date",
+        "month",
+        "period",
+    }:
         raise SourceSchemaError("Pink Sheet period column label is not recognized at column 0.")
 
     unit_row: tuple[object, ...] | None = None
@@ -216,7 +286,9 @@ def import_pink_sheet(path: Path) -> ExternalSourceDataset:
         observed = datetime.combine(period, datetime.min.time(), tzinfo=UTC)
         for series_id, column in detected_columns.items():
             raw_value = row[column]
-            if raw_value is None:
+            if raw_value is None or (
+                isinstance(raw_value, str) and raw_value.strip() in PINK_SHEET_MISSING_MARKERS
+            ):
                 value = None
             elif isinstance(raw_value, (int, float)) and math.isfinite(float(raw_value)):
                 value = float(raw_value)
@@ -249,7 +321,10 @@ def import_pink_sheet(path: Path) -> ExternalSourceDataset:
             period_end=max(periods),
             series_units=units,
             provenance_quality=ProvenanceQuality.PUBLIC_THIRD_PARTY,
-            licence_basis="World Bank Dataset Terms of Use; verify for each received file.",
+            licence_basis=(
+                "Creative Commons Attribution 4.0 under the World Bank Dataset "
+                "Terms of Use."
+            ),
             limitations=(
                 "Monthly values become model-available only from the next month.",
                 "Australian coal is an external market feature, not coking-coal target data.",
