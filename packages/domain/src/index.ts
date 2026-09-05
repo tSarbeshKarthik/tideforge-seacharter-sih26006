@@ -772,6 +772,133 @@ export type DistanceBasis =
   | "MARITIME_ROUTE"
   | "MARITIME_ROUTE_APPROXIMATION"
   | "GEODESIC_APPROXIMATION";
+export type RouteResolutionStatus = "RESOLVED" | "UNRESOLVED";
+export type RouteFailureCode =
+  | "MISSING_ENDPOINT_COORDINATE"
+  | "SAME_ENDPOINT"
+  | "ENDPOINT_CANNOT_BE_SNAPPED"
+  | "ROUTE_UNAVAILABLE"
+  | "PROVIDER_FAILURE"
+  | "UNSUPPORTED_RESTRICTION"
+  | "CORRUPTED_NETWORK"
+  | "MISSING_PROVIDER_DEPENDENCY"
+  | "PROVIDER_VERSION_MISMATCH"
+  | "SANITY_CHECK_FAILED";
+export type CoordinateQuality =
+  | "AUTHORITATIVE_PORT_REFERENCE"
+  | "AUTHORITATIVE_TERMINAL_REFERENCE"
+  | "OTHER_APPROXIMATION";
+export type RouteValidationStatus =
+  | "WITHIN_TOLERANCE"
+  | "OUTSIDE_TOLERANCE"
+  | "UNRESOLVED";
+
+export interface RouteCoordinate {
+  latitude: number;
+  longitude: number;
+}
+
+export interface RouteEndpointReference {
+  location_id: string;
+  name: string;
+  port_id: string | null;
+  terminal_id: string | null;
+  coordinate_quality: CoordinateQuality;
+  reference_point: GeographicReferencePoint | null;
+  notes: string | null;
+}
+
+export interface MaritimeRoutingOptions {
+  algorithm?: "dijkstra";
+  snap_warning_threshold_nm?: DecimalInput;
+  route_ratio_review_threshold?: DecimalInput;
+  excluded_passages?: string[];
+}
+
+export interface RouteDistanceRequest {
+  route_id: string;
+  origin_location_id: string;
+  destination_location_id: string;
+  options?: MaritimeRoutingOptions;
+}
+
+export interface EndpointSnap {
+  requested_coordinate: RouteCoordinate;
+  snapped_coordinate: RouteCoordinate;
+  snap_distance_nm: DecimalOutput;
+  warning_threshold_nm: DecimalOutput;
+  exceeds_warning_threshold: boolean;
+}
+
+export interface RouteEndpointResult {
+  reference: RouteEndpointReference;
+  snap: EndpointSnap | null;
+}
+
+export interface GeoJsonLineString {
+  type: "LineString";
+  coordinates: [number, number][];
+}
+
+export interface DistanceConversion {
+  provider_value: DecimalOutput;
+  provider_unit: "km";
+  nautical_miles: DecimalOutput;
+  method: "kilometres / 1.852";
+  standard: "SI nautical mile = exactly 1852 metres";
+}
+
+export interface RouteSanityChecks {
+  geodesic_lower_bound_nm: DecimalOutput;
+  maritime_to_geodesic_ratio: DecimalOutput;
+  geodesic_lower_bound_passed: true;
+  geometry_valid: true;
+  antimeridian_crossing: boolean;
+}
+
+export interface RouteCalculationFingerprint {
+  provider_id: string;
+  provider_version: string;
+  network_version: string;
+  origin: RouteCoordinate;
+  destination: RouteCoordinate;
+  routing_options: Required<MaritimeRoutingOptions>;
+  result_hash: string;
+  fingerprint: string;
+}
+
+export interface MaritimeRouteResult {
+  schema_version: "1.0";
+  route_id: string;
+  label: "Open-source maritime-route approximation";
+  status: RouteResolutionStatus;
+  failure_code: RouteFailureCode | null;
+  provider_id: string;
+  provider_version: string;
+  network_id: string;
+  network_version: string;
+  network_sha256: string;
+  origin: RouteEndpointResult;
+  destination: RouteEndpointResult;
+  geometry: GeoJsonLineString | null;
+  distance: DistanceConversion | null;
+  calculated_at: string;
+  route_classification: "MARITIME_ROUTE_APPROXIMATION";
+  fingerprint: RouteCalculationFingerprint | null;
+  sanity_checks: RouteSanityChecks | null;
+  provenance: Provenance;
+  warnings: string[];
+  navigational_disclaimer: string;
+}
+
+export interface RouteDistanceValidation {
+  primary_distance_nm: DecimalOutput;
+  reference_distance_nm: DecimalOutput | null;
+  absolute_difference_nm: DecimalOutput | null;
+  percentage_difference: DecimalOutput | null;
+  reference_source: Provenance | null;
+  status: RouteValidationStatus;
+}
 export type FuelType = "VLSFO" | "MGO_MDO" | "OTHER";
 export type FuelOperatingMode =
   | "BALLAST_SAILING"

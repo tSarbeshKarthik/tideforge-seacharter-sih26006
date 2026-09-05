@@ -4,15 +4,23 @@
 
 **SIH2026 · SIH26006 · Ministry of Steel**
 
-Recovery Phase D1: transparent deterministic voyage economics, freight-data
-contracts/readiness, and authoritative port feasibility. No forecasting model
-or charter optimizer is trained or served.
+Recovery Phase D2: reproducible open-source maritime-route approximations,
+transparent deterministic voyage economics, freight-data contracts/readiness,
+and authoritative port feasibility. No forecasting model, charter optimizer,
+or navigational service is trained or served.
 
 ### Setup
 
 ```powershell
 # From this directory
 pip install fastapi pydantic "uvicorn[standard]" pytest pytest-asyncio httpx ruff mypy anyio
+
+# Install the reviewed route dependency (pure-Python build on Windows)
+$env:SKBUILD_CMAKE_ARGS = "-DSKIP_CPP_BUILD=ON"
+pip install -r requirements-routing.lock
+
+# Explicitly provision the immutable checksum-verified Marnet graph
+npm run py:provision:maritime
 
 # Run server
 uvicorn main:app --reload --host 0.0.0.0 --port 8000
@@ -40,4 +48,4 @@ pytest tests/ -v
 | `decision/` | 🔴 Stub | FIX/WAIT/PARTIAL_FIX (Phase F) |
 | `provenance/` | ✅ Foundation | Source provenance and dataset lineage contracts |
 | `ports/` | ✅ B3 | Authoritative PPA, VPA, and DBCT providers with safe refresh |
-| `routes/` | 🟡 D1 boundary | Freight identity and distance-provider contract; no routing provider |
+| `routes/` | ✅ D2 | Offline checksum-pinned SCGraph/Marnet analytical routing |

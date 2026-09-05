@@ -18,7 +18,15 @@ India's East Coast ports. It is not an Australian port-analytics product.
 `DBCT` identifies **Dalrymple Bay Coal Terminal**, a terminal within that port.
 The identifiers and API contracts deliberately prevent those names from being
 treated as interchangeable. No authoritative reference coordinate was needed
-for the verified Phase B2 facts, so `reference_point` remains `null`.
+for the verified Phase B2 terminal facts, so the B2 terminal artifact's
+`reference_point` remains `null`.
+
+Phase D2 separately registers the Australian Government's Port of Hay Point
+coordinate (-21.266667, 149.316667) as an authoritative **port-level analytical
+routing reference**. It is not represented as a DBCT berth coordinate,
+navigational waypoint, or retroactive amendment to the B2 terminal snapshot.
+Its independent provenance is retained in
+`data/reference/routes/maritime-endpoints.json`.
 
 ## Official sources and freshness
 

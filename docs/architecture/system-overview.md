@@ -1,7 +1,7 @@
 # TideForge System Architecture Overview
 
 > **SIH2026 · SIH26006 · Ministry of Steel**
-> *Recovery Phase A — Foundation*
+> *Recovery Phase D2 — Reproducible maritime routing*
 
 ---
 
@@ -25,6 +25,7 @@ The platform takes a structured **Procurement Requirement** as input and produce
 | Authoritative Port Data Ingestion | ✅ Implemented for current references | Phase B |
 | Freight Data Contracts/Readiness | ✅ Implemented; no forecasting model | Phase C1 |
 | Voyage Economics Engine | ✅ Implemented | Phase D1 |
+| Maritime Routing Provider | ✅ Analytical approximation implemented | Phase D2 |
 | Berth Feasibility Engine | ✅ Implemented for current references | Phase B–D |
 | Monte Carlo Simulation | 🔴 Not implemented | Phase E |
 | Portfolio Optimization | 🔴 Not implemented | Phase E |
@@ -162,7 +163,7 @@ FastAPI application exposing:
 | `forecasting/` | Data contracts/readiness implemented; probabilistic model not implemented | Phase C1 |
 | `feasibility/` | Port/berth/vessel constraint checking | Implemented for current references |
 | `voyage/` | Deterministic transparent voyage economics | Phase D1 implemented |
-| `routes/` | Route identity and maritime-distance provider boundary | No provider installed |
+| `routes/` | Checksum-pinned offline analytical maritime routing | Phase D2 implemented |
 | `simulation/` | Monte Carlo scenario simulation | Phase E |
 | `optimization/` | Charter portfolio optimization | Phase E |
 | `decision/` | FIX/WAIT decision and explainability | Phase F |

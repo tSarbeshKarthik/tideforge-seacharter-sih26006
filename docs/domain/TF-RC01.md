@@ -6,7 +6,7 @@
 >
 > **Status:** Development and testing reference only
 >
-> **Updated:** Recovery Phase D1 — 2026-09-04
+> **Updated:** Recovery Phase D2 — 2026-09-05
 
 ## Synthetic demand warning
 
@@ -40,7 +40,8 @@ Queensland, Australia**. Port and terminal are deliberately separate identities.
 | Berth design depths | 19.6 m LAT (1–2); 19.0 m LAT (3–4) | Design depth, not admissible draft |
 | Shared depth references | min. 14.9 m LAT channel; min. 13.1 m LAT non-channel manoeuvring | Separate reference semantics, not draft limits |
 | Design vessel reference | 220,000 tonnes | Basis unspecified; not a legal DWT limit |
-| Coordinate | Unknown (`null`) | No coordinate ingested in Phase B2 |
+| B2 terminal coordinate | Unknown (`null`) | No coordinate ingested into the terminal snapshot |
+| D2 routing reference | -21.266667, 149.316667 | Australian Government Port of Hay Point coordinate; port-level only |
 | Annual throughput | Unknown (`null`) | Not ingested |
 
 The repository artifact is `data/reference/terminals/dbct.json`. Its operational
@@ -63,10 +64,35 @@ Australian port-analytics product.
   VGCB has direct official programme evidence for coking-coal handling;
   feasibility remains contextual on tide, pilotage, and OB-I state.
 
-Phase D1 can accept an explicitly supplied, provenance-aware voyage for
-deterministic economics. No maritime distance, vessel consumption, bunker
+Phase D2 installs one deterministic route input from DBCT / Port of Hay Point to
+Paradip. It does not choose between destinations. No vessel consumption, bunker
 price, port tariff, freight rate, or completed TF-RC01 economics is installed or
-invented, and no destination choice is made.
+invented.
+
+## Physical route input
+
+The reference artifact is
+`data/reference/routes/tf-rc01-dbct-paradip.json`.
+
+| Field | Installed value |
+|---|---|
+| Label | `Open-source maritime-route approximation` |
+| Provider | SCGraph 3.4.1, Dijkstra |
+| Network | Checksum-pinned Marnet from SCGraph tag commit |
+| Distance | 4,919.489737383106911447084233 NM |
+| Distance basis | `MARITIME_ROUTE_APPROXIMATION` |
+| Hay Point graph snap | 41.48258774876165226781857451 NM; exceeds 25 NM review threshold |
+| Paradip graph snap | 16.89059959316904967602591793 NM |
+| Route fingerprint | `a63ede0bdf547eee1478e53cfc56ba7b97a679c986b98fa2a548f82a98fc17f2` |
+
+The route uses authoritative port-level endpoint coordinates and a public
+third-party graph. It is not a berth-to-berth distance. The relatively large
+Hay Point snap remains visible rather than being hidden or corrected with an
+invented waypoint. See `docs/methodology/maritime-routing.md`.
+
+> TideForge route distances generated from the open-source routing graph are
+> analytical approximations for procurement/voyage-economics modelling and are
+> not certified navigational routes or passage plans.
 
 ## Synthetic procurement object
 

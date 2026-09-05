@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "provider": {
+    "project": "SCGraph",
+    "package": "scgraph",
+    "version": "3.4.1",
+    "package_url": "https://pypi.org/project/scgraph/3.4.1/",
+    "project_url": "https://github.com/connor-makowski/scgraph/tree/3.4.1",
+    "license": "MIT",
+    "citation": "Makowski et al. (2025), SCGraph, MIT CTL Research Paper 2025-028",
+    "retrieved_at": "2026-09-05T00:00:00Z",
+    "is_synthetic": false
+  },
+  "network": {
+    "network_id": "marnet",
+    "version": "scgraph-3.4.1@04a46a3161d0c5cb57164a844c06df0589e11d5d",
+    "source_commit": "04a46a3161d0c5cb57164a844c06df0589e11d5d",
+    "source_url": "https://raw.githubusercontent.com/connor-makowski/scgraph/04a46a3161d0c5cb57164a844c06df0589e11d5d/geographs/marnet.graphjson",
+    "sha256": "de1ee5c22a19e248219c6eb83a50e61709cdebb56f7cd7067ac368a89f61d515",
+    "size_bytes": 803344,
+    "node_count": 11062,
+    "graph_unit": "km",
+    "license": "MIT distribution in SCGraph; modified from searoute-py data distributed under Apache-2.0",
+    "is_bundled_in_scgraph_sdist": false,
+    "runtime_network_access": false,
+    "notes": "Provision once from the immutable commit URL. Runtime loads only the local checksum-verified file."
+  }
+}

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -20,6 +21,7 @@ from domain.freight_forecasting import (
     LocationType,
     RouteDefinitionType,
 )
+from domain.maritime_routes import RouteDistanceRequest
 from domain.provenance import SYNTHETIC_PROVENANCE
 from domain.voyage_economics import (
     AssumptionClass,
@@ -50,6 +52,7 @@ from domain.voyage_economics import (
     VoyageEconomicsRequest,
     VoyageLocation,
 )
+from routes.scgraph import ScgraphMaritimeDistanceProvider
 from voyage import calculate_voyage_economics
 
 NOW = datetime(2026, 9, 4, 12, tzinfo=UTC)
@@ -505,6 +508,43 @@ def test_distance_approximation_is_explicitly_warned() -> None:
         complete_request(laden_leg=approximated_leg)
     )
     assert any("GEODESIC_APPROXIMATION" in item for item in result.feasibility_warnings)
+
+
+def test_scgraph_route_quality_survives_into_timeline_and_economics_lineage() -> None:
+    graph = Path(__file__).parent / "fixtures" / "marnet_tf_rc01_subset.graphjson"
+    route_result = ScgraphMaritimeDistanceProvider(
+        network_path=graph,
+        network_sha256=(
+            "c2360219e94fa15d43dc411d6749606b14a1f185bb4c939383be1ce6b42a0601"
+        ),
+        network_version="marnet-3.4.1-tf-rc01-subset",
+        clock=lambda: NOW,
+    ).distance(
+        RouteDistanceRequest(
+            route_id="TF-RC01-DBCT-PARADIP",
+            origin_location_id="DBCT",
+            destination_location_id="PORT-PARADIP",
+        )
+    )
+    base = complete_request()
+    routed_leg = updated(base.laden_leg, distance=route_result.as_sea_distance())
+    routed_request = updated(
+        base,
+        laden_leg=routed_leg,
+        assumptions=(*base.assumptions, route_result.as_economics_assumption()),
+    )
+    result = calculate_voyage_economics(routed_request)
+    laden_line = next(
+        item for item in result.timeline.calculation_lineage if item.component == "LADEN_SEA"
+    )
+    assert "MARITIME_ROUTE_APPROXIMATION" in laden_line.calculation_method
+    assert any(
+        "laden distance uses MARITIME_ROUTE_APPROXIMATION" in item
+        for item in result.feasibility_warnings
+    )
+    assert any(
+        item.provenance == route_result.provenance for item in result.assumptions
+    )
 
 
 def test_ballast_origin_and_leg_must_be_explicit_together() -> None:

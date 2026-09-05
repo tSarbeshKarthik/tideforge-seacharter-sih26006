@@ -1,0 +1,6 @@
+# Isolated build requirements needed because SCGraph 3.4.1 publishes an sdist only.
+# C++ acceleration remains disabled; nanobind is still declared by the upstream build metadata.
+nanobind==3.0.1
+packaging==26.3
+pathspec==1.1.1
+scikit-build-core==1.0.3

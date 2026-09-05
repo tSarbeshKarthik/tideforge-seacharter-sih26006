@@ -1,20 +1,11 @@
-"""Maritime-distance provider boundary; no routing provider is installed in D1."""
+"""Maritime-distance provider boundary."""
 
 from __future__ import annotations
 
 from typing import Protocol
 
-from pydantic import BaseModel, ConfigDict, Field
-
-from domain.voyage_economics import SeaDistance
-
-
-class RouteDistanceRequest(BaseModel):
-    model_config = ConfigDict(frozen=True, extra="forbid")
-
-    route_id: str = Field(min_length=1)
-    origin_location_id: str = Field(min_length=1)
-    destination_location_id: str = Field(min_length=1)
+from domain.maritime_routes import MaritimeRouteResult
+from domain.maritime_routes import RouteDistanceRequest as RouteDistanceRequest
 
 
 class MaritimeDistanceProvider(Protocol):
@@ -23,4 +14,4 @@ class MaritimeDistanceProvider(Protocol):
     provider_id: str
     provider_version: str
 
-    def distance(self, request: RouteDistanceRequest) -> SeaDistance: ...
+    def distance(self, request: RouteDistanceRequest) -> MaritimeRouteResult: ...

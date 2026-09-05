@@ -2,18 +2,20 @@
 TideForge Intelligence Service — FastAPI Application
 SIH2026 · SIH26006 · Ministry of Steel
 
-Recovery Phase D1: transparent deterministic voyage economics.
+Recovery Phase D2: reproducible maritime routing and voyage economics.
 """
 
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from functools import lru_cache
 
 from fastapi import APIRouter, FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from domain.freight_forecasting import DatasetReadinessReport, FreightDatasetRegistry
+from domain.maritime_routes import MaritimeRouteResult, RouteDistanceRequest
 from domain.port_operations import (
     AuthoritativePortBerthFeasibilityRequest,
     AuthoritativePortBerthFeasibilityResult,
@@ -48,6 +50,8 @@ from ports import (
     load_snapshot,
     load_visakhapatnam_snapshot,
 )
+from routes import ScgraphMaritimeDistanceProvider
+from routes.scgraph import RouteEndpointNotFoundError, RouteReferenceError
 from voyage import calculate_voyage_economics
 
 app = FastAPI(
@@ -55,7 +59,8 @@ app = FastAPI(
     description=(
         "SIH2026 · SIH26006 · Ministry of Steel. "
         "Intelligent freight forecasting and vessel chartering decision service. "
-        "Recovery Phase D1 — transparent voyage economics; no forecast engine."
+        "Recovery Phase D2 — reproducible maritime routing and transparent voyage "
+        "economics; no forecast engine."
     ),
     version="0.1.0",
     docs_url="/docs",
@@ -100,12 +105,13 @@ async def health() -> HealthResponse:
         status="ok",
         service="tideforge-intelligence",
         version="0.1.0",
-        phase="recovery-phase-d1",
+        phase="recovery-phase-d2",
         timestamp=datetime.now(UTC).isoformat(),
         engines_implemented={
             "forecasting": False,
             "feasibility": True,
             "voyage": True,
+            "routing": True,
             "simulation": False,
             "optimization": False,
             "decision": False,
@@ -137,6 +143,31 @@ _freight_router = APIRouter(prefix="/freight", tags=["Freight data"])
 async def voyage_economics(request: VoyageEconomicsRequest) -> VoyageEconomicsResult:
     """Calculate supplied voyage inputs without market-price or route-data lookup."""
     return calculate_voyage_economics(request)
+
+
+@lru_cache(maxsize=1)
+def _installed_maritime_provider() -> ScgraphMaritimeDistanceProvider:
+    """Create one provider and reuse its verified read-only graph in process."""
+    try:
+        return ScgraphMaritimeDistanceProvider()
+    except RouteReferenceError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Validated maritime route references are unavailable.",
+        ) from exc
+
+
+@_routes_router.post(
+    "/maritime",
+    response_model=MaritimeRouteResult,
+    summary="Calculate an open-source maritime-route approximation",
+)
+async def maritime_route(request: RouteDistanceRequest) -> MaritimeRouteResult:
+    """Route only between installed, provenance-backed maritime references."""
+    try:
+        return _installed_maritime_provider().distance(request)
+    except RouteEndpointNotFoundError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc)) from exc
 
 
 def _installed_paradip_snapshot() -> PortReferenceSnapshot:
@@ -311,5 +342,5 @@ app.include_router(_decision_router)
 app.include_router(_provenance_router)
 app.include_router(_ports_router, prefix="/v1")
 app.include_router(_terminals_router, prefix="/v1")
-app.include_router(_routes_router)
+app.include_router(_routes_router, prefix="/v1")
 app.include_router(_freight_router, prefix="/v1")

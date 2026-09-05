@@ -1,11 +1,13 @@
 # Voyage economics methodology
 
-## Phase D1 boundary
+## Phase D1/D2 boundary
 
 Phase D1 calculates a transparent physical timeline and an **implied voyage
 economic cost** from explicitly supplied inputs. It performs no market-price
-prediction, freight forecasting, charter optimization, routing lookup, or
-contractual laytime calculation.
+prediction, freight forecasting, charter optimization, route selection, or
+contractual laytime calculation. Phase D2 can supply a reproducible analytical
+route distance through the separate maritime-routing boundary; the economics
+engine still performs no routing itself.
 
 An implied operating cost is not a quoted voyage-charter rate, fixture rate,
 Baltic assessment, or forecast market freight rate. A supplied market
@@ -17,7 +19,7 @@ Sea distance is supplied in nautical miles and speed in knots, where one knot is
 one nautical mile per hour:
 
 ```text
-sea days = nautical miles / knots / 24
+sea days = nautical miles [declared distance basis] / knots / 24
 loading days = parcel metric tonnes / loading metric tonnes per hour / 24
 discharge days = parcel metric tonnes / discharge metric tonnes per hour / 24
 total days = ballast + laden + loading + discharge + explicit waiting
@@ -28,9 +30,16 @@ used without aggressive display rounding.
 
 Distances must declare whether they are a maritime route, maritime-route
 approximation, or geodesic approximation. A geodesic distance is never silently
-treated as sailing distance. No maritime distance for the Queensland–India
-reference route is installed in D1. `MaritimeDistanceProvider` is the future
-provider boundary; it currently has no implementation or external dependency.
+treated as sailing distance. Phase D2 implements `MaritimeDistanceProvider`
+with a checksum-pinned SCGraph/Marnet analytical route. Only a resolved result
+can cross the adapter into economics, where the basis remains
+`MARITIME_ROUTE_APPROXIMATION`, the route fingerprint becomes the input
+reference, and route provenance becomes a matching assumption-ledger entry.
+The timeline calculation method includes that distance basis explicitly.
+
+See `docs/methodology/maritime-routing.md` for graph, coordinate, snapping,
+validation, and failure semantics. The route is not a navigational passage plan
+and is never silently upgraded to `MARITIME_ROUTE`.
 
 ## Fuel model
 
@@ -105,8 +114,11 @@ not marked executable. Port/terminal authorities retain operational authority.
 The installed DBCT/Hay Point and Paradip references provide identities and
 feasibility evidence for future TF-RC01 requests. DBCT published shiploader
 equipment rates are not guaranteed expected productivity and are not injected
-automatically. D1 adds no vessel, sailing distance, bunker price, port tariff,
-market rate, or completed TF-RC01 economics.
+automatically. D2 adds a qualified 4,919.489737383106911447084233 NM open-source
+maritime-route approximation; its Hay Point endpoint snaps approximately 41.48
+NM to the graph and therefore carries a manual-review warning. It adds no
+vessel, consumption profile, bunker price, port tariff, market rate, or
+completed TF-RC01 economics.
 
 Future work may explicitly normalize a time-charter assessment to voyage
 economics using duration, bunkers, port costs, cargo quantity, and stated

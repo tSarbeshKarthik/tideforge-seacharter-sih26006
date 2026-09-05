@@ -216,8 +216,9 @@ Visakhapatnam, and DBCT/Hay Point reference ingestion and feasibility.
 **Phase C (foundation complete):** Freight data contracts and readiness exist;
 no trained forecasting engine exists.
 
-**Phase D (current):** Transparent voyage economics and existing berth
-feasibility. Phase D1 contains no routing lookup, prediction, or optimization.
+**Phase D (current):** Transparent voyage economics, existing berth
+feasibility, and Phase D2 reproducible open-source maritime-route approximation.
+There is no prediction, optimization, or certified navigational routing.
 
 **Phase E:** Monte Carlo simulation and risk-aware portfolio optimization.
 
@@ -242,6 +243,20 @@ When citing data sources, use these quality classes (from `packages/domain`):
 
 **Synthetic data must never reach production decision outputs.**
 
+### Maritime Routing Rules
+
+1. Open-source route results are maritime-route approximations unless independently validated.
+2. Never describe TideForge routes as certified navigational passage plans.
+3. Never silently replace a missing maritime route with geodesic distance.
+4. Route provider, provider version, and network version must be recorded.
+5. Port and terminal endpoint coordinates require provenance.
+6. Route-approximation status must survive into voyage economics and optimization.
+7. A future licensed or enterprise distance source may replace or validate the provider without redesigning the economics engine.
+
+> TideForge route distances generated from the open-source routing graph are
+> analytical approximations for procurement/voyage-economics modelling and are
+> not certified navigational routes or passage plans.
+
 ---
 
 ## Reference Case
@@ -250,5 +265,5 @@ See `docs/domain/TF-RC01.md` for the prototype reference case (synthetic, coking
 
 ---
 
-*Last updated: LandFree visual-foundation adoption — 2026-09-04*
+*Last updated: Phase D2 reproducible maritime routing — 2026-09-05*
 *Authoritative for all agents until superseded by a team ADR.*

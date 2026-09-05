@@ -56,7 +56,10 @@ def _timeline(request: VoyageEconomicsRequest) -> tuple[VoyageTimeline, list[str
             TimelineCalculationLine(
                 component=TimelineComponent.BALLAST_SEA,
                 duration_days=ballast,
-                calculation_method="nautical_miles / knots / 24",
+                calculation_method=(
+                    "nautical_miles "
+                    f"({request.ballast_leg.distance.basis.value}) / knots / 24"
+                ),
                 input_references=(
                     request.ballast_leg.distance.input_reference,
                     request.ballast_leg.speed.input_reference,
@@ -67,7 +70,9 @@ def _timeline(request: VoyageEconomicsRequest) -> tuple[VoyageTimeline, list[str
         TimelineCalculationLine(
             component=TimelineComponent.LADEN_SEA,
             duration_days=laden,
-            calculation_method="nautical_miles / knots / 24",
+            calculation_method=(
+                f"nautical_miles ({request.laden_leg.distance.basis.value}) / knots / 24"
+            ),
             input_references=(
                 request.laden_leg.distance.input_reference,
                 request.laden_leg.speed.input_reference,

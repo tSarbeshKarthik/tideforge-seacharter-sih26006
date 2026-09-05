@@ -24,6 +24,7 @@
     "py:refresh:paradip": "cd services/intelligence && python -m scripts.refresh_paradip_reference",
     "py:refresh:dbct": "cd services/intelligence && python -m scripts.refresh_dbct_reference",
     "py:refresh:visakhapatnam": "cd services/intelligence && python -m scripts.refresh_visakhapatnam_reference",
+    "py:provision:maritime": "cd services/intelligence && python -m scripts.provision_maritime_network",
     "verify": "npm run lint && npm run typecheck && npm run build && npm run py:lint && npm run py:typecheck && npm run py:test",
     "audit": "npm audit --audit-level=moderate"
   },

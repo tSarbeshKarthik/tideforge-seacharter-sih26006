@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "route_id": "TF-RC01-DBCT-PARADIP",
+  "label": "Open-source maritime-route approximation",
+  "status": "RESOLVED",
+  "failure_code": null,
+  "provider_id": "SCGraph",
+  "provider_version": "3.4.1",
+  "network_id": "marnet",
+  "network_version": "scgraph-3.4.1@04a46a3161d0c5cb57164a844c06df0589e11d5d",
+  "network_sha256": "de1ee5c22a19e248219c6eb83a50e61709cdebb56f7cd7067ac368a89f61d515",
+  "origin": {
+    "reference": {
+      "location_id": "DBCT",
+      "name": "Dalrymple Bay Coal Terminal / Port of Hay Point",
+      "port_id": "PORT-HAY-POINT",
+      "terminal_id": "DBCT",
+      "coordinate_quality": "AUTHORITATIVE_PORT_REFERENCE",
+      "reference_point": {
+        "semantic": "PORT_REFERENCE_POINT",
+        "latitude": -21.266667,
+        "longitude": 149.316667,
+        "source_description": "Australian Government first-point-of-entry coordinate for the Port of Hay Point; used as a port-level analytical reference, not a berth or navigational waypoint.",
+        "provenance": {
+          "source_name": "First points of entry – seaport locations",
+          "source_url": "https://www.agriculture.gov.au/biosecurity-trade/aircraft-vessels-military/vessels/first-point-entry-and-non-first-point-entry/seaport-locations",
+          "publisher": "Australian Government Department of Agriculture, Fisheries and Forestry",
+          "retrieved_at": "2026-09-05T00:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "AUTHORITATIVE",
+          "is_synthetic": false,
+          "notes": "The source lists Hay Point at latitude -21.266667, longitude 149.316667. This is not represented as a DBCT berth coordinate or certified navigation point."
+        }
+      },
+      "notes": "Terminal identity uses the authoritative Port of Hay Point coordinate because no primary-source DBCT berth routing coordinate was established."
+    },
+    "snap": {
+      "requested_coordinate": {"latitude": -21.266667, "longitude": 149.316667},
+      "snapped_coordinate": {"latitude": -21.0, "longitude": 150.0},
+      "snap_distance_nm": "41.48258774876165226781857451",
+      "warning_threshold_nm": "25",
+      "exceeds_warning_threshold": true
+    }
+  },
+  "destination": {
+    "reference": {
+      "location_id": "PORT-PARADIP",
+      "name": "Paradip Port",
+      "port_id": "PORT-PARADIP",
+      "terminal_id": null,
+      "coordinate_quality": "AUTHORITATIVE_PORT_REFERENCE",
+      "reference_point": {
+        "semantic": "PORT_REFERENCE_POINT",
+        "latitude": 20.26628611111111,
+        "longitude": 86.67426111111111,
+        "source_description": "Decimal conversion of the Paradip Port Authority location 20°15'58.63\"N, 86°40'27.34\"E; port-level analytical reference only.",
+        "provenance": {
+          "source_name": "Know Your Port – Location",
+          "source_url": "https://paradipport.gov.in/know-your-port/",
+          "publisher": "Paradip Port Authority",
+          "retrieved_at": "2026-09-05T00:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "AUTHORITATIVE",
+          "is_synthetic": false,
+          "notes": "Official DMS coordinate converted deterministically to decimal degrees. It is not a berth coordinate or certified navigation point."
+        }
+      },
+      "notes": "Port-level reference; no berth or pilot boarding location is implied."
+    },
+    "snap": {
+      "requested_coordinate": {"latitude": 20.26628611111111, "longitude": 86.67426111111111},
+      "snapped_coordinate": {"latitude": 20.0, "longitude": 86.7709},
+      "snap_distance_nm": "16.89059959316904967602591793",
+      "warning_threshold_nm": "25",
+      "exceeds_warning_threshold": false
+    }
+  },
+  "geometry": {
+    "type": "LineString",
+    "coordinates": [
+      [149.316667, -21.266667],
+      [150.0, -21.0],
+      [148.7391, -20.0],
+      [147.1, -18.7],
+      [146.0, -16.7],
+      [145.4, -14.7],
+      [142.133, -10.55],
+      [138.7553, -10.0],
+      [137.1476, -9.7382],
+      [136.8834, -9.6952],
+      [132.0, -8.9],
+      [127.45, -8.3167],
+      [125.7, -8.0],
+      [122.6, -6.3],
+      [121.0, -5.5],
+      [119.2, -5.9],
+      [119.1055, -5.879],
+      [116.95, -5.4],
+      [114.1001, -4.5797],
+      [113.756, -4.4807],
+      [110.7, -3.6],
+      [107.3, -1.5],
+      [105.1654, 0.0],
+      [103.6, 1.1],
+      [102.0, 2.0],
+      [100.6, 3.2],
+      [97.0, 7.0],
+      [95.523, 10.0],
+      [95.1751, 10.7066],
+      [93.3, 14.4],
+      [89.7274, 18.8489],
+      [88.803, 20.0],
+      [88.0, 21.0],
+      [86.7709, 20.0],
+      [86.67426111111111, 20.26628611111111]
+    ]
+  },
+  "distance": {
+    "provider_value": "9110.894993633514",
+    "provider_unit": "km",
+    "nautical_miles": "4919.489737383106911447084233",
+    "method": "kilometres / 1.852",
+    "standard": "SI nautical mile = exactly 1852 metres"
+  },
+  "calculated_at": "2026-09-05T00:00:00Z",
+  "route_classification": "MARITIME_ROUTE_APPROXIMATION",
+  "fingerprint": {
+    "provider_id": "SCGraph",
+    "provider_version": "3.4.1",
+    "network_version": "scgraph-3.4.1@04a46a3161d0c5cb57164a844c06df0589e11d5d",
+    "origin": {"latitude": -21.266667, "longitude": 149.316667},
+    "destination": {"latitude": 20.26628611111111, "longitude": 86.67426111111111},
+    "routing_options": {
+      "algorithm": "dijkstra",
+      "snap_warning_threshold_nm": "25",
+      "route_ratio_review_threshold": "2",
+      "excluded_passages": []
+    },
+    "result_hash": "4e68904264c1f966c86e99baf504845b2c2caf24e4347f5a90c4062c2adfaf0a",
+    "fingerprint": "a63ede0bdf547eee1478e53cfc56ba7b97a679c986b98fa2a548f82a98fc17f2"
+  },
+  "sanity_checks": {
+    "geodesic_lower_bound_nm": "4441.341882412103131749460043",
+    "maritime_to_geodesic_ratio": "1.107658421177727611641467471",
+    "geodesic_lower_bound_passed": true,
+    "geometry_valid": true,
+    "antimeridian_crossing": false
+  },
+  "provenance": {
+    "source_name": "SCGraph 3.4.1 with Marnet maritime network",
+    "source_url": "https://github.com/connor-makowski/scgraph/tree/3.4.1",
+    "publisher": "SCGraph open-source project",
+    "retrieved_at": "2026-09-05T00:00:00Z",
+    "effective_date": null,
+    "license_class": "MIT; Marnet-derived source attribution: searoute-py Apache-2.0",
+    "quality_class": "PUBLIC_THIRD_PARTY",
+    "is_synthetic": false,
+    "notes": "Derived analytical route using network scgraph-3.4.1@04a46a3161d0c5cb57164a844c06df0589e11d5d, SHA-256 de1ee5c22a19e248219c6eb83a50e61709cdebb56f7cd7067ac368a89f61d515. TideForge route distances generated from the open-source routing graph are analytical approximations for procurement/voyage-economics modelling and are not certified navigational routes or passage plans."
+  },
+  "warnings": [
+    "TideForge route distances generated from the open-source routing graph are analytical approximations for procurement/voyage-economics modelling and are not certified navigational routes or passage plans.",
+    "Origin graph snap distance 41.48258774876165226781857451 NM exceeds the configured 25 NM review threshold."
+  ],
+  "navigational_disclaimer": "TideForge route distances generated from the open-source routing graph are analytical approximations for procurement/voyage-economics modelling and are not certified navigational routes or passage plans."
+}

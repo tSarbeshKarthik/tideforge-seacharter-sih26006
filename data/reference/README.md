@@ -8,4 +8,8 @@ Rules:
 - Do not place synthetic data here
 
 Phase B1 adds the versioned Paradip berth snapshot under `ports/` and the
-machine-readable `source_registry.json`. No synthetic records are stored here.
+machine-readable `source_registry.json`. Phase D2 adds authoritative port-level
+endpoint references and immutable routing-network metadata under `routes/`.
+The graph itself is provisioned outside the repository; the checked-in TF-RC01
+result is explicitly labelled an open-source analytical approximation. No
+synthetic records are stored here.

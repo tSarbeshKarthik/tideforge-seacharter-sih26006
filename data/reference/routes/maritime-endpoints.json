@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "endpoints": [
+    {
+      "location_id": "DBCT",
+      "name": "Dalrymple Bay Coal Terminal / Port of Hay Point",
+      "port_id": "PORT-HAY-POINT",
+      "terminal_id": "DBCT",
+      "coordinate_quality": "AUTHORITATIVE_PORT_REFERENCE",
+      "reference_point": {
+        "semantic": "PORT_REFERENCE_POINT",
+        "latitude": -21.266667,
+        "longitude": 149.316667,
+        "source_description": "Australian Government first-point-of-entry coordinate for the Port of Hay Point; used as a port-level analytical reference, not a berth or navigational waypoint.",
+        "provenance": {
+          "source_name": "First points of entry – seaport locations",
+          "source_url": "https://www.agriculture.gov.au/biosecurity-trade/aircraft-vessels-military/vessels/first-point-entry-and-non-first-point-entry/seaport-locations",
+          "publisher": "Australian Government Department of Agriculture, Fisheries and Forestry",
+          "retrieved_at": "2026-09-05T00:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "AUTHORITATIVE",
+          "is_synthetic": false,
+          "notes": "The source lists Hay Point at latitude -21.266667, longitude 149.316667. This is not represented as a DBCT berth coordinate or certified navigation point."
+        }
+      },
+      "notes": "Terminal identity uses the authoritative Port of Hay Point coordinate because no primary-source DBCT berth routing coordinate was established."
+    },
+    {
+      "location_id": "PORT-PARADIP",
+      "name": "Paradip Port",
+      "port_id": "PORT-PARADIP",
+      "terminal_id": null,
+      "coordinate_quality": "AUTHORITATIVE_PORT_REFERENCE",
+      "reference_point": {
+        "semantic": "PORT_REFERENCE_POINT",
+        "latitude": 20.26628611111111,
+        "longitude": 86.67426111111111,
+        "source_description": "Decimal conversion of the Paradip Port Authority location 20°15'58.63\"N, 86°40'27.34\"E; port-level analytical reference only.",
+        "provenance": {
+          "source_name": "Know Your Port – Location",
+          "source_url": "https://paradipport.gov.in/know-your-port/",
+          "publisher": "Paradip Port Authority",
+          "retrieved_at": "2026-09-05T00:00:00Z",
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "AUTHORITATIVE",
+          "is_synthetic": false,
+          "notes": "Official DMS coordinate converted deterministically to decimal degrees. It is not a berth coordinate or certified navigation point."
+        }
+      },
+      "notes": "Port-level reference; no berth or pilot boarding location is implied."
+    }
+  ]
+}
