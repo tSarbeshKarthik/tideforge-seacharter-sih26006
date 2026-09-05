@@ -1,9 +1,33 @@
 {
   "schema_version": "1.0",
-  "entries": [],
-  "availability_status": "TARGET_DATA_BLOCKED",
+  "entries": [
+    {
+      "model_id": "gradient-boosting-panamax-pi-h14",
+      "model_version": "sklearn-gbr-pit-v2-estimators-80",
+      "dataset_id": "MENDELEY-T76CKH2YGG-V1-PI",
+      "dataset_version": "mendeley-v1+received-38f43ae99bbf",
+      "artifact_path": "data/reference/freight/models/panamax_pi_h14_sklearn_gbr_v1.pkl",
+      "artifact_sha256": "dd70d2507d6c425c37be75e0ef79e2da72adee39ff05fc9ab9fce3ede29b03e5",
+      "evaluation_path": "data/reference/freight/evaluations/panamax_pi_h14_future_index_level.json",
+      "evaluation_sha256": "c64b65a9a8eb4251a4449026574d6cead527dd6743f27e43318c2e92ea7e485f",
+      "dataset_source_reference": "https://doi.org/10.17632/t76ckh2ygg.1",
+      "licence_class": "CC-BY-4.0",
+      "target_series_id": "PI",
+      "horizon_observations": 14,
+      "promotion_status": "BASELINE_WINNER",
+      "target_use_status": "RESEARCH_EVALUATION_ONLY",
+      "limitations": [
+        "RESEARCH_EVALUATION_ONLY — open historical Mendeley dataset, not a licensed Baltic Exchange production feed.",
+        "Historical Panamax market-index research forecast — not DBCT→Paradip freight USD/MT, not SAIL fixture data, and not a Baltic licensed production feed.",
+        "The ML point model did not beat persistence on the untouched final level holdout; promotion status is BASELINE_WINNER.",
+        "Execution is limited to checksum-verified feature snapshots from the archived final holdout and is not a current-market forecast.",
+        "PI values and forecasts are index points; route-rate conversion is prohibited."
+      ]
+    }
+  ],
+  "availability_status": "AVAILABLE",
   "limitations": [
-    "No provenance- and licence-approved freight target dataset is installed.",
-    "No model has been trained and no performance or calibration metrics exist."
+    "Only the research-only historical Panamax PI h14 artifact is installed.",
+    "No route-specific freight-rate or production model is installed."
   ]
 }

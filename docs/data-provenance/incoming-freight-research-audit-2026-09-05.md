@@ -1,109 +1,113 @@
 # Incoming freight research audit — 2026-09-05
 
-This audit records the supplied files without promoting unsupported source or
-model claims. Raw files remain under the gitignored `data/incoming/friends/`
-boundary and are not committed.
+Raw supplied files remain under the gitignored `data/incoming/friends/`
+boundary. Derived validation records and model artifacts are checked in; raw
+source copies are not.
 
-## Immutable inventory
+## Incoming inventory
 
-| Incoming file | Bytes | SHA-256 | Provenance status |
+| File | Bytes | SHA-256 | Result |
 |---|---:|---|---|
-| `SeaCharterAI_v2 (2).ipynb` | 339,810 | `b19e4e3cc27afdfa5277e4e45b8a10589c7c076becbf4cf9b21a04e95f935c99` | Unknown author, origin, and licence |
-| `CMO-Historical-Data-Monthly.xlsx` | 586,735 | `9fdcfa8a2aed9a1bb545a10c1a5ce036c6a0acd4766f450424ca800b4b5a0225` | World Bank Pink Sheet; public third-party data; CC BY 4.0 dataset terms |
-| `DCOILWTICO (1).csv` | 22,039 | `b5d8e699fac30649ab4aeda73d66ed9fd8a568c89f9f05e610d32fcde639f256` | Exact received-file origin and licence unresolved |
-| `BDI_data (1).csv` | 68,362 | `38f43ae99bbf7e3b65af7ee5470905a5868ddd3752c143fc97087bf82a6d55f9` | Target source, publisher, and rights unresolved |
+| `SeaCharterAI_v2 (2).ipynb` | 339,810 | `b19e4e3cc27afdfa5277e4e45b8a10589c7c076becbf4cf9b21a04e95f935c99` | Independently audited; no source/licence metadata |
+| `CMO-Historical-Data-Monthly.xlsx` | 586,735 | `9fdcfa8a2aed9a1bb545a10c1a5ce036c6a0acd4766f450424ca800b4b5a0225` | World Bank Pink Sheet; approved supporting feature |
+| `DCOILWTICO (1).csv` | 22,039 | `b5d8e699fac30649ab4aeda73d66ed9fd8a568c89f9f05e610d32fcde639f256` | No target-period overlap; excluded |
+| `BDI_data (1).csv` | 68,362 | `38f43ae99bbf7e3b65af7ee5470905a5868ddd3752c143fc97087bf82a6d55f9` | Exact semantic match to the Mendeley version 1 workbook |
 
-The WTI column identifier is consistent with the FRED `DCOILWTICO` series,
-whose official metadata identifies the U.S. Energy Information Administration
-as source, but a column identifier does not prove that this supplied file came
-from FRED. It therefore remains `UNKNOWN` provenance pending a source manifest.
+## Mendeley validation and attribution
+
+Official metadata was retrieved independently from Mendeley Data and DataCite.
+The dataset is **“baltic dry index freight rates47”**, version 1, contributed
+by Bangar Raju Totakura, published 9 November 2020, DOI
+[`10.17632/t76ckh2ygg.1`](https://doi.org/10.17632/t76ckh2ygg.1), under
+CC BY 4.0.
+
+Mendeley exposes one file, `edited BDI data1.xls` (272,896 bytes), with official
+and locally verified SHA-256
+`0689b716f21a10d9510bb6f1739a18c296c1efb8a8c5e4450788e480a15791d4`.
+The official workbook and received CSV have the same seven columns, 1,749
+dates, every numeric value, and every null position after date and display-only
+numeric normalization. Result: `EXACT_SEMANTIC_MATCH`; binary comparison is not
+applicable across XLS and CSV packaging.
+
+Required attribution: Totakura, Bangar Raju (2020), “baltic dry index freight
+rates47”, Mendeley Data, V1, DOI 10.17632/t76ckh2ygg.1, CC BY 4.0.
+
+This resolves the received file’s repository origin and use basis. It does not
+make the data a licensed Baltic Exchange feed, enterprise data, Ministry data,
+or SAIL evidence. TideForge therefore classifies it `PUBLIC_THIRD_PARTY` and
+uses it only as `RESEARCH_EVALUATION_ONLY`.
+
+## Index semantics and missingness
+
+The workbook schema and Baltic Exchange index taxonomy establish:
+
+| Column | Meaning | Unit | Model use |
+|---|---|---|---|
+| `HSI` | Baltic Handysize Index | index points | lagged Variant B/C feature |
+| `SI` | Baltic Supramax Index | index points | lagged Variant B/C feature |
+| `PI` | Baltic Panamax Index | index points | target |
+| `CI` | Baltic Capesize Index | index points | lagged Variant B/C feature |
+| `DTI` | Baltic Dirty Tanker Index | index points | excluded |
+| `CTI` | Baltic Clean Tanker Index | index points | excluded |
+
+`PI`, `HSI`, `SI`, `CI`, and `DTI` are complete. `CTI` has 846 nulls. Those
+nulls remain null: no backward fill and no blanket complete-case deletion is
+performed. All 1,749 valid PI observations from 2012-08-01 through 2019-07-31
+remain eligible. The Mendeley description names the four dry indices but omits
+the included tanker columns; that discrepancy and missing source publication
+timestamps remain recorded warnings. Cross-index inputs are lagged at least one
+observation.
 
 ## Notebook audit
 
-The notebook is nbformat 4, Python 3, with 38 code cells, 4 markdown cells,
-and saved outputs on 36 code cells. It contains no author, source, licence,
-SAIL, or Baltic attribution. Its filename reference `BDI_data.csv` also differs
-from the received `BDI_data (1).csv`.
+The nbformat 4 / Python 3 notebook has 38 code cells, four markdown cells, and
+saved outputs on 36 code cells. It supplies no author, source, licence, SAIL,
+or Baltic attribution. Its global `ffill()` then `dropna()` discards the 846
+early PI rows with missing CTI; TideForge does not reproduce that behavior.
 
-The useful methodological intent is chronological ordering, a final 20%
-holdout declaration, expanding validation folds, a 14-observation embargo,
-zero-return/momentum/historical-mean baselines, and later nested early-stopping
-logic. These saved notebook results are not TideForge evaluation evidence for
-the following reasons:
+Other findings remain material:
 
-- The received target has 1,749 rows, but `CTI` is blank in 846 early rows.
-  Global `ffill()` followed by `dropna()` silently reduces the notebook input
-  to the 903 complete rows from 2015-12-16 through 2019-07-31.
-- The claimed “14-day” horizon is `shift(-14)`: 14 observations, not 14
-  calendar days.
-- The initial LightGBM section uses each outer validation fold for early
-  stopping and scoring. Later nested sections repair that selection boundary,
-  but the notebook preserves both result sets.
-- The final test frames are created but never passed to a prediction or metric
-  call. No untouched final test was consumed.
-- No p10/p25/p50/p75/p90 forecasts, pinball loss, or interval coverage are
-  implemented.
-- Execution counts are out of document order. In particular, physically final
-  commodity-alignment cell 40 performs a same-month backward merge, making a
-  completed monthly average available during that same month. A prior cell
-  uses next-month availability correctly, so a clean top-to-bottom run ends in
-  the leaking state.
-- Warnings are globally suppressed and no source provenance, rights, revision
-  policy, or point-in-time release timestamp is attached to the target.
+- `shift(-14)` means 14 observations, not 14 calendar days.
+- Its initial LightGBM section scores the same outer fold used for early
+  stopping; later nested cells improve that boundary, leaving inconsistent
+  result families in one notebook.
+- Final test frames are created but never scored.
+- No five-quantile evaluation or interval coverage exists.
+- The final executed commodity merge exposes completed monthly values in the
+  same month, creating point-in-time leakage.
+- Warnings are suppressed and source availability/revision metadata is absent.
 
-## Direct Pink Sheet validation and import
+Notebook metrics are not TideForge evidence.
 
-The supplied workbook contains `Monthly Prices` with the exact title “World
-Bank Commodity Price Data (The Pink Sheet)” and update date 2026-09-02. Direct
-label inspection proves the notebook mapping bug:
+## Supporting-feature ingestion
 
-| Zero-based column | Workbook label | Correct TideForge series |
-|---:|---|---|
-| 2 | Crude oil, Brent | `WB_BRENT` |
-| 3 | Crude oil, Dubai | Not selected |
-| 4 | Crude oil, WTI | `WB_WTI` |
-| 5 | Coal, Australian | `WB_COAL_AUSTRALIAN` |
-| 6 | Coal, South African ** | `WB_COAL_SOUTH_AFRICAN` |
+Direct Pink Sheet label validation confirms the notebook’s positional mapping
+bug: Brent is zero-based column 2, WTI 4, Australian coal 5, and South African
+coal 6. The notebook instead assigned column 3 to Brent and column 6 to
+Australian coal. TideForge imports by validated labels and asserts positions.
 
-The notebook instead renames column 3 to Brent and column 6 to Australian coal.
-The real TideForge importer now resolves semantic labels, accepts the source's
-trailing footnote asterisks, and preserves its replacement-character missing
-marker as null.
+The real importer accepted 800 monthly periods (1960-01 through 2026-08),
+3,200 four-series observations, and original units. Missing counts are Brent
+0, WTI 264, Australian coal 120, and South African coal 288. Monthly values are
+available only from the following month. Variant C uses only Brent and
+Australian coal; Australian coal is not relabelled as coking coal.
 
-Import result: 800 monthly periods from 1960-01-01 through 2026-08-01; 3,200
-four-series observations. Units are `($/bbl)` for Brent and WTI and `($/mt)`
-for both coal series. Missing counts are Brent 0, WTI 264, Australian coal 120,
-and South African coal 288. Values are conservatively model-available from the
-first day of the following month. The 2012-08-01 through 2019-07-31 target
-window is within coverage.
+The supplied daily WTI file contains 1,305 rows from 2021-09-01 through
+2026-09-01 with 57 nulls. It does not overlap the target and is excluded.
 
-## WTI import
+## Readiness and evaluation outcome
 
-The strict importer accepted exactly `observation_date,DCOILWTICO`: 1,305 daily
-rows from 2021-09-01 through 2026-09-01, in USD per barrel, with 57 missing
-values preserved as null and no forward-fill. In the absence of timestamps,
-availability is conservatively next day. The series has no temporal overlap
-with the target candidate, which ends 2019-07-31, and remains blocked because
-the received file's provenance and licence are unresolved.
+The real authorization status is `RESEARCH_EVALUATION_ONLY`; dataset readiness
+is `READY_WITH_WARNINGS` with zero critical errors. Development used expanding
+walk-forward folds and a 14-observation embargo. The untouched final 56-row
+holdout was consumed once, spanning prediction dates from 2019-04-23 to
+2019-07-11 and target dates through 2019-07-31.
 
-## Target readiness and decision
+Both frozen ML formulations lost to their strongest baseline:
 
-The supplied target schema is exactly `Date, HSI, SI, PI, CI, DTI, CTI`.
-Rows are reverse chronological, dates are unique, and coverage is 2012-08-01
-through 2019-07-31 (1,749 rows; maximum observed gap 11 days). `HSI`, `SI`,
-`PI`, `CI`, and `DTI` are complete and positive. `CTI` is missing in 846 rows;
-all fields are complete in 903 rows. Index units are points, but the provider's
-definitions, publication timing, and revision policy are not supplied.
+- level: ML MAE 357.9065 versus persistence 301.0000;
+- log-return: ML MAE 0.219547 versus historical-mean-return 0.202407.
 
-The existing governance authorization gate returns `BLOCKED` for:
-
-- `ORIGINAL_SOURCE_REFERENCE_MISSING`
-- `TARGET_PROVENANCE_NOT_APPROVED`
-- `TARGET_USE_RIGHTS_UNRESOLVED`
-- `SUPPLIER_AND_REDISTRIBUTION_FACTS_MISSING`
-
-The dataset-readiness gate returns `NOT_READY` because provenance and licence
-are unknown. Consequently the authoritative forecasting status is
-`TARGET_DATA_BLOCKED`. No training, final-test consumption, probabilistic
-forecast, evaluation artifact, or trained artifact was produced. Panamax index
-points were not converted to DBCT-to-Paradip USD/MT.
+Promotion is `BASELINE_WINNER`. Quantile metrics are measured research evidence,
+not a calibration or production claim. Panamax index points are never converted
+to DBCT→Paradip USD/MT.

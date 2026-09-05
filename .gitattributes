@@ -1,0 +1,3 @@
+# Checksum-verified research artifacts require platform-stable bytes.
+data/reference/freight/evaluations/*.json text eol=lf
+data/reference/freight/models/*.pkl binary

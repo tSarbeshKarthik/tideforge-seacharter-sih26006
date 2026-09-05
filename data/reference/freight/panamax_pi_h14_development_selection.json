@@ -1,0 +1,118 @@
+{
+  "config": {
+    "boost_round_candidates": [
+      40,
+      80
+    ],
+    "final_test_size": 56,
+    "horizon_observations": 14,
+    "minimum_train_size": 120,
+    "random_seed": 26006,
+    "validation_size": 28,
+    "walk_forward_step": 28
+  },
+  "schema_version": "1.0",
+  "selection_policy": "Lowest aggregate walk-forward validation MAE within each target formulation; final holdout unread during selection.",
+  "selections": [
+    {
+      "candidates": [
+        {
+          "boost_rounds": 40,
+          "feature_variant": "PI_HISTORY_ONLY",
+          "formulation": "FUTURE_INDEX_LEVEL",
+          "validation_mae": 221.38486745214098,
+          "validation_observations": 1484
+        },
+        {
+          "boost_rounds": 80,
+          "feature_variant": "PI_HISTORY_ONLY",
+          "formulation": "FUTURE_INDEX_LEVEL",
+          "validation_mae": 203.82209727541368,
+          "validation_observations": 1484
+        },
+        {
+          "boost_rounds": 40,
+          "feature_variant": "DRY_BULK_CROSS_INDEX",
+          "formulation": "FUTURE_INDEX_LEVEL",
+          "validation_mae": 219.45482063537764,
+          "validation_observations": 1484
+        },
+        {
+          "boost_rounds": 80,
+          "feature_variant": "DRY_BULK_CROSS_INDEX",
+          "formulation": "FUTURE_INDEX_LEVEL",
+          "validation_mae": 206.54114520989057,
+          "validation_observations": 1484
+        },
+        {
+          "boost_rounds": 40,
+          "feature_variant": "EXTERNAL_MACRO",
+          "formulation": "FUTURE_INDEX_LEVEL",
+          "validation_mae": 220.47370276669352,
+          "validation_observations": 1484
+        },
+        {
+          "boost_rounds": 80,
+          "feature_variant": "EXTERNAL_MACRO",
+          "formulation": "FUTURE_INDEX_LEVEL",
+          "validation_mae": 203.4434197396463,
+          "validation_observations": 1484
+        }
+      ],
+      "formulation": "FUTURE_INDEX_LEVEL",
+      "frozen_boost_rounds": 80,
+      "frozen_feature_variant": "EXTERNAL_MACRO",
+      "winning_validation_mae": 203.4434197396463
+    },
+    {
+      "candidates": [
+        {
+          "boost_rounds": 40,
+          "feature_variant": "PI_HISTORY_ONLY",
+          "formulation": "FUTURE_LOG_RETURN",
+          "validation_mae": 0.16701740929873998,
+          "validation_observations": 1484
+        },
+        {
+          "boost_rounds": 80,
+          "feature_variant": "PI_HISTORY_ONLY",
+          "formulation": "FUTURE_LOG_RETURN",
+          "validation_mae": 0.17004540471992205,
+          "validation_observations": 1484
+        },
+        {
+          "boost_rounds": 40,
+          "feature_variant": "DRY_BULK_CROSS_INDEX",
+          "formulation": "FUTURE_LOG_RETURN",
+          "validation_mae": 0.1693107885351597,
+          "validation_observations": 1484
+        },
+        {
+          "boost_rounds": 80,
+          "feature_variant": "DRY_BULK_CROSS_INDEX",
+          "formulation": "FUTURE_LOG_RETURN",
+          "validation_mae": 0.1711622714083786,
+          "validation_observations": 1484
+        },
+        {
+          "boost_rounds": 40,
+          "feature_variant": "EXTERNAL_MACRO",
+          "formulation": "FUTURE_LOG_RETURN",
+          "validation_mae": 0.1685938917517533,
+          "validation_observations": 1484
+        },
+        {
+          "boost_rounds": 80,
+          "feature_variant": "EXTERNAL_MACRO",
+          "formulation": "FUTURE_LOG_RETURN",
+          "validation_mae": 0.16993498158376014,
+          "validation_observations": 1484
+        }
+      ],
+      "formulation": "FUTURE_LOG_RETURN",
+      "frozen_boost_rounds": 40,
+      "frozen_feature_variant": "PI_HISTORY_ONLY",
+      "winning_validation_mae": 0.16701740929873998
+    }
+  ]
+}

@@ -4,15 +4,15 @@
     {
       "manifest": {
         "schema_version": "1.0",
-        "dataset_id": "INCOMING-PI-CANDIDATE-20260905",
-        "dataset_version": "sha256:38f43ae99bbf",
-        "title": "Supplied dry-bulk index candidate (identity unresolved)",
+        "dataset_id": "MENDELEY-T76CKH2YGG-V1-PI",
+        "dataset_version": "mendeley-v1+received-38f43ae99bbf",
+        "title": "baltic dry index freight rates47 — PI research target",
         "provider_category": "RESEARCH",
-        "provider_name": "Unknown (not supplied)",
-        "licence_class": null,
-        "licence_status": "UNKNOWN",
-        "source_reference": null,
-        "imported_at": "2026-09-05T07:46:16Z",
+        "provider_name": "Mendeley Data / Bangar Raju Totakura",
+        "licence_class": "CC-BY-4.0",
+        "licence_status": "VERIFIED",
+        "source_reference": "https://doi.org/10.17632/t76ckh2ygg.1",
+        "imported_at": "2026-09-05T11:40:53.663699Z",
         "observation_period_start": "2012-08-01",
         "observation_period_end": "2019-07-31",
         "observation_count": 1749,
@@ -23,28 +23,28 @@
         "content_sha256": "38f43ae99bbf7e3b65af7ee5470905a5868ddd3752c143fc97087bf82a6d55f9",
         "quality_status": "VALIDATED_WITH_WARNINGS",
         "known_limitations": [
-          "Original source, publisher, and licence/use basis were not supplied.",
-          "PI semantics cannot be attributed to SAIL, Baltic Exchange, or another provider.",
-          "Input rows are reverse chronological.",
-          "CTI is missing in 846 of 1,749 rows; all seven fields are complete only for 903 rows from 2015-12-16 through 2019-07-31.",
-          "Point-in-time publication timestamps and revision policy are unknown."
+          "This is an open research repository copy, not a licensed Baltic Exchange data feed and not enterprise or SAIL evidence.",
+          "The repository description names the four dry indices but does not describe the DTI and CTI columns included in the workbook; TideForge excludes both tanker columns from modelling.",
+          "CTI is missing in 846 of 1,749 rows and remains null; no imputation is performed.",
+          "The source supplies observation dates but not intraday publication timestamps or a revision history; cross-index predictors are therefore lagged by at least one observation.",
+          "PI is a Panamax market index in index points, not a route-specific freight rate and not USD per metric tonne."
         ],
         "provenance": {
-          "source_name": null,
-          "source_url": null,
-          "publisher": null,
-          "retrieved_at": null,
-          "effective_date": null,
-          "license_class": null,
-          "quality_class": "UNKNOWN",
+          "source_name": "baltic dry index freight rates47, version 1",
+          "source_url": "https://data.mendeley.com/datasets/t76ckh2ygg/1",
+          "publisher": "Mendeley Data",
+          "retrieved_at": "2026-09-05T11:40:53.663699Z",
+          "effective_date": "2020-11-09",
+          "license_class": "CC-BY-4.0",
+          "quality_class": "PUBLIC_THIRD_PARTY",
           "is_synthetic": false,
-          "notes": "Metadata-only registration of an incoming research candidate; no source identity is inferred from column names."
+          "notes": "Contributor: Bangar Raju Totakura. DOI 10.17632/t76ckh2ygg.1. The supplied CSV was compared cell-by-cell with the sole official workbook file after date and insignificant numeric-format normalization and was an exact semantic match."
         }
       },
       "readiness": {
-        "dataset_id": "INCOMING-PI-CANDIDATE-20260905",
-        "dataset_version": "sha256:38f43ae99bbf",
-        "status": "NOT_READY",
+        "dataset_id": "MENDELEY-T76CKH2YGG-V1-PI",
+        "dataset_version": "mendeley-v1+received-38f43ae99bbf",
+        "status": "READY_WITH_WARNINGS",
         "observation_coverage": {
           "observation_count": 1749,
           "period_start": "2012-08-01",
@@ -66,14 +66,10 @@
           "laycan_start": 1749,
           "laycan_end": 1749
         },
-        "provenance_quality": "UNKNOWN",
-        "licence_status": "UNKNOWN",
+        "provenance_quality": "PUBLIC_THIRD_PARTY",
+        "licence_status": "VERIFIED",
         "synthetic_observation_percentage": 0.0,
-        "critical_errors": [
-          "PROVENANCE_MISSING: source identity and quality must be established.",
-          "OBSERVATION_PROVENANCE_MISSING: 1749 observation(s) lack established source provenance.",
-          "LICENCE_UNKNOWN: dataset usage rights are not established."
-        ],
+        "critical_errors": [],
         "warnings": [
           "SOURCE_WARNINGS: the manifest records known quality limitations."
         ],

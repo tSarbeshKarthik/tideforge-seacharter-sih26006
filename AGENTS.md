@@ -226,10 +226,13 @@ npm run audit
 **Phase B (complete):** LandFree foundation plus authoritative Paradip,
 Visakhapatnam, and DBCT/Hay Point reference ingestion and feasibility.
 
-**Phase C (pipeline implemented, target blocked):** Freight contracts,
-source-specific ingestion, point-in-time features, chronological evaluation,
-gradient boosting, quantile support, and fail-closed API integration exist. No
-model has been trained because no approved freight target dataset is installed.
+**Phase C (research evaluation complete):** Freight contracts, source-specific
+ingestion, point-in-time features, chronological evaluation, gradient boosting,
+quantile support, and fail-closed API integration exist. The CC BY 4.0 Mendeley
+Panamax-index dataset at DOI 10.17632/t76ckh2ygg.1 is installed for
+`RESEARCH_EVALUATION_ONLY`. Its frozen ML candidates lost to their strongest
+baselines (`BASELINE_WINNER`). The artifact is not SAIL, enterprise,
+route-freight, or licensed Baltic production evidence.
 
 **Phase D (current):** Transparent voyage economics, existing berth
 feasibility, Phase D2 reproducible open-source maritime-route approximation,
@@ -283,5 +286,5 @@ See `docs/domain/TF-RC01.md` for the prototype reference case (synthetic, coking
 
 ---
 
-*Last updated: freight ML foundation — 2026-09-05*
+*Last updated: Panamax research evaluation — 2026-09-05*
 *Authoritative for all agents until superseded by a team ADR.*

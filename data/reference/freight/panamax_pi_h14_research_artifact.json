@@ -1,0 +1,352 @@
+{
+  "artifact_status": "RESEARCH_EVALUATION_ONLY — TARGET PROVENANCE RESOLVED TO OPEN RESEARCH SOURCE",
+  "created_at": "2026-09-05T11:53:53.346833Z",
+  "cti_missing_observations": 846,
+  "dataset": {
+    "attribution": "Totakura, Bangar Raju (2020), ‘baltic dry index freight rates47’, Mendeley Data, V1, doi: 10.17632/t76ckh2ygg.1, CC BY 4.0.",
+    "dataset_id": "MENDELEY-T76CKH2YGG-V1-PI",
+    "dataset_version": "mendeley-v1+received-38f43ae99bbf",
+    "doi": "10.17632/t76ckh2ygg.1",
+    "licence": "CC-BY-4.0",
+    "official_sha256": "0689b716f21a10d9510bb6f1739a18c296c1efb8a8c5e4450788e480a15791d4",
+    "received_sha256": "38f43ae99bbf7e3b65af7ee5470905a5868ddd3752c143fc97087bf82a6d55f9",
+    "source_url": "https://data.mendeley.com/datasets/t76ckh2ygg/1"
+  },
+  "development": {
+    "config": {
+      "boost_round_candidates": [
+        40,
+        80
+      ],
+      "final_test_size": 56,
+      "horizon_observations": 14,
+      "minimum_train_size": 120,
+      "random_seed": 26006,
+      "validation_size": 28,
+      "walk_forward_step": 28
+    },
+    "schema_version": "1.0",
+    "selection_policy": "Lowest aggregate walk-forward validation MAE within each target formulation; final holdout unread during selection.",
+    "selections": [
+      {
+        "candidates": [
+          {
+            "boost_rounds": 40,
+            "feature_variant": "PI_HISTORY_ONLY",
+            "formulation": "FUTURE_INDEX_LEVEL",
+            "validation_mae": 221.38486745214098,
+            "validation_observations": 1484
+          },
+          {
+            "boost_rounds": 80,
+            "feature_variant": "PI_HISTORY_ONLY",
+            "formulation": "FUTURE_INDEX_LEVEL",
+            "validation_mae": 203.82209727541368,
+            "validation_observations": 1484
+          },
+          {
+            "boost_rounds": 40,
+            "feature_variant": "DRY_BULK_CROSS_INDEX",
+            "formulation": "FUTURE_INDEX_LEVEL",
+            "validation_mae": 219.45482063537764,
+            "validation_observations": 1484
+          },
+          {
+            "boost_rounds": 80,
+            "feature_variant": "DRY_BULK_CROSS_INDEX",
+            "formulation": "FUTURE_INDEX_LEVEL",
+            "validation_mae": 206.54114520989057,
+            "validation_observations": 1484
+          },
+          {
+            "boost_rounds": 40,
+            "feature_variant": "EXTERNAL_MACRO",
+            "formulation": "FUTURE_INDEX_LEVEL",
+            "validation_mae": 220.47370276669352,
+            "validation_observations": 1484
+          },
+          {
+            "boost_rounds": 80,
+            "feature_variant": "EXTERNAL_MACRO",
+            "formulation": "FUTURE_INDEX_LEVEL",
+            "validation_mae": 203.4434197396463,
+            "validation_observations": 1484
+          }
+        ],
+        "formulation": "FUTURE_INDEX_LEVEL",
+        "frozen_boost_rounds": 80,
+        "frozen_feature_variant": "EXTERNAL_MACRO",
+        "winning_validation_mae": 203.4434197396463
+      },
+      {
+        "candidates": [
+          {
+            "boost_rounds": 40,
+            "feature_variant": "PI_HISTORY_ONLY",
+            "formulation": "FUTURE_LOG_RETURN",
+            "validation_mae": 0.16701740929873998,
+            "validation_observations": 1484
+          },
+          {
+            "boost_rounds": 80,
+            "feature_variant": "PI_HISTORY_ONLY",
+            "formulation": "FUTURE_LOG_RETURN",
+            "validation_mae": 0.17004540471992205,
+            "validation_observations": 1484
+          },
+          {
+            "boost_rounds": 40,
+            "feature_variant": "DRY_BULK_CROSS_INDEX",
+            "formulation": "FUTURE_LOG_RETURN",
+            "validation_mae": 0.1693107885351597,
+            "validation_observations": 1484
+          },
+          {
+            "boost_rounds": 80,
+            "feature_variant": "DRY_BULK_CROSS_INDEX",
+            "formulation": "FUTURE_LOG_RETURN",
+            "validation_mae": 0.1711622714083786,
+            "validation_observations": 1484
+          },
+          {
+            "boost_rounds": 40,
+            "feature_variant": "EXTERNAL_MACRO",
+            "formulation": "FUTURE_LOG_RETURN",
+            "validation_mae": 0.1685938917517533,
+            "validation_observations": 1484
+          },
+          {
+            "boost_rounds": 80,
+            "feature_variant": "EXTERNAL_MACRO",
+            "formulation": "FUTURE_LOG_RETURN",
+            "validation_mae": 0.16993498158376014,
+            "validation_observations": 1484
+          }
+        ],
+        "formulation": "FUTURE_LOG_RETURN",
+        "frozen_boost_rounds": 40,
+        "frozen_feature_variant": "PI_HISTORY_ONLY",
+        "winning_validation_mae": 0.16701740929873998
+      }
+    ]
+  },
+  "effective_pi_observations": 1749,
+  "evaluations": {
+    "future_index_level": {
+      "baseline_metrics": {
+        "historical_mean": {
+          "mae": 483.5868171829005,
+          "observations": 56,
+          "rmse": 614.256860216503,
+          "smape": 35.015480516443006
+        },
+        "momentum": {
+          "mae": 355.09285714285716,
+          "observations": 56,
+          "rmse": 443.8460495648077,
+          "smape": 24.30613364569503
+        },
+        "persistence": {
+          "mae": 301.0,
+          "observations": 56,
+          "rmse": 414.1268352984212,
+          "smape": 20.08185440654562
+        },
+        "rolling_mean_14": {
+          "mae": 340.54209183673476,
+          "observations": 56,
+          "rmse": 477.5148055151291,
+          "smape": 22.522065749900577
+        }
+      },
+      "created_at": "2026-09-05T11:53:53.346833Z",
+      "data_sha256": "38f43ae99bbf7e3b65af7ee5470905a5868ddd3752c143fc97087bf82a6d55f9",
+      "dataset_id": "MENDELEY-T76CKH2YGG-V1-PI",
+      "dataset_version": "mendeley-v1+received-38f43ae99bbf",
+      "evaluation_id": "MENDELEY-T76CKH2YGG-V1-PI-FUTURE_INDEX_LEVEL-EXTERNAL_MACRO-h14",
+      "feature_set_version": "freight-pit-v2-external-macro",
+      "final_test_consumed_once": true,
+      "final_training_cutoff": "2019-04-18",
+      "horizon_observations": 14,
+      "model_id": "gradient-boosting",
+      "model_metrics": {
+        "mae": 357.9065014805675,
+        "observations": 56,
+        "rmse": 502.0471157686914,
+        "smape": 23.90692130695809
+      },
+      "model_version": "sklearn-gbr-pit-v2-estimators-80",
+      "probabilistic_metrics": {
+        "mean_p10_p90_width": 554.7346358488204,
+        "mean_pinball_loss": 140.72039173741183,
+        "observations": 56,
+        "p10_p90_coverage": 0.6071428571428571
+      },
+      "promotion_status": "BASELINE_WINNER",
+      "provenance_limitations": [
+        "OUTPUTS_MUST_REMAIN_RESEARCH_EVALUATION_ONLY"
+      ],
+      "random_seed": 26006,
+      "relative_mae_change": -0.18905814445371263,
+      "schema_version": "1.0",
+      "strongest_baseline": "persistence",
+      "target_formulation": "FUTURE_INDEX_LEVEL",
+      "target_series_id": "PI",
+      "target_use_status": "RESEARCH_EVALUATION_ONLY",
+      "test_end": "2019-07-31",
+      "test_start": "2019-04-23",
+      "train_end": "2013-03-27",
+      "train_start": "2012-09-13",
+      "validation_end": "2019-03-26",
+      "validation_start": "2013-03-28"
+    },
+    "future_log_return": {
+      "baseline_metrics": {
+        "historical_mean_return": {
+          "mae": 0.20240718359575688,
+          "observations": 56,
+          "rmse": 0.266486978834766,
+          "smape": 191.1475187650441
+        },
+        "momentum_return": {
+          "mae": 0.25527777905264565,
+          "observations": 56,
+          "rmse": 0.31960803349644995,
+          "smape": 139.92228313900756
+        },
+        "zero_return": {
+          "mae": 0.20338250742930314,
+          "observations": 56,
+          "rmse": 0.26753150194746567,
+          "smape": 200.0
+        }
+      },
+      "created_at": "2026-09-05T11:53:53.346833Z",
+      "data_sha256": "38f43ae99bbf7e3b65af7ee5470905a5868ddd3752c143fc97087bf82a6d55f9",
+      "dataset_id": "MENDELEY-T76CKH2YGG-V1-PI",
+      "dataset_version": "mendeley-v1+received-38f43ae99bbf",
+      "evaluation_id": "MENDELEY-T76CKH2YGG-V1-PI-FUTURE_LOG_RETURN-PI_HISTORY_ONLY-h14",
+      "feature_set_version": "freight-pit-v1",
+      "final_test_consumed_once": true,
+      "final_training_cutoff": "2019-04-18",
+      "horizon_observations": 14,
+      "model_id": "gradient-boosting",
+      "model_metrics": {
+        "mae": 0.2195471959402223,
+        "observations": 56,
+        "rmse": 0.2809216191143979,
+        "smape": 175.16126954394957
+      },
+      "model_version": "sklearn-gbr-pit-v2-estimators-40",
+      "probabilistic_metrics": {
+        "mean_p10_p90_width": 0.45361620629334193,
+        "mean_pinball_loss": 0.08131575220158158,
+        "observations": 56,
+        "p10_p90_coverage": 0.6785714285714286
+      },
+      "promotion_status": "BASELINE_WINNER",
+      "provenance_limitations": [
+        "OUTPUTS_MUST_REMAIN_RESEARCH_EVALUATION_ONLY"
+      ],
+      "random_seed": 26006,
+      "relative_mae_change": -0.0846808499578605,
+      "schema_version": "1.0",
+      "strongest_baseline": "historical_mean_return",
+      "target_formulation": "FUTURE_LOG_RETURN",
+      "target_series_id": "PI",
+      "target_use_status": "RESEARCH_EVALUATION_ONLY",
+      "test_end": "2019-07-31",
+      "test_start": "2019-04-23",
+      "train_end": "2013-03-27",
+      "train_start": "2012-09-13",
+      "validation_end": "2019-03-26",
+      "validation_start": "2013-03-28"
+    }
+  },
+  "excluded_features": [
+    "DTI",
+    "CTI",
+    "WTI_DCOILWTICO"
+  ],
+  "horizon_observations": 14,
+  "installed_model": {
+    "evaluation_file": "data/reference/freight/evaluations/panamax_pi_h14_future_index_level.json",
+    "feature_set_version": "freight-pit-v2-external-macro",
+    "model_file": "data/reference/freight/models/panamax_pi_h14_sklearn_gbr_v1.pkl",
+    "model_id": "gradient-boosting-panamax-pi-h14",
+    "model_sha256": "dd70d2507d6c425c37be75e0ef79e2da72adee39ff05fc9ab9fce3ede29b03e5",
+    "model_version": "sklearn-gbr-pit-v2-estimators-80",
+    "serving_as_of_dates": [
+      "2019-04-23",
+      "2019-04-24",
+      "2019-04-25",
+      "2019-04-26",
+      "2019-04-29",
+      "2019-04-30",
+      "2019-05-01",
+      "2019-05-02",
+      "2019-05-03",
+      "2019-05-07",
+      "2019-05-08",
+      "2019-05-09",
+      "2019-05-10",
+      "2019-05-13",
+      "2019-05-14",
+      "2019-05-15",
+      "2019-05-16",
+      "2019-05-17",
+      "2019-05-20",
+      "2019-05-21",
+      "2019-05-22",
+      "2019-05-23",
+      "2019-05-24",
+      "2019-05-28",
+      "2019-05-29",
+      "2019-05-30",
+      "2019-05-31",
+      "2019-06-03",
+      "2019-06-04",
+      "2019-06-05",
+      "2019-06-06",
+      "2019-06-07",
+      "2019-06-10",
+      "2019-06-11",
+      "2019-06-12",
+      "2019-06-13",
+      "2019-06-14",
+      "2019-06-17",
+      "2019-06-18",
+      "2019-06-19",
+      "2019-06-20",
+      "2019-06-21",
+      "2019-06-24",
+      "2019-06-25",
+      "2019-06-26",
+      "2019-06-27",
+      "2019-06-28",
+      "2019-07-01",
+      "2019-07-02",
+      "2019-07-03",
+      "2019-07-04",
+      "2019-07-05",
+      "2019-07-08",
+      "2019-07-09",
+      "2019-07-10",
+      "2019-07-11"
+    ],
+    "serving_mode": "FINAL_HOLDOUT_HISTORICAL_REPLAY",
+    "training_cutoff": "2019-04-18"
+  },
+  "limitations": [
+    "This is an open research repository copy, not a licensed Baltic Exchange data feed and not enterprise or SAIL evidence.",
+    "The repository description names the four dry indices but does not describe the DTI and CTI columns included in the workbook; TideForge excludes both tanker columns from modelling.",
+    "CTI is missing in 846 of 1,749 rows and remains null; no imputation is performed.",
+    "The source supplies observation dates but not intraday publication timestamps or a revision history; cross-index predictors are therefore lagged by at least one observation.",
+    "PI is a Panamax market index in index points, not a route-specific freight rate and not USD per metric tonne.",
+    "Historical Panamax market-index research forecast — not DBCT→Paradip freight USD/MT, not SAIL fixture data, and not a Baltic licensed production feed."
+  ],
+  "schema_version": "1.0",
+  "target": "Baltic Panamax Index (PI)",
+  "unit": "INDEX_POINTS",
+  "warning": "Historical Panamax market-index research forecast — not DBCT→Paradip freight USD/MT, not SAIL fixture data, and not a Baltic licensed production feed."
+}

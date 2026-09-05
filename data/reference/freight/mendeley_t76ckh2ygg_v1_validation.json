@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0",
+  "validation_status": "EXACT_SEMANTIC_MATCH",
+  "dataset": {
+    "title": "baltic dry index freight rates47",
+    "doi": "10.17632/t76ckh2ygg.1",
+    "version": 1,
+    "contributor": "Bangar Raju Totakura",
+    "publisher": "Mendeley Data",
+    "published_at": "2020-11-09T19:00:16.117Z",
+    "last_modified_at": "2020-11-07T13:27:52.705Z",
+    "description": "Daily Baltic Dry Index sub-index observations for Capesize, Panamax, Supramax and Handysize from 1 August 2012 through 31 July 2019.",
+    "source_url": "https://data.mendeley.com/datasets/t76ckh2ygg/1",
+    "licence": "Creative Commons Attribution 4.0 International",
+    "licence_spdx": "CC-BY-4.0",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "official_file": {
+    "dataset_file_count": 1,
+    "filename": "edited BDI data1.xls",
+    "file_id": "9824e3e8-9e88-40e0-a27d-d8cc5e913f4b",
+    "content_id": "d6b73299-7da6-414a-ae9c-4fcf9506f8f9",
+    "size_bytes": 272896,
+    "sha256": "0689b716f21a10d9510bb6f1739a18c296c1efb8a8c5e4450788e480a15791d4",
+    "download_url": "https://data.mendeley.com/public-files/datasets/t76ckh2ygg/files/9824e3e8-9e88-40e0-a27d-d8cc5e913f4b/file_downloaded"
+  },
+  "retrieval": {
+    "retrieved_at": "2026-09-05T11:40:53.663699Z",
+    "mendeley_files_api": "https://data.mendeley.com/public-api/datasets/t76ckh2ygg/files?folder_id=root&version=1",
+    "datacite_api": "https://api.datacite.org/dois/10.17632/t76ckh2ygg.1",
+    "download_http_status": 200,
+    "download_last_modified": "Mon, 09 Nov 2020 19:00:18 GMT",
+    "download_etag": "91325206d89677090e734972db86e6c3"
+  },
+  "received_file": {
+    "filename": "BDI_data (1).csv",
+    "size_bytes": 68362,
+    "sha256": "38f43ae99bbf7e3b65af7ee5470905a5868ddd3752c143fc97087bf82a6d55f9"
+  },
+  "comparison": {
+    "compared_at": "2026-09-05T11:40:53.663699Z",
+    "official_sheet": "MASTER EXCEL SHEET BDI ",
+    "columns": ["Date", "HSI", "SI", "PI", "CI", "DTI", "CTI"],
+    "official_rows": 1749,
+    "received_rows": 1749,
+    "semantic_mismatches": 0,
+    "missingness_mismatches": 0,
+    "normalization": "Dates normalized to calendar dates; numeric values compared as finite numbers so display-only integer/decimal formatting is ignored; null positions compared exactly.",
+    "binary_identity_applicable": false
+  },
+  "column_semantics": {
+    "Date": "Observation date",
+    "HSI": "Baltic Handysize Index",
+    "SI": "Baltic Supramax Index",
+    "PI": "Baltic Panamax Index",
+    "CI": "Baltic Capesize Index",
+    "DTI": "Baltic Dirty Tanker Index",
+    "CTI": "Baltic Clean Tanker Index"
+  },
+  "units": {
+    "Date": "calendar date",
+    "HSI": "index points",
+    "SI": "index points",
+    "PI": "index points",
+    "CI": "index points",
+    "DTI": "index points",
+    "CTI": "index points"
+  },
+  "missingness": {"HSI": 0, "SI": 0, "PI": 0, "CI": 0, "DTI": 0, "CTI": 846},
+  "use_policy": "RESEARCH_EVALUATION_ONLY",
+  "attribution": "Totakura, Bangar Raju (2020), ‘baltic dry index freight rates47’, Mendeley Data, V1, doi: 10.17632/t76ckh2ygg.1, CC BY 4.0.",
+  "limitations": [
+    "This validation establishes equivalence to Mendeley version 1, not direct lineage to a licensed Baltic Exchange feed.",
+    "The Mendeley description omits DTI and CTI; TideForge does not use them as model inputs.",
+    "No intraday publication timestamp or revision history is provided."
+  ]
+}

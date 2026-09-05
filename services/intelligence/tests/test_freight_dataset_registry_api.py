@@ -38,15 +38,18 @@ def populated_registry() -> FreightDatasetRegistry:
     )
 
 
-def test_installed_registry_records_blocked_incoming_target_metadata() -> None:
+def test_installed_registry_records_research_ready_mendeley_target() -> None:
     registry = load_freight_dataset_registry()
     assert registry.schema_version == "1.0"
     assert len(registry.entries) == 1
     entry = registry.entries[0]
-    assert entry.manifest.dataset_id == "INCOMING-PI-CANDIDATE-20260905"
-    assert entry.manifest.provenance.source_name is None
-    assert entry.readiness.status == "NOT_READY"
-    assert any("LICENCE_UNKNOWN" in item for item in entry.readiness.critical_errors)
+    assert entry.manifest.dataset_id == "MENDELEY-T76CKH2YGG-V1-PI"
+    assert entry.manifest.provenance.source_name == (
+        "baltic dry index freight rates47, version 1"
+    )
+    assert entry.manifest.licence_class == "CC-BY-4.0"
+    assert entry.readiness.status == "READY_WITH_WARNINGS"
+    assert entry.readiness.critical_errors == ()
 
 
 def test_installed_external_source_registry_preserves_audited_statuses() -> None:
@@ -83,7 +86,7 @@ def test_dataset_list_api_returns_metadata_only(client: TestClient) -> None:
     payload = response.json()
     assert payload["schema_version"] == "1.0"
     assert len(payload["entries"]) == 1
-    assert payload["entries"][0]["readiness"]["status"] == "NOT_READY"
+    assert payload["entries"][0]["readiness"]["status"] == "READY_WITH_WARNINGS"
     assert "filesystem" not in response.text.casefold()
     assert "raw_observations" not in response.text
 

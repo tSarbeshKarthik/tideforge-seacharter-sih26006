@@ -6,10 +6,16 @@ import csv
 import io
 import math
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 
-from domain.freight_forecasting import FreightDatasetManifest
+from domain.enums import VesselSizeClass
+from domain.freight_forecasting import (
+    FreightDatasetManifest,
+    FreightMarketObservation,
+    FreightMeasureType,
+    FreightUnit,
+)
 from domain.ml_forecasting import TargetDataRights, TargetUseStatus
 from forecasting.features import FreightSeriesPoint
 from forecasting.governance import (
@@ -32,7 +38,7 @@ class DryBulkIndexRow:
     pi: float
     ci: float
     dti: float
-    cti: float
+    cti: float | None
 
 
 @dataclass(frozen=True)
@@ -41,9 +47,34 @@ class ImportedFreightTarget:
     pi_points: tuple[FreightSeriesPoint, ...]
     authorization: TargetAuthorizationAssessment
 
+    def market_observations(
+        self, manifest: FreightDatasetManifest
+    ) -> tuple[FreightMarketObservation, ...]:
+        """Represent PI rows for readiness without inventing fixture or route-rate fields."""
+        return tuple(
+            FreightMarketObservation(
+                observed_at=datetime.combine(
+                    row.observed_on, datetime.min.time(), tzinfo=UTC
+                ),
+                observation_date=row.observed_on,
+                measure_type=FreightMeasureType.MARKET_INDEX,
+                value=row.pi,
+                unit=FreightUnit.INDEX_POINTS,
+                route_id="MARKET-PANAMAX",
+                vessel_class=VesselSizeClass.PANAMAX,
+                provenance=manifest.provenance,
+                is_synthetic=False,
+                notes=(
+                    "Date-granularity open-research Panamax index observation; "
+                    "not a route freight rate."
+                ),
+            )
+            for row in self.rows
+        )
+
 
 def _date(value: str, row_number: int) -> date:
-    for pattern in ("%Y-%m-%d", "%d-%m-%Y", "%d/%m/%Y"):
+    for pattern in ("%Y-%m-%d", "%d-%m-%Y", "%d/%m/%Y", "%b %d, %Y"):
         try:
             return datetime.strptime(value.strip(), pattern).date()
         except ValueError:
@@ -59,6 +90,12 @@ def _positive_number(value: str, column: str, row_number: int) -> float:
     if not math.isfinite(parsed) or parsed <= 0:
         raise TargetSourceError(f"{column} must be finite and positive at row {row_number}.")
     return parsed
+
+
+def _optional_positive_number(value: str, column: str, row_number: int) -> float | None:
+    if not value.strip():
+        return None
+    return _positive_number(value, column, row_number)
 
 
 def import_approved_pi_target(
@@ -93,14 +130,20 @@ def import_approved_pi_target(
                 pi=_positive_number(row["PI"], "PI", row_number),
                 ci=_positive_number(row["CI"], "CI", row_number),
                 dti=_positive_number(row["DTI"], "DTI", row_number),
-                cti=_positive_number(row["CTI"], "CTI", row_number),
+                cti=_optional_positive_number(row["CTI"], "CTI", row_number),
             )
         )
     if not rows:
         raise TargetSourceError("Freight target CSV contains no observations.")
     dates = tuple(row.observed_on for row in rows)
-    if dates != tuple(sorted(dates)) or len(dates) != len(set(dates)):
-        raise TargetSourceError("Freight target dates must be unique and chronological.")
+    if len(dates) != len(set(dates)):
+        raise TargetSourceError("Freight target dates must be unique.")
+    if dates not in (tuple(sorted(dates)), tuple(sorted(dates, reverse=True))):
+        raise TargetSourceError(
+            "Freight target dates must be chronological or reverse chronological."
+        )
+    rows.sort(key=lambda item: item.observed_on)
+    dates = tuple(row.observed_on for row in rows)
     if manifest.observation_count != len(rows):
         raise TargetSourceError("Target manifest observation count does not match parsed rows.")
     if (

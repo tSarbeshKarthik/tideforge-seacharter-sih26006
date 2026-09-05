@@ -1,0 +1,68 @@
+{
+  "baseline_metrics": {
+    "historical_mean": {
+      "mae": 483.5868171829005,
+      "observations": 56,
+      "rmse": 614.256860216503,
+      "smape": 35.015480516443006
+    },
+    "momentum": {
+      "mae": 355.09285714285716,
+      "observations": 56,
+      "rmse": 443.8460495648077,
+      "smape": 24.30613364569503
+    },
+    "persistence": {
+      "mae": 301.0,
+      "observations": 56,
+      "rmse": 414.1268352984212,
+      "smape": 20.08185440654562
+    },
+    "rolling_mean_14": {
+      "mae": 340.54209183673476,
+      "observations": 56,
+      "rmse": 477.5148055151291,
+      "smape": 22.522065749900577
+    }
+  },
+  "created_at": "2026-09-05T11:53:53.346833Z",
+  "data_sha256": "38f43ae99bbf7e3b65af7ee5470905a5868ddd3752c143fc97087bf82a6d55f9",
+  "dataset_id": "MENDELEY-T76CKH2YGG-V1-PI",
+  "dataset_version": "mendeley-v1+received-38f43ae99bbf",
+  "evaluation_id": "MENDELEY-T76CKH2YGG-V1-PI-FUTURE_INDEX_LEVEL-EXTERNAL_MACRO-h14",
+  "feature_set_version": "freight-pit-v2-external-macro",
+  "final_test_consumed_once": true,
+  "final_training_cutoff": "2019-04-18",
+  "horizon_observations": 14,
+  "model_id": "gradient-boosting",
+  "model_metrics": {
+    "mae": 357.9065014805675,
+    "observations": 56,
+    "rmse": 502.0471157686914,
+    "smape": 23.90692130695809
+  },
+  "model_version": "sklearn-gbr-pit-v2-estimators-80",
+  "probabilistic_metrics": {
+    "mean_p10_p90_width": 554.7346358488204,
+    "mean_pinball_loss": 140.72039173741183,
+    "observations": 56,
+    "p10_p90_coverage": 0.6071428571428571
+  },
+  "promotion_status": "BASELINE_WINNER",
+  "provenance_limitations": [
+    "OUTPUTS_MUST_REMAIN_RESEARCH_EVALUATION_ONLY"
+  ],
+  "random_seed": 26006,
+  "relative_mae_change": -0.18905814445371263,
+  "schema_version": "1.0",
+  "strongest_baseline": "persistence",
+  "target_formulation": "FUTURE_INDEX_LEVEL",
+  "target_series_id": "PI",
+  "target_use_status": "RESEARCH_EVALUATION_ONLY",
+  "test_end": "2019-07-31",
+  "test_start": "2019-04-23",
+  "train_end": "2013-03-27",
+  "train_start": "2012-09-13",
+  "validation_end": "2019-03-26",
+  "validation_start": "2013-03-28"
+}

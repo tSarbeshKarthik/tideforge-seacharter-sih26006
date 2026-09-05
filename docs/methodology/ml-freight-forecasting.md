@@ -1,196 +1,134 @@
 # ML freight forecasting methodology
 
-## Current evidence status
+## Evidence status
 
-The forecasting software is implemented, but no real freight target dataset is
-installed. As of 2026-09-05, `data/incoming/friends/` contains no notebook,
-Pink Sheet workbook, WTI CSV, or `BDI_data.csv`. The checked-in model registry
-therefore reports `TARGET_DATA_BLOCKED`; no model was trained, no final holdout
-was consumed, and no market-performance or calibration metric exists.
+TideForge has one installed historical Panamax-index research artifact. Its
+source is the CC BY 4.0 Mendeley Data version 1 dataset at DOI
+[`10.17632/t76ckh2ygg.1`](https://doi.org/10.17632/t76ckh2ygg.1). The received
+CSV is an `EXACT_SEMANTIC_MATCH` to the official workbook. Dataset readiness is
+`READY_WITH_WARNINGS` and use is `RESEARCH_EVALUATION_ONLY`.
 
-Incoming files are untrusted until source and use rights are resolved. They are
-gitignored, and raw data is never promoted merely because its columns parse.
+The result is not SAIL or enterprise evidence, not a licensed Baltic Exchange
+production feed, and not a route freight-rate forecast. `PI` and every output
+remain `INDEX_POINTS`; no conversion to DBCT→Paradip USD/MT exists.
 
-## Target semantics
+## Target and horizon
 
-The initial target design is the Panamax market index series identified as
-`PI`. It is a market-state signal in `INDEX_POINTS`, not a DBCT-to-Paradip
-route quote, P9 assessment, SAIL fixture, or USD/metric-tonne rate. TideForge
-does not implement an index-to-route-rate conversion.
+Two distinct formulations are evaluated:
 
-Two separate 14-observation formulations are supported:
+1. future level: `PI(t + 14)`;
+2. future log return: `log(PI(t + 14) / PI(t))`.
 
-1. `FUTURE_INDEX_LEVEL`: predict `PI(t + 14)`.
-2. `FUTURE_LOG_RETURN`: predict `log(PI(t + 14) / PI(t))`.
+The horizon is exactly 14 target-series observations, not 14 calendar days.
+The two native metric scales are not compared to select a formulation.
 
-Fourteen means 14 target-series observations. It does not mean 14 calendar
-days. Both formulations must be evaluated and reported in their native units;
-TideForge does not select a formulation because one metric looks numerically
-smaller.
+## Eligible history and point-in-time policy
 
-## Freight target rights gate
+All 1,749 valid PI observations from 2012-08-01 through 2019-07-31 are used in
+feature construction. The importer accepts the source’s reverse chronological
+order and sorts it deterministically. CTI’s 846 nulls remain null; DTI and CTI
+are excluded rather than causing blanket complete-case deletion.
 
-A candidate such as `BDI_data.csv` cannot enter training until its existing
-dataset manifest and supplementary rights record establish:
+Monthly World Bank features are model-available on the first day of the next
+month. The latest value whose `available_at` is no later than each prediction
+date is selected. Because the index source has dates but no intraday
+publication timestamps or revision history, HSI/SI/CI cross-index features are
+lagged by at least one observation. The non-overlapping 2021–2026 WTI CSV is
+not used.
 
-- provider and original source reference;
-- licence/use basis and intended use;
-- supplier identity and redistribution permission;
-- exact SHA-256 checksum and coverage;
-- `PI` column semantics as a market index;
-- non-unknown, non-synthetic provenance.
+## Predeclared feature variants
 
-Unknown provenance or licence blocks all training. A separately authorized
-`RESEARCH_EVALUATION_ONLY` record can produce only research-labelled evidence.
-It can never be represented as production, enterprise, SAIL, or
-Baltic-licensed performance.
+- `PI_HISTORY_ONLY` (`freight-pit-v1`): current PI, lags 1/2/3/5/7/14/21/30,
+  log changes, rolling means/volatility, month, and weekday.
+- `DRY_BULK_CROSS_INDEX`: Variant A plus lagged HSI/SI/CI at 1/2/5/14.
+- `EXTERNAL_MACRO`: Variant B plus point-in-time-safe World Bank Brent and
+  Australian coal. Australian coal is an explanatory market feature, not a
+  coking-coal target.
 
-## Supplied-notebook audit
+Only deterministic scikit-learn gradient boosting with the fixed 40/80 tree
+candidate set and seed 26006 is evaluated. No LightGBM repair, neural network,
+or post-test tuning is introduced.
 
-`SeaCharterAI_v2 (2).ipynb` was not present, so its cells and historical metrics
-could not be independently audited or imported. The supplied task brief reports
-the following concepts as useful research input: lagged index features,
-returns, rolling volatility, seasonality, persistence/zero-return baselines,
-expanding validation, a 14-observation embargo, and an untouched final test.
-Those ideas were reimplemented as native tested modules; notebook code and
-metrics were not copied.
+## Chronology, development selection, and final isolation
 
-The brief also identifies a material notebook mapping defect: positional logic
-treated column 3 as Brent and column 6 as Australian coal. For the expected
-`Monthly Prices` schema, the mapping is period 0, Brent 2, WTI 4, Australian
-coal 5, and South African coal 6. The importer resolves exact semantic labels
-and also asserts the expected schema positions, so either the old mapping or a
-future column shift fails loudly.
+Development uses expanding walk-forward validation, 28-observation validation
+windows, and a 14-observation embargo between every training and validation
+window. Each formulation chooses the lowest aggregate development MAE among
+the six predeclared variant/estimator candidates.
 
-The reported notebook result that nested LightGBM did not convincingly beat a
-zero-return baseline is historical exploratory context only. It is not a
-TideForge metric.
+The frozen development winners were:
 
-## World Bank Pink Sheet ingestion
+| Formulation | Variant | Estimators | Development observations | MAE |
+|---|---|---:|---:|---:|
+| Future level | `EXTERNAL_MACRO` | 80 | 1,484 | 203.443420 index points |
+| Future log return | `PI_HISTORY_ONLY` | 40 | 1,484 | 0.167017 |
 
-The workbook importer requires the `Monthly Prices` sheet, exact dataset title,
-an explicit update date, exact commodity labels, original units, and numeric
-monthly rows. It records the source identity, official commodity-markets
-reference, SHA-256, row coverage, monthly frequency, units, and update date.
+Only after both configurations were frozen did one shared `FinalTestGuard`
+permit access to the final chronological holdout. Both frozen formulations were
+then evaluated in that single access event. The final 56 predictions start on
+2019-04-23 and their targets end on 2019-07-31. The final training cutoff is
+2019-04-18. These results were never fed back into selection.
 
-At minimum it extracts Brent and Australian coal; it also validates WTI and
-South African coal to protect the adjacent-column mapping. Australian coal is
-an external market feature only. It is not relabelled as coking coal.
+## Baselines and final results
 
-World Bank open datasets default to CC BY 4.0 with additional terms unless a
-dataset says otherwise. The received file must still be checked for an
-exception before promotion. No workbook was present, so the stated September
-02, 2026 update date has not been independently verified in this checkout.
+Level baselines are persistence, expanding historical mean, simple momentum,
+and rolling-14 mean. Return baselines are zero return, expanding historical
+mean return, and recent momentum return. Promotion uses the lowest-MAE baseline
+and requires at least 1% relative improvement.
 
-## Point-in-time availability
+### Future level (`INDEX_POINTS`)
 
-A monthly value is observed for its month but becomes feature-available only
-at 00:00 UTC on the first day of the following month. Thus a January average
-cannot be used for a January 5 prediction and first becomes usable on February
-1. Feature construction always selects the latest observation whose
-`available_at` is no later than the prediction date. It skips early examples
-until every configured external series has a value, preserving a stable feature
-schema without invented imputation.
+| Candidate | MAE | RMSE | sMAPE |
+|---|---:|---:|---:|
+| Persistence | 301.0000 | 414.1268 | 20.0819 |
+| Historical mean | 483.5868 | 614.2569 | 35.0155 |
+| Momentum | 355.0929 | 443.8460 | 24.3061 |
+| Rolling mean 14 | 340.5421 | 477.5148 | 22.5221 |
+| Frozen gradient boosting | 357.9065 | 502.0471 | 23.9069 |
 
-## WTI ingestion and overlap
+The ML MAE is 18.9058% worse than persistence.
 
-The WTI importer requires exactly `observation_date,DCOILWTICO`, validates
-unique ISO dates and finite numeric values, and preserves blank or `.` entries
-as unknown. It performs no forward-fill, so it cannot bridge weekends or
-arbitrary gaps silently. Because the CSV lacks publication timestamps, each
-valid daily observation becomes usable on the next UTC day. A separate guard
-rejects use when target and WTI coverage do not overlap.
+### Future log return
 
-The brief reports that the expected WTI file begins in September 2021 while the
-old target ends in July 2019. If confirmed, those inputs have no overlap and WTI
-must be excluded. The CSV alone does not establish publisher or licence; an
-accompanying provenance manifest is required.
+| Candidate | MAE | RMSE | sMAPE |
+|---|---:|---:|---:|
+| Zero return | 0.203383 | 0.267532 | 200.0000 |
+| Historical mean return | 0.202407 | 0.266487 | 191.1475 |
+| Momentum return | 0.255278 | 0.319608 | 139.9223 |
+| Frozen gradient boosting | 0.219547 | 0.280922 | 175.1613 |
 
-## Feature set
+The ML MAE is 8.4681% worse than historical mean return. sMAPE is reported
+because it is defined, but it is unstable near zero returns and is not treated
+as a generic accuracy percentage.
 
-`freight-pit-v1` contains only compact point-in-time features:
+The promotion decision is therefore **`BASELINE_WINNER`**.
 
-- current index level and level lags 1, 2, 3, 5, 7, 14, 21, and 30;
-- log changes over 1, 2, 3, 5, 7, and 14 observations;
-- rolling means and historical return volatility over 5, 14, and 30 observations;
-- cyclic month and weekday indicators;
-- latest available external-series values after their availability rules.
+## Probabilistic evaluation
 
-Each supervised row records prediction and target positions/dates. Targets are
-created exactly 14 observations ahead. Duplicate or nonchronological target
-history is rejected.
+Five independent quantile-loss models produce p10/p25/p50/p75/p90. Crossing is
+repaired only by sorting the five predictions, as predeclared.
 
-## Baselines
+| Formulation | Mean pinball loss | Empirical p10–p90 coverage | Mean p10–p90 width |
+|---|---:|---:|---:|
+| Future level | 140.720392 | 0.607143 | 554.734636 index points |
+| Future log return | 0.081316 | 0.678571 | 0.453616 |
 
-Index-level evaluation includes persistence, expanding historical mean, simple
-momentum, and a rolling-14 mean. Return evaluation includes zero return,
-expanding historical mean return, and recent momentum return. Promotion always
-compares the candidate to the lowest-MAE applicable baseline, not merely to a
-convenient baseline.
+Coverage is measured on the untouched holdout. It is evidence, not a claim that
+the intervals meet an external calibration target.
 
-## Gradient-boosting models
+## Artifacts and API
 
-The installed serious ML candidate is deterministic scikit-learn gradient
-boosting with a compact fixed tree configuration and time-aware selection only
-between 40 and 80 estimators. The random seed is recorded and CPU results are
-reproducibility-tested. Separate quantile-loss models produce p10, p25, p50,
-p75, and p90.
+The model registry pins SHA-256 checksums for the serialized model and final
+level evaluation. Runtime verifies both before deserialization. The API exposes
+the DOI, CC BY 4.0 licence, training cutoff, promotion status, limitations,
+point estimate, and all five index-point quantiles.
 
-LightGBM 4.7 and 4.6 were licence-compatible (MIT) but their official Windows
-wheels could not load `lib_lightgbm.dll` on the available SIH host. They were
-therefore not committed as a broken runtime dependency. Neural networks,
-exhaustive tuning, GPU infrastructure, SARIMAX, and unrelated model families
-were intentionally excluded.
+Because the dataset ends in 2019 and a future 14th observation date cannot be
+invented, this artifact serves only the 56 archived final-holdout as-of feature
+snapshots. It is a reproducible historical research forecast/replay, not a live
+market forecast. Unsupported identities, horizons, or as-of dates fail closed.
+The output boundary remains `FREIGHT_MARKET_REGIME_SIGNAL`, with
+`route_rate_conversion_permitted=false`.
 
-## Chronological selection and embargo
-
-Development uses expanding walk-forward folds. For every fold, the distance
-between the exclusive training end and validation start equals the 14-
-observation forecast horizon. The final chronological holdout is separated from
-the final development fit by the same embargo.
-
-Estimator count is chosen exclusively from development folds. A stateful guard
-allows the final test to be consumed once per experiment run. Only after model
-configuration is frozen are the candidate, every applicable baseline, and five
-quantile models evaluated on that holdout. Final-test results cannot feed back
-into model selection.
-
-## Metrics, probability, and promotion
-
-Deterministic evidence records observation count, MAE, RMSE, and sMAPE where its
-denominator is defined. Return forecasts remain in log-return space.
-Probabilistic evidence records mean pinball loss, empirical p10-p90 coverage,
-and mean p10-p90 width. A forecast is never called calibrated unless coverage
-has been measured out of sample.
-
-Crossing quantiles are repaired by sorting the five predictions; the artifact
-and methodology identify this monotonic repair. Promotion is one of
-`ML_WINNER`, `BASELINE_WINNER`, `NO_CLEAR_IMPROVEMENT`, or
-`INSUFFICIENT_EVIDENCE`, using a documented 1% relative-MAE threshold. ML is
-never promoted merely because it is ML.
-
-## Reproducible artifacts and explainability
-
-A completed final evaluation artifact must contain data identity/version/hash,
-target and horizon, train/validation/test dates, model and feature versions,
-seed, all baseline and model metrics, relative performance, promotion status,
-target-use status, limitations, and the one-use final-test marker. No artifact
-is generated while target data is blocked.
-
-Global tree feature importance and per-forecast local association rankings are
-available. Local rankings combine learned feature importance with deviation
-from the training mean; they are explicitly not SHAP values and neither output
-is evidence of causality.
-
-## API and optimizer boundary
-
-`POST /v1/freight/forecast` accepts dataset/model identity, target series and
-measure, vessel class, timezone-aware as-of timestamp, and observation horizon.
-The current response is `TARGET_DATA_BLOCKED` with null forecast values,
-`INSUFFICIENT_EVIDENCE`, `NOT_ASSESSED` calibration, and propagated source
-limitations. Invalid PI route-rate or non-Panamax semantics are rejected.
-
-An eventual PI forecast may cross into scenario/optimization code only as
-`FREIGHT_MARKET_REGIME_SIGNAL`. TF-RC01 remains synthetic and unchanged. No
-index point is converted into USD/metric-tonne economics without a separate,
-versioned, evidence-backed mapping model.
+Required attribution: Totakura, Bangar Raju (2020), “baltic dry index freight
+rates47”, Mendeley Data, V1, DOI 10.17632/t76ckh2ygg.1, CC BY 4.0.

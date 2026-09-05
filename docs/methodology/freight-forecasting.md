@@ -1,13 +1,15 @@
 # Freight forecasting methodology and data-readiness policy
 
-> The implemented ML pipeline and current target-data-blocked status are documented in
+> The implemented ML pipeline and current research-evaluation evidence are documented in
 > [`ml-freight-forecasting.md`](ml-freight-forecasting.md).
 
-## Phase C1 boundary
+## Phase C boundary
 
-Phase C1 defines contracts, lineage, provider capabilities, and deterministic
-data-readiness checks. TideForge does **not** train a model, generate a forecast,
-claim accuracy, or claim probabilistic calibration in this phase.
+Phase C defines contracts, lineage, provider capabilities, deterministic
+readiness, chronological evaluation, and research-only market-index forecast
+execution. One CC BY 4.0 historical Panamax-index dataset and artifact are now
+installed. The ML candidate lost to persistence, so its evidence status is
+`BASELINE_WINNER`; it is not promoted as a production forecaster.
 
 ## Freight targets are not interchangeable
 
@@ -44,7 +46,7 @@ to licensed systems, or fabricate enterprise fixtures.
 Every imported dataset requires a versioned manifest containing its provider,
 licence, source reference, import time, observation period/count, measures,
 route and vessel coverage, synthetic status, SHA-256, quality status,
-limitations, and provenance. Dataset-version references will let every future
+limitations, and provenance. Dataset-version references let every
 forecast identify the exact dataset version/hash, feature-set version,
 forecast-contract version, model version, and training cutoff.
 

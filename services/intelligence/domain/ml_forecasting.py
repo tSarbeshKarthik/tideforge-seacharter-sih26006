@@ -174,6 +174,9 @@ class FreightForecastExecutionResult(BaseModel):
     promotion_status: ModelPromotionStatus
     strongest_baseline: str | None = None
     relative_mae_change: float | None = None
+    target_use_status: TargetUseStatus | None = None
+    dataset_source_reference: str | None = None
+    licence_class: str | None = None
     calibration_status: CalibrationStatus
     source_limitations: tuple[str, ...] = ()
     integration_signal: Literal["FREIGHT_MARKET_REGIME_SIGNAL"] = "FREIGHT_MARKET_REGIME_SIGNAL"
@@ -204,7 +207,11 @@ class FreightModelRegistryEntry(BaseModel):
     dataset_id: str
     dataset_version: str
     artifact_path: str
+    artifact_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
     evaluation_path: str
+    evaluation_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    dataset_source_reference: str
+    licence_class: str
     target_series_id: str
     horizon_observations: int = Field(gt=0)
     promotion_status: ModelPromotionStatus

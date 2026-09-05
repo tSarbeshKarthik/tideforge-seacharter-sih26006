@@ -1,0 +1,62 @@
+{
+  "baseline_metrics": {
+    "historical_mean_return": {
+      "mae": 0.20240718359575688,
+      "observations": 56,
+      "rmse": 0.266486978834766,
+      "smape": 191.1475187650441
+    },
+    "momentum_return": {
+      "mae": 0.25527777905264565,
+      "observations": 56,
+      "rmse": 0.31960803349644995,
+      "smape": 139.92228313900756
+    },
+    "zero_return": {
+      "mae": 0.20338250742930314,
+      "observations": 56,
+      "rmse": 0.26753150194746567,
+      "smape": 200.0
+    }
+  },
+  "created_at": "2026-09-05T11:53:53.346833Z",
+  "data_sha256": "38f43ae99bbf7e3b65af7ee5470905a5868ddd3752c143fc97087bf82a6d55f9",
+  "dataset_id": "MENDELEY-T76CKH2YGG-V1-PI",
+  "dataset_version": "mendeley-v1+received-38f43ae99bbf",
+  "evaluation_id": "MENDELEY-T76CKH2YGG-V1-PI-FUTURE_LOG_RETURN-PI_HISTORY_ONLY-h14",
+  "feature_set_version": "freight-pit-v1",
+  "final_test_consumed_once": true,
+  "final_training_cutoff": "2019-04-18",
+  "horizon_observations": 14,
+  "model_id": "gradient-boosting",
+  "model_metrics": {
+    "mae": 0.2195471959402223,
+    "observations": 56,
+    "rmse": 0.2809216191143979,
+    "smape": 175.16126954394957
+  },
+  "model_version": "sklearn-gbr-pit-v2-estimators-40",
+  "probabilistic_metrics": {
+    "mean_p10_p90_width": 0.45361620629334193,
+    "mean_pinball_loss": 0.08131575220158158,
+    "observations": 56,
+    "p10_p90_coverage": 0.6785714285714286
+  },
+  "promotion_status": "BASELINE_WINNER",
+  "provenance_limitations": [
+    "OUTPUTS_MUST_REMAIN_RESEARCH_EVALUATION_ONLY"
+  ],
+  "random_seed": 26006,
+  "relative_mae_change": -0.0846808499578605,
+  "schema_version": "1.0",
+  "strongest_baseline": "historical_mean_return",
+  "target_formulation": "FUTURE_LOG_RETURN",
+  "target_series_id": "PI",
+  "target_use_status": "RESEARCH_EVALUATION_ONLY",
+  "test_end": "2019-07-31",
+  "test_start": "2019-04-23",
+  "train_end": "2013-03-27",
+  "train_start": "2012-09-13",
+  "validation_end": "2019-03-26",
+  "validation_start": "2013-03-28"
+}

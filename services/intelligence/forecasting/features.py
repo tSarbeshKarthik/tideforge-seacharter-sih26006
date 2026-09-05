@@ -5,20 +5,42 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 from datetime import date
+from enum import StrEnum
 from itertools import pairwise
 from statistics import fmean, pstdev
 
 from domain.ml_forecasting import TargetFormulation
 from forecasting.source_ingestion import ExternalSeriesObservation
 
-FEATURE_SET_VERSION = "freight-pit-v1"
+FEATURE_SET_VERSION = "freight-pit-v2"
 LAGS = (1, 2, 3, 5, 7, 14, 21, 30)
+CROSS_INDEX_LAGS = (1, 2, 5, 14)
+
+
+class FeatureVariant(StrEnum):
+    PI_HISTORY_ONLY = "PI_HISTORY_ONLY"
+    DRY_BULK_CROSS_INDEX = "DRY_BULK_CROSS_INDEX"
+    EXTERNAL_MACRO = "EXTERNAL_MACRO"
+
+
+def feature_set_version(variant: FeatureVariant) -> str:
+    if variant == FeatureVariant.PI_HISTORY_ONLY:
+        return "freight-pit-v1"
+    return f"{FEATURE_SET_VERSION}-{variant.value.lower().replace('_', '-')}"
 
 
 @dataclass(frozen=True)
 class FreightSeriesPoint:
     observed_on: date
     value: float
+
+
+@dataclass(frozen=True)
+class DryBulkCrossIndexPoint:
+    observed_on: date
+    hsi: float
+    si: float
+    ci: float
 
 
 @dataclass(frozen=True)
@@ -54,6 +76,8 @@ def build_supervised_examples(
     horizon_observations: int = 14,
     formulation: TargetFormulation,
     external_observations: tuple[ExternalSeriesObservation, ...] = (),
+    cross_index_points: tuple[DryBulkCrossIndexPoint, ...] = (),
+    feature_variant: FeatureVariant | None = None,
 ) -> tuple[SupervisedExample, ...]:
     """Build features using only facts available at each prediction observation."""
     if horizon_observations <= 0:
@@ -63,6 +87,34 @@ def build_supervised_examples(
         raise ValueError("Freight points must be unique and chronological.")
     if any(item.value <= 0 or not math.isfinite(item.value) for item in points):
         raise ValueError("Freight index levels must be finite and positive.")
+    variant = feature_variant or (
+        FeatureVariant.EXTERNAL_MACRO
+        if external_observations
+        else FeatureVariant.PI_HISTORY_ONLY
+    )
+    require_cross_indices = variant != FeatureVariant.PI_HISTORY_ONLY and bool(
+        cross_index_points
+    )
+    if feature_variant is not None and variant != FeatureVariant.PI_HISTORY_ONLY:
+        require_cross_indices = True
+    if require_cross_indices:
+        if len(cross_index_points) != len(points):
+            raise ValueError("Cross-index features must align one-for-one with PI history.")
+        if any(
+            cross.observed_on != point.observed_on
+            for cross, point in zip(cross_index_points, points, strict=True)
+        ):
+            raise ValueError("Cross-index feature dates must exactly align with PI history.")
+        if any(
+            value <= 0 or not math.isfinite(value)
+            for item in cross_index_points
+            for value in (item.hsi, item.si, item.ci)
+        ):
+            raise ValueError("Cross-index levels must be finite and positive.")
+    if variant == FeatureVariant.EXTERNAL_MACRO and not external_observations:
+        raise ValueError("The external-macro variant requires external observations.")
+    if variant != FeatureVariant.EXTERNAL_MACRO and external_observations:
+        raise ValueError("External observations are permitted only for the external-macro variant.")
     minimum_origin = max(LAGS)
     external_series_ids = tuple(sorted({item.series_id for item in external_observations}))
     examples: list[SupervisedExample] = []
@@ -94,6 +146,12 @@ def build_supervised_examples(
                 "weekday_cos": math.cos(weekday_angle),
             }
         )
+        if require_cross_indices:
+            for lag in CROSS_INDEX_LAGS:
+                cross = cross_index_points[origin - lag]
+                values[f"hsi_lag_{lag}"] = cross.hsi
+                values[f"si_lag_{lag}"] = cross.si
+                values[f"ci_lag_{lag}"] = cross.ci
         latest_external = _latest_available_external(
             external_observations, points[origin].observed_on
         )

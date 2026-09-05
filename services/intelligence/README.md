@@ -41,7 +41,7 @@ pytest tests/ -v
 | Package | Status | Description |
 |---|---|---|
 | `domain/` | ✅ Implemented | Pydantic domain models |
-| `forecasting/` | 🟡 C1 contracts | Data providers, readiness, chronology, and forecast boundary; no model |
+| `forecasting/` | 🟡 Research evidence | Governed ingestion, chronology, evaluation, and checksum-verified historical PI artifact; baseline won |
 | `feasibility/` | ✅ B3 | Deterministic Paradip and Visakhapatnam vessel/berth feasibility |
 | `voyage/` | ✅ D1 | Deterministic timeline, fuel, hire, and explicit cost economics |
 | `simulation/` | 🔴 Stub | Monte Carlo simulation (Phase E) |

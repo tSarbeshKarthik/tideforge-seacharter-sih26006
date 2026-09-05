@@ -23,7 +23,7 @@ The platform takes a structured **Procurement Requirement** as input and produce
 | Native Next.js Application Shell | ✅ Implemented | Phase A |
 | Originkit LandFree Visual Foundation | ✅ Integrated | Phase B |
 | Authoritative Port Data Ingestion | ✅ Implemented for current references | Phase B |
-| Freight Data Contracts/Readiness | ✅ Implemented; no forecasting model | Phase C1 |
+| Freight research forecasting | ✅ Historical PI evaluation installed; baseline won | Phase C |
 | Voyage Economics Engine | ✅ Implemented | Phase D1 |
 | Maritime Routing Provider | ✅ Analytical approximation implemented | Phase D2 |
 | TF-RC01 Reference Case | ✅ Synthetic feasibility-first calculation | Phase D3 |
@@ -161,7 +161,7 @@ FastAPI application exposing:
 
 | Package | Responsibility | Status |
 |---|---|---|
-| `forecasting/` | Data contracts/readiness implemented; probabilistic model not implemented | Phase C1 |
+| `forecasting/` | Research PI ingestion/evaluation and archived-holdout probabilistic execution | Phase C |
 | `feasibility/` | Port/berth/vessel constraint checking | Implemented for current references |
 | `voyage/` | Deterministic transparent voyage economics | Phase D1 implemented |
 | `routes/` | Checksum-pinned offline analytical maritime routing | Phase D2 implemented |
