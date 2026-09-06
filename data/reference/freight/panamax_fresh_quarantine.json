@@ -1,0 +1,146 @@
+{
+  "date_warning": "Workbook mixes text and Excel date cells. Encoded extrema are not validated chronology; reconcile against source before any future scoring.",
+  "evaluation_gate_activated": false,
+  "files": [
+    {
+      "exists": true,
+      "filename": "Baltic_Dry_Indices_2012_2025_FIXED.csv",
+      "rights_status": "USAGE_RIGHTS_UNRESOLVED",
+      "sha256": "47fcc662edd1040f8a83a1d986d56646f8c86ff4b5f3465b6c0ee24f6ca76419",
+      "size_bytes": 116493,
+      "status": "QUARANTINED_FRESH_EVIDENCE",
+      "tables": [
+        {
+          "columns": [
+            "Date",
+            "HSI",
+            "SI",
+            "PI",
+            "CI"
+          ],
+          "date_count": 3146,
+          "encoded_end": "2025-03-20",
+          "encoded_start": "2012-08-01",
+          "table": "Baltic_Dry_Indices_2012_2025_FIXED.csv"
+        }
+      ]
+    },
+    {
+      "exists": true,
+      "filename": "Baltic Historical Data (1).xlsx",
+      "rights_status": "USAGE_RIGHTS_UNRESOLVED",
+      "sha256": "d506a7c81387a97ff2390c674cf7395ba47d5074f69fbe0008eea63237cbe248",
+      "size_bytes": 672337,
+      "status": "QUARANTINED_FRESH_EVIDENCE",
+      "tables": [
+        {
+          "columns": [
+            "Date",
+            "Price",
+            "Open",
+            "High",
+            "Low",
+            "Vol.",
+            "Change %"
+          ],
+          "date_count": 4999,
+          "encoded_end": "2004-12-11",
+          "encoded_start": "1985-01-02",
+          "table": "Baltic Dry Index Historical Dat"
+        },
+        {
+          "columns": [
+            "Date",
+            "Price",
+            "Open",
+            "High",
+            "Low",
+            "Vol.",
+            "Change %"
+          ],
+          "date_count": 3172,
+          "encoded_end": "2025-12-02",
+          "encoded_start": "2012-01-08",
+          "table": "Baltic Capesize Historical Data"
+        },
+        {
+          "columns": [
+            "Date",
+            "Price",
+            "Open",
+            "High",
+            "Low",
+            "Vol.",
+            "Change %"
+          ],
+          "date_count": 3168,
+          "encoded_end": "2025-12-02",
+          "encoded_start": "2012-01-08",
+          "table": "Baltic Panamax Historical Data "
+        },
+        {
+          "columns": [
+            "Date",
+            "Price",
+            "Open",
+            "High",
+            "Low",
+            "Vol.",
+            "Change %"
+          ],
+          "date_count": 3168,
+          "encoded_end": "2025-12-02",
+          "encoded_start": "2012-01-08",
+          "table": "Baltic Supramax Historical Data"
+        },
+        {
+          "columns": [
+            "Date",
+            "Price",
+            "Open",
+            "High",
+            "Low",
+            "Vol.",
+            "Change %"
+          ],
+          "date_count": 3173,
+          "encoded_end": "2025-12-02",
+          "encoded_start": "2012-01-08",
+          "table": "Baltic Handysize Historical Dat"
+        }
+      ]
+    },
+    {
+      "exists": true,
+      "filename": "Baltic Panamax Historical Data (1).csv",
+      "rights_status": "USAGE_RIGHTS_UNRESOLVED",
+      "sha256": "bc2c32e1da3041459b11f701c5a8f6993113b556cdc9355b8cc228cb05f0d05e",
+      "size_bytes": 208671,
+      "status": "QUARANTINED_FRESH_EVIDENCE",
+      "tables": [
+        {
+          "columns": [
+            "Date",
+            "Price",
+            "Open",
+            "High",
+            "Low",
+            "Vol.",
+            "Change %"
+          ],
+          "date_count": 3168,
+          "encoded_end": "2025-03-31",
+          "encoded_start": "2012-07-04",
+          "table": "Baltic Panamax Historical Data (1).csv"
+        }
+      ]
+    }
+  ],
+  "fresh_evidence_consumed": false,
+  "inspection_scope": "File hashes, sizes, headers and dates only; no market values analyzed",
+  "raw_redistribution_permitted": false,
+  "rights_status": "USAGE_RIGHTS_UNRESOLVED",
+  "schema_version": "1.0",
+  "status": "QUARANTINED_FRESH_EVIDENCE",
+  "supplier_origin": "User identifies files as Investing.com-derived; rights unresolved"
+}

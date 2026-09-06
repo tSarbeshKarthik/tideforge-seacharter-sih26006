@@ -1,0 +1,401 @@
+{
+  "architecture": [
+    "Ridge",
+    "RandomForest",
+    "ExtraTrees",
+    "HistGradientBoosting"
+  ],
+  "attribution": "Totakura, Bangar Raju (2020), baltic dry index freight rates47, Mendeley Data, V1.",
+  "calibration": "NONE; no probabilistic calibration or fresh evidence used",
+  "candidate_id": "PANAMAX_PI_H10_V6_4_FROZEN",
+  "code_provenance": {
+    "base_commit": "0e71dd72a486238807170f091ed488acf25113de",
+    "freeze_commit_resolution": "git log -1 --format=%H -- data/reference/freight/panamax_pi_h10_v64_frozen.json",
+    "source_hash_encoding": "UTF-8 bytes with CRLF normalized to LF",
+    "source_sha256": {
+      "services/intelligence/forecasting/panamax_v64.py": "a1adff792b96ec3baac74f0e90d807eb3c3c9e9a6e99949ca67d1be1e77cf139",
+      "services/intelligence/forecasting/seacharter_candidate.py": "2d73fa43dda69a3ec7fe9d312cb181ee4adf8a2002f3cdfcec9a31eeca0a20ea",
+      "services/intelligence/scripts/freeze_panamax_v64.py": "2bd0044f79a3f066c6fec18136f7a031034d28e37dde916e3b43bf3253d60fab"
+    }
+  },
+  "cti_excluded": true,
+  "dataset_doi": "10.17632/t76ckh2ygg.1",
+  "decision_engine_consumption": false,
+  "dependencies": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.2",
+    "openpyxl": "3.1.5",
+    "python": "3.12.10",
+    "scikit-learn": "1.9.0",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.6.0"
+  },
+  "development": {
+    "baselines": {
+      "historical_mean_return": {
+        "directional_accuracy": 0.5,
+        "mae": 0.1270409518086356,
+        "rmse": 0.18107680520315117
+      },
+      "momentum_return": {
+        "directional_accuracy": 0.6291666666666667,
+        "mae": 0.17634628491558008,
+        "rmse": 0.22733114829292933
+      },
+      "zero_return": {
+        "directional_accuracy": 0.6041666666666666,
+        "mae": 0.12684203666112406,
+        "rmse": 0.18084112182842815
+      }
+    },
+    "fold_count": 4,
+    "folds": [
+      {
+        "baselines": {
+          "historical_mean_return": {
+            "directional_accuracy": 0.6166666666666667,
+            "mae": 0.0816577528363669,
+            "rmse": 0.09935807538742253
+          },
+          "momentum_return": {
+            "directional_accuracy": 0.45,
+            "mae": 0.16794466152673374,
+            "rmse": 0.19144550278400246
+          },
+          "zero_return": {
+            "directional_accuracy": 0.6166666666666667,
+            "mae": 0.08207259042864974,
+            "rmse": 0.09970432344227934
+          }
+        },
+        "fold": 1,
+        "inner_train_end_exclusive": 1349,
+        "last_training_target_date": "2018-06-19",
+        "model": {
+          "directional_accuracy": 0.75,
+          "mae": 0.06283502247337307,
+          "rmse": 0.07737057106881166
+        },
+        "origin_end": "2018-09-12",
+        "origin_start": "2018-06-20",
+        "train_end_exclusive": 1399,
+        "validation_start_position": 1409,
+        "validation_stop_exclusive": 1469,
+        "weights": {
+          "ExtraTrees": 0.2618036883835408,
+          "HistGradientBoosting": 0.231486109349968,
+          "RandomForest": 0.2699168981545303,
+          "Ridge": 0.23679330411196087
+        }
+      },
+      {
+        "baselines": {
+          "historical_mean_return": {
+            "directional_accuracy": 0.38333333333333336,
+            "mae": 0.06733886600217397,
+            "rmse": 0.08696087498426402
+          },
+          "momentum_return": {
+            "directional_accuracy": 0.65,
+            "mae": 0.09965638016297439,
+            "rmse": 0.12278914845629123
+          },
+          "zero_return": {
+            "directional_accuracy": 0.38333333333333336,
+            "mae": 0.06633499215482484,
+            "rmse": 0.08524913338764831
+          }
+        },
+        "fold": 2,
+        "inner_train_end_exclusive": 1419,
+        "last_training_target_date": "2018-09-26",
+        "model": {
+          "directional_accuracy": 0.65,
+          "mae": 0.06436953565429754,
+          "rmse": 0.07686835827454908
+        },
+        "origin_end": "2018-12-19",
+        "origin_start": "2018-09-27",
+        "train_end_exclusive": 1469,
+        "validation_start_position": 1479,
+        "validation_stop_exclusive": 1539,
+        "weights": {
+          "ExtraTrees": 0.2773304618270013,
+          "HistGradientBoosting": 0.21852551218695412,
+          "RandomForest": 0.29535561727105974,
+          "Ridge": 0.20878840871498483
+        }
+      },
+      {
+        "baselines": {
+          "historical_mean_return": {
+            "directional_accuracy": 0.26666666666666666,
+            "mae": 0.20744432277228403,
+            "rmse": 0.27091510818177983
+          },
+          "momentum_return": {
+            "directional_accuracy": 0.7333333333333333,
+            "mae": 0.2715216502532976,
+            "rmse": 0.33430729835881806
+          },
+          "zero_return": {
+            "directional_accuracy": 0.6833333333333333,
+            "mae": 0.20650535878383375,
+            "rmse": 0.27009950411178124
+          }
+        },
+        "fold": 3,
+        "inner_train_end_exclusive": 1489,
+        "last_training_target_date": "2019-01-10",
+        "model": {
+          "directional_accuracy": 0.85,
+          "mae": 0.14192787521433767,
+          "rmse": 0.19210258022693863
+        },
+        "origin_end": "2019-04-04",
+        "origin_start": "2019-01-11",
+        "train_end_exclusive": 1539,
+        "validation_start_position": 1549,
+        "validation_stop_exclusive": 1609,
+        "weights": {
+          "ExtraTrees": 0.2756941581641478,
+          "HistGradientBoosting": 0.22474211587041798,
+          "RandomForest": 0.29918935331844454,
+          "Ridge": 0.2003743726469897
+        }
+      },
+      {
+        "baselines": {
+          "historical_mean_return": {
+            "directional_accuracy": 0.7333333333333333,
+            "mae": 0.1517228656237174,
+            "rmse": 0.20081339787587088
+          },
+          "momentum_return": {
+            "directional_accuracy": 0.6833333333333333,
+            "mae": 0.16626244771931464,
+            "rmse": 0.20791315178678554
+          },
+          "zero_return": {
+            "directional_accuracy": 0.7333333333333333,
+            "mae": 0.15245520527718787,
+            "rmse": 0.20162325361624267
+          }
+        },
+        "fold": 4,
+        "inner_train_end_exclusive": 1559,
+        "last_training_target_date": "2019-04-18",
+        "model": {
+          "directional_accuracy": 0.6166666666666667,
+          "mae": 0.1503312396913091,
+          "rmse": 0.17709464567063687
+        },
+        "origin_end": "2019-07-17",
+        "origin_start": "2019-04-23",
+        "train_end_exclusive": 1609,
+        "validation_start_position": 1619,
+        "validation_stop_exclusive": 1679,
+        "weights": {
+          "ExtraTrees": 0.2590820866709564,
+          "HistGradientBoosting": 0.25701793166882253,
+          "RandomForest": 0.24733733550728348,
+          "Ridge": 0.23656264615293746
+        }
+      }
+    ],
+    "label": "DEVELOPMENT_EVIDENCE_ONLY",
+    "model": {
+      "directional_accuracy": 0.7166666666666667,
+      "mae": 0.10486591825832935,
+      "rmse": 0.14156347041733108
+    },
+    "model_minus_baseline_mae": -0.021976118402794717,
+    "observations": 240,
+    "strongest_baseline": "zero_return"
+  },
+  "dti_excluded": true,
+  "embargo_published_sessions": 10,
+  "ensemble_weight_procedure": "Mean of four inverse inner-MAE weights (epsilon=1e-6); normalized",
+  "ensemble_weights": {
+    "ExtraTrees": 0.2684775987614116,
+    "HistGradientBoosting": 0.23294291726904068,
+    "RandomForest": 0.27794980106282957,
+    "Ridge": 0.22062968290671825
+  },
+  "evaluation_gate": {
+    "activated": false,
+    "consumed": false,
+    "receipt_path": "data/incoming/fresh_validation/PANAMAX_PI_H10_V6_4_FROZEN.consumed.json",
+    "reset_permitted": false
+  },
+  "external_macro_disabled": true,
+  "feature_schema_sha256": "31bba38543c3e8080d7dbba5ca2d2de31604a37aed81a26720aefac3fba2e0b5",
+  "fresh_evidence_consumed": false,
+  "horizon_published_sessions": 10,
+  "hyperparameters": {
+    "ExtraTrees": {
+      "bootstrap": false,
+      "ccp_alpha": 0.0,
+      "criterion": "squared_error",
+      "max_depth": null,
+      "max_features": 0.8,
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 4,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 300,
+      "n_jobs": 1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "HistGradientBoosting": {
+      "categorical_features": "from_dtype",
+      "early_stopping": "auto",
+      "interaction_cst": null,
+      "l2_regularization": 2,
+      "learning_rate": 0.04,
+      "loss": "squared_error",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 100,
+      "max_leaf_nodes": 12,
+      "min_samples_leaf": 20,
+      "monotonic_cst": null,
+      "n_iter_no_change": 10,
+      "quantile": null,
+      "random_state": 42,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "RandomForest": {
+      "bootstrap": true,
+      "ccp_alpha": 0.0,
+      "criterion": "squared_error",
+      "max_depth": null,
+      "max_features": 0.8,
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 5,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 300,
+      "n_jobs": 1,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "last_training_origin": "2019-07-17",
+  "last_training_target": "2019-07-31",
+  "licence": "CC-BY-4.0",
+  "model_artifact": {
+    "origin": "Locally trained from approved old data; no supplied pickle loaded",
+    "path": "data/reference/freight/models/panamax_pi_h10_v64_frozen.pkl",
+    "sha256": "de6d7bd84af8107c57c8c878e63509cc916f810edf715c5a7bc7fdfc6e48430a"
+  },
+  "numerical_thread_limit": 1,
+  "ordered_features": [
+    "HSI_r1",
+    "HSI_r5",
+    "HSI_r10",
+    "HSI_r20",
+    "HSI_r60",
+    "SI_r1",
+    "SI_r5",
+    "SI_r10",
+    "SI_r20",
+    "SI_r60",
+    "PI_r1",
+    "PI_r5",
+    "PI_r10",
+    "PI_r20",
+    "PI_r60",
+    "CI_r1",
+    "CI_r5",
+    "CI_r10",
+    "CI_r20",
+    "CI_r60",
+    "PI_vol10",
+    "PI_vol20",
+    "PI_vol60",
+    "PI_HSI",
+    "PI_SI",
+    "PI_CI",
+    "sin_doy",
+    "cos_doy"
+  ],
+  "random_seed": 42,
+  "ridge": {
+    "ridge": {
+      "alpha": 10,
+      "copy_X": true,
+      "fit_intercept": true,
+      "max_iter": null,
+      "positive": false,
+      "random_state": null,
+      "solver": "auto",
+      "tol": 0.0001
+    },
+    "standardscaler": {
+      "copy": true,
+      "with_mean": true,
+      "with_std": true
+    }
+  },
+  "runtime_serving": false,
+  "source_indices": [
+    "HSI",
+    "SI",
+    "PI",
+    "CI"
+  ],
+  "status": "FROZEN_PENDING_EXTERNAL_VALIDATION",
+  "target": "PI_LOG_RETURN",
+  "training_cutoff": "2019-07-31",
+  "training_dataset_sha256": "38f43ae99bbf7e3b65af7ee5470905a5868ddd3752c143fc97087bf82a6d55f9",
+  "training_examples": 1679,
+  "use_status": "RESEARCH_EVALUATION_ONLY",
+  "validation_plan": {
+    "baselines": [
+      "zero_return",
+      "historical_mean_return",
+      "momentum_return"
+    ],
+    "boundary_crossing_targets": "Report separately; excluded from homogeneous segments",
+    "candidate_id": "PANAMAX_PI_H10_V6_4_FROZEN",
+    "missing_primary_segment": "INSUFFICIENT_EVIDENCE; do not substitute robustness segment",
+    "model_updates_during_evaluation": false,
+    "one_use_scope": "One candidate evaluation encompassing both predeclared segments",
+    "persistence_equivalent": "zero_return",
+    "pool_segments": false,
+    "primary_metric": "MAE_OF_10_SESSION_PI_LOG_RETURN",
+    "primary_segment": {
+      "origin_after": "2019-07-31",
+      "target_before": "2020-01-01"
+    },
+    "promotion_rule": "ML MAE strictly lower than strongest applicable baseline MAE",
+    "required_improvement_percentage": null,
+    "rights_and_dates_must_be_resolved": true,
+    "robustness_segment": {
+      "origin_on_or_after": "2020-01-01"
+    },
+    "secondary_metrics": [
+      "RMSE",
+      "DIRECTIONAL_ACCURACY"
+    ],
+    "strongest_baseline_definition": "Lowest segment MAE among ALL predeclared baselines"
+  },
+  "validation_plan_sha256": "6ed3f1f6de9545e8f35bf5b569f6b26559e3fe9e0c991e7c7bd934feac8b9c91"
+}

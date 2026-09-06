@@ -1,3 +1,5 @@
 # Checksum-verified research artifacts require platform-stable bytes.
 data/reference/freight/evaluations/*.json text eol=lf
 data/reference/freight/models/*.pkl binary
+data/reference/freight/panamax_pi_h10_v64_frozen.json text eol=lf
+data/reference/freight/panamax_fresh_quarantine.json text eol=lf
