@@ -1,0 +1,10 @@
+{
+  "archived_window_sha256": "927175a692c4dc5fed2716ee65dc05b5be156207bd3021b582fe873cf928a06c",
+  "artifact_sha256": "de6d7bd84af8107c57c8c878e63509cc916f810edf715c5a7bc7fdfc6e48430a",
+  "candidate_id": "PANAMAX_PI_H10_V6_4_FROZEN",
+  "external_validation_status": "USAGE_RIGHTS_UNRESOLVED",
+  "frozen_manifest_sha256": "2f49a3b2bdc44de1f429aec1a89bfa52c91a1d7584d19be64bee2c74cd2d25be",
+  "internal_serving": true,
+  "internal_status": "INTERNAL_ML_WINNER",
+  "official_serving": false
+}

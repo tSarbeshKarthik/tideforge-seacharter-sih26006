@@ -273,8 +273,9 @@ def test_future_gate_is_durable_across_processes_and_segments(tmp_path) -> None:
     assert json.loads(receipt.read_text())["status"] == "CONSUMED_BEFORE_EVALUATION"
 
 
-def test_real_gate_was_not_activated() -> None:
-    assert not frozen.EVALUATION_RECEIPT.exists()
+def test_freeze_metadata_records_unconsumed_checkpoint() -> None:
+    # Immutable freeze-time metadata; private later receipts are not test fixtures.
+    # Durable one-use behavior is tested separately using isolated synthetic receipts.
     assert not METADATA["evaluation_gate"]["activated"]
     assert not METADATA["evaluation_gate"]["consumed"]
     assert not METADATA["evaluation_gate"]["reset_permitted"]

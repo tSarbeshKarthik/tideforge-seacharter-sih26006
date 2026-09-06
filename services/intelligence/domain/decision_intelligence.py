@@ -16,6 +16,7 @@ from domain.enums import (
     RiskProfile,
     VesselSizeClass,
 )
+from domain.internal_ml import ForecastServingMetadata, InternalMarketRegimeSignal
 from domain.market import CharterDecision, CharterStrategy, DecisionLedgerEntry
 
 
@@ -197,7 +198,7 @@ class CharterDecisionRequest(StrictDecisionModel):
     candidates: tuple[DecisionCandidate, ...] = Field(min_length=1)
     fixation_fraction_grid: tuple[float, ...] = (0, 0.2, 0.4, 0.6, 0.8, 1)
     cost_threshold_usd: float | None = Field(default=None, gt=0)
-    market_regime_signal: MarketRegimeSignal | None = None
+    market_regime_signal: MarketRegimeSignal | InternalMarketRegimeSignal | None = None
     market_regime_mapping: MarketRegimeMapping = MarketRegimeMapping()
     assumption_status: Literal["SCENARIO_ASSUMPTION"] = "SCENARIO_ASSUMPTION"
     prototype_warning: str = Field(min_length=1)
@@ -329,7 +330,10 @@ class CharterDecisionResult(StrictDecisionModel):
     explanation: tuple[ExplanationFactor, ...] = ()
     impact: ScenarioEstimatedImpact | None = None
     scenario_set: ScenarioSetMetadata
-    market_regime_signal: MarketRegimeSignal | None = None
+    market_regime_signal: MarketRegimeSignal | InternalMarketRegimeSignal | None = None
+    forecast_serving: ForecastServingMetadata | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     market_regime_adjustment_fraction: float = 0
     charter_decision: CharterDecision | None = None
     decision_ledger_entry: DecisionLedgerEntry | None = None

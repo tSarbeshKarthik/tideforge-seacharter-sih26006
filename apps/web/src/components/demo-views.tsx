@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import { useDemo } from "@/components/demo-provider";
+import { InternalMlPanel } from "@/components/internal-ml-panel.mjs";
 import {
   BASELINE_GOVERNANCE_COPY,
   INDEX_UNIT_GUARD,
@@ -554,6 +555,7 @@ export function IntelligenceEvidence() {
         return (
           <div className="page intelligence-page">
             <PageHeading code="04 / INTELLIGENCE + EVIDENCE" title="A signal with a governed boundary" description="Historical market-index research informs regime context only. It does not become a route freight quote." />
+            <InternalMlPanel decision={data.decision} />
             <div className="intelligence-grid">
               <section className="panel forecast-panel">
                 <div className="panel-heading"><div><span className="eyebrow">Historical forecast surface</span><h2>Panamax Index distribution</h2></div><span className="source-badge research">RESEARCH EVALUATION ONLY</span></div>

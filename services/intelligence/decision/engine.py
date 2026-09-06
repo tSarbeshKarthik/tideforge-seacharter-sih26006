@@ -34,6 +34,7 @@ from domain.enums import (
     FeasibilityStatus,
     RiskProfile,
 )
+from domain.internal_ml import InternalMarketRegimeSignal
 from domain.market import CharterDecision, CharterStrategy, DecisionLedgerEntry
 from domain.provenance import SYNTHETIC_PROVENANCE
 
@@ -64,9 +65,15 @@ def _regime_adjustment(request: CharterDecisionRequest) -> float:
     if signal is None:
         return 0.0
     mapping = request.market_regime_mapping
-    raw_change = signal.p50_index_points / signal.current_index_points - 1.0
+    raw_change = (
+        signal.bounded_index_change_fraction
+        if isinstance(signal, InternalMarketRegimeSignal)
+        else signal.p50_index_points / signal.current_index_points - 1.0
+    )
     mapped = raw_change * mapping.sensitivity
     cap = mapping.maximum_absolute_adjustment_fraction
+    if isinstance(signal, InternalMarketRegimeSignal) and (mapped == 0 or cap == 0):
+        return 0.0  # Canonical zero preserves the no-override scenario fingerprint.
     return max(-cap, min(cap, mapped))
 
 

@@ -15,10 +15,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from decision import (
-    evaluate_charter_decision,
     evaluate_historical_decision_replay,
-    evaluate_shock,
 )
+from decision.serving import evaluate_serving_decision, evaluate_serving_shock
 from domain.decision_intelligence import (
     CharterDecisionRequest,
     CharterDecisionResult,
@@ -26,6 +25,7 @@ from domain.decision_intelligence import (
     CharterShockResult,
 )
 from domain.freight_forecasting import DatasetReadinessReport, FreightDatasetRegistry
+from domain.internal_ml import ServingSelection
 from domain.maritime_routes import MaritimeRouteResult, RouteDistanceRequest
 from domain.ml_forecasting import (
     FreightForecastExecutionRequest,
@@ -63,6 +63,7 @@ from forecasting import (
     load_model_registry,
     readiness_for_dataset,
 )
+from forecasting.internal_serving import select_forecast_signal
 from ports import (
     SnapshotRefreshError,
     load_dbct_snapshot,
@@ -165,10 +166,10 @@ _reference_cases_router = APIRouter(prefix="/reference-cases", tags=["Reference 
 async def charter_decision(request: CharterDecisionRequest) -> CharterDecisionResult:
     """Run deterministic bounded enumeration; no LLM participates in the decision."""
     try:
-        return evaluate_charter_decision(request)
+        return evaluate_serving_decision(request)
     except ValueError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=str(exc),
         ) from exc
 
@@ -181,10 +182,10 @@ async def charter_decision(request: CharterDecisionRequest) -> CharterDecisionRe
 async def charter_decision_shock(request: CharterShockRequest) -> CharterShockResult:
     """Apply only declared scenario changes and recompute with the original seed."""
     try:
-        return evaluate_shock(request)
+        return evaluate_serving_shock(request)
     except ValueError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=str(exc),
         ) from exc
 
@@ -205,6 +206,12 @@ async def charter_historical_replay(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail=str(exc),
         ) from exc
+
+
+@_freight_router.get("/serving-signal", response_model=ServingSelection)
+async def freight_serving_signal() -> ServingSelection:
+    """Explicit internal selection; official H14 /forecast contract is unchanged."""
+    return select_forecast_signal(datetime.now(UTC))
 
 
 @_voyage_router.post(
