@@ -1,0 +1,550 @@
+{
+  "candidate_id": "PANAMAX_PI_H10_V6_3_EXPERIMENTAL",
+  "dataset": {
+    "bdi_sha256": "38f43ae99bbf7e3b65af7ee5470905a5868ddd3752c143fc97087bf82a6d55f9",
+    "cmo_sha256": "9fdcfa8a2aed9a1bb545a10c1a5ce036c6a0acd4766f450424ca800b4b5a0225",
+    "cti_missing_observations": 846,
+    "dataset_id": "MENDELEY-T76CKH2YGG-V1-PI",
+    "dataset_version": "mendeley-v1+received-38f43ae99bbf",
+    "doi": "10.17632/t76ckh2ygg.1",
+    "dti_point_in_time_limit": "Same-date published-session observation only; no intraday timestamp or revision history is available, so use remains retrospective research only.",
+    "dti_semantics": "Baltic Dirty Tanker Index, index points",
+    "licence": "CC-BY-4.0",
+    "raw_pi_observations": 1749
+  },
+  "fresh_evidence_gate": {
+    "preferred_data": "Post-2019 Panamax observations from a provenance-approved source.",
+    "required": "Provenance-approved observations never used for development, architecture or hyperparameter selection, or any previous final-test inspection.",
+    "status": "PROMOTION_PENDING_FRESH_EVIDENCE"
+  },
+  "package": {
+    "filename": "SeaCharterAI_v6_FROZEN_v6.adding",
+    "members": [
+      {
+        "path": "SeaCharterAI_v6_package/seacharter_v6.joblib",
+        "sha256": "1ab6d0e9585cd75faa25c819f700e616871a95f9efdebe5e862f97b8e5cc4e08",
+        "size_bytes": 48234116,
+        "untrusted_serialized_artifact": true
+      },
+      {
+        "path": "SeaCharterAI_v6_package/README_FIRST.txt",
+        "sha256": "fc5a695ebba5b75ddb638b97ac3737bacd036ed44d188a489bef9b3ac0abd45a",
+        "size_bytes": 1451,
+        "untrusted_serialized_artifact": false
+      },
+      {
+        "path": "SeaCharterAI_v6_package/v6_artifacts/seacharter_v6.joblib",
+        "sha256": "1ab6d0e9585cd75faa25c819f700e616871a95f9efdebe5e862f97b8e5cc4e08",
+        "size_bytes": 48234116,
+        "untrusted_serialized_artifact": true
+      },
+      {
+        "path": "SeaCharterAI_v6_package/v6_artifacts/final_test_metrics.csv",
+        "sha256": "437acfe68018677ff7ab7a52b0c8302daf2eac18739cd4b8eb26b34883d69753",
+        "size_bytes": 924,
+        "untrusted_serialized_artifact": false
+      },
+      {
+        "path": "SeaCharterAI_v6_package/CMO-Historical-Data-Monthly.xlsx",
+        "sha256": "9fdcfa8a2aed9a1bb545a10c1a5ce036c6a0acd4766f450424ca800b4b5a0225",
+        "size_bytes": 586735,
+        "untrusted_serialized_artifact": false
+      },
+      {
+        "path": "SeaCharterAI_v6_package/requirements-seacharter-v6.txt",
+        "sha256": "78ff01b6c2549f85bc5069df4df9502d9ceb957f88cc1c60a77c57051cf8e2a4",
+        "size_bytes": 68,
+        "untrusted_serialized_artifact": false
+      },
+      {
+        "path": "SeaCharterAI_v6_package/SeaCharterAI_v6_FINAL.ipynb",
+        "sha256": "371cb367556557772d7c5c8bdf7788e906666b6e8fc24db417ca49f2270f537c",
+        "size_bytes": 13132,
+        "untrusted_serialized_artifact": false
+      },
+      {
+        "path": "SeaCharterAI_v6_package/seacharter_v6.py",
+        "sha256": "9d700096e2ce70402e8d4eae400bff4a3fb1370f3e6dbe012c46282175112cf9",
+        "size_bytes": 9515,
+        "untrusted_serialized_artifact": false
+      },
+      {
+        "path": "SeaCharterAI_v6_package/BDI_data.csv",
+        "sha256": "38f43ae99bbf7e3b65af7ee5470905a5868ddd3752c143fc97087bf82a6d55f9",
+        "size_bytes": 68362,
+        "untrusted_serialized_artifact": false
+      },
+      {
+        "path": "SeaCharterAI_v6_package/SeaCharterAI_v6_README.md",
+        "sha256": "35cad530602eafea72715b2df56e045186a5626bed1cd2c4bb8cd840565b842d",
+        "size_bytes": 5278,
+        "untrusted_serialized_artifact": false
+      }
+    ],
+    "serialized_artifact_policy": "Supplied pickle/joblib members were hashed as opaque bytes and never deserialized.",
+    "sha256": "9866568e2aed837820eced658acaf89ffbb92a41f07cc0b083ff336fcd8f620b",
+    "size_bytes": 34924281,
+    "zip_verified": true
+  },
+  "package_classification": "UNTRUSTED_EXTERNAL_ZIP",
+  "schema_version": "1.0",
+  "v6_2_reproduction": {
+    "comparison": {
+      "directional_accuracy": {
+        "absolute_difference": 0.0,
+        "expected": 0.5842696629213483,
+        "recomputed": 0.5842696629213483
+      },
+      "mae": {
+        "absolute_difference": 0.0004172708811417958,
+        "expected": 0.14033859740131138,
+        "recomputed": 0.14075586828245318
+      },
+      "mean_interval_width": {
+        "absolute_difference": 0.003156586101164538,
+        "expected": 0.30460934025914993,
+        "recomputed": 0.3014527541579854
+      },
+      "p10_p90_coverage": {
+        "absolute_difference": 0.0,
+        "expected": 0.6741573033707865,
+        "recomputed": 0.6741573033707865
+      },
+      "rmse": {
+        "absolute_difference": 2.56372938006455e-05,
+        "expected": 0.1957892300371431,
+        "recomputed": 0.19576359274334246
+      },
+      "zero_return_mae": {
+        "absolute_difference": 2.7755575615628914e-17,
+        "expected": 0.1523554710418125,
+        "recomputed": 0.15235547104181246
+      }
+    },
+    "environment_sklearn_version": "1.9.0",
+    "label": "V6_2_RETROSPECTIVE_REPRODUCTION",
+    "materially_different_from_supplied_metrics": false,
+    "reproducibility_limit": "The package specifies scikit-learn>=1.4 rather than an exact version; small tree-ensemble numeric drift is therefore possible.",
+    "result": {
+      "assessment_end": "2019-07-17",
+      "assessment_observations": 178,
+      "assessment_start": "2018-10-29",
+      "baselines": {
+        "historical_mean_return": {
+          "directional_accuracy": 0.47752808988764045,
+          "mae": 0.1526975891015994,
+          "rmse": 0.21060018252873472
+        },
+        "momentum_return": {
+          "directional_accuracy": 0.6966292134831461,
+          "mae": 0.18038522455292338,
+          "rmse": 0.2395033885379132
+        },
+        "persistence_equivalent": {
+          "directional_accuracy": 0.6179775280898876,
+          "mae": 0.15235547104181246,
+          "rmse": 0.21026332619526789
+        },
+        "zero_return": {
+          "directional_accuracy": 0.6179775280898876,
+          "mae": 0.15235547104181246,
+          "rmse": 0.21026332619526789
+        }
+      },
+      "development_observations": 705,
+      "ensemble_weights": {
+        "ExtraTrees": 0.24719668282224752,
+        "HistGradientBoosting": 0.257322804866236,
+        "RandomForest": 0.24393145288714596,
+        "Ridge": 0.2515490594243705
+      },
+      "feature_complete_observations": 903,
+      "feature_count": 34,
+      "feature_schema": [
+        "CTI",
+        "HSI_r1",
+        "HSI_r5",
+        "HSI_r10",
+        "HSI_r20",
+        "HSI_r60",
+        "SI_r1",
+        "SI_r5",
+        "SI_r10",
+        "SI_r20",
+        "SI_r60",
+        "PI_r1",
+        "PI_r5",
+        "PI_r10",
+        "PI_r20",
+        "PI_r60",
+        "CI_r1",
+        "CI_r5",
+        "CI_r10",
+        "CI_r20",
+        "CI_r60",
+        "DTI_r1",
+        "DTI_r5",
+        "DTI_r10",
+        "DTI_r20",
+        "DTI_r60",
+        "PI_vol10",
+        "PI_vol20",
+        "PI_vol60",
+        "PI_HSI",
+        "PI_SI",
+        "PI_CI",
+        "sin_doy",
+        "cos_doy"
+      ],
+      "first_origin_date": "2015-12-16",
+      "fold_aggregate": {
+        "directional_accuracy": 0.5833333333333334,
+        "mae": 0.09920118180373756,
+        "rmse": 0.11767637900738374
+      },
+      "folds": [
+        {
+          "directional_accuracy": 0.7666666666666667,
+          "embargo_published_sessions": 10,
+          "fold": 1,
+          "mae": 0.09974882109725117,
+          "observations": 60,
+          "rmse": 0.13287012907981893,
+          "train_end": "2017-08-31",
+          "train_start": "2015-12-16",
+          "validation_end": "2017-12-07",
+          "validation_start": "2017-09-15",
+          "weights": {
+            "ExtraTrees": 0.22948459254677664,
+            "HistGradientBoosting": 0.31607470993054626,
+            "RandomForest": 0.25122398777202165,
+            "Ridge": 0.20321670975065548
+          }
+        },
+        {
+          "directional_accuracy": 0.6333333333333333,
+          "embargo_published_sessions": 10,
+          "fold": 2,
+          "mae": 0.09333708072098984,
+          "observations": 60,
+          "rmse": 0.10408342690607504,
+          "train_end": "2017-12-07",
+          "train_start": "2015-12-16",
+          "validation_end": "2018-03-23",
+          "validation_start": "2017-12-22",
+          "weights": {
+            "ExtraTrees": 0.24887180484187596,
+            "HistGradientBoosting": 0.20949733315740396,
+            "RandomForest": 0.2298777398655846,
+            "Ridge": 0.3117531221351354
+          }
+        },
+        {
+          "directional_accuracy": 0.4,
+          "embargo_published_sessions": 10,
+          "fold": 3,
+          "mae": 0.12003117530029984,
+          "observations": 60,
+          "rmse": 0.13188910165589293,
+          "train_end": "2018-03-23",
+          "train_start": "2015-12-16",
+          "validation_end": "2018-07-05",
+          "validation_start": "2018-04-11",
+          "weights": {
+            "ExtraTrees": 0.27188706682423214,
+            "HistGradientBoosting": 0.24394753814230963,
+            "RandomForest": 0.2572658910913109,
+            "Ridge": 0.22689950394214733
+          }
+        },
+        {
+          "directional_accuracy": 0.5333333333333333,
+          "embargo_published_sessions": 10,
+          "fold": 4,
+          "mae": 0.08368765009640941,
+          "observations": 60,
+          "rmse": 0.10186285838774807,
+          "train_end": "2018-07-05",
+          "train_start": "2015-12-16",
+          "validation_end": "2018-10-12",
+          "validation_start": "2018-07-20",
+          "weights": {
+            "ExtraTrees": 0.23854326707610532,
+            "HistGradientBoosting": 0.2597716382346841,
+            "RandomForest": 0.2373581928196667,
+            "Ridge": 0.2643269018695439
+          }
+        }
+      ],
+      "last_origin_date": "2019-07-17",
+      "model_metrics": {
+        "directional_accuracy": 0.5842696629213483,
+        "mae": 0.14075586828245318,
+        "rmse": 0.19576359274334246
+      },
+      "probabilistic": {
+        "calibration_residual_observations": 240,
+        "distribution_shift_warning": "Coverage is a retrospective measurement, not an 80% calibration claim; non-stationary market regimes can violate exchangeability.",
+        "mean_interval_width_log_return": 0.3014527541579854,
+        "measured_coverage": 0.6741573033707865,
+        "method": "SPLIT_CONFORMAL_SYMMETRIC_P10_P90",
+        "nominal_coverage": 0.8
+      },
+      "relative_mae_improvement_vs_zero_return": 0.07613512452188795,
+      "target_complete_observations": 893,
+      "worst_fold": {
+        "directional_accuracy": 0.4,
+        "mae": 0.12003117530029984,
+        "rmse": 0.13287012907981893
+      }
+    }
+  },
+  "v6_2_source_audit": {
+    "automatic_dataframe_feature_rule": true,
+    "bug_confirmed": true,
+    "cti_explicitly_excluded": false,
+    "cti_in_declared_cols": false,
+    "finding": "Raw CTI remains in dataframe x and is selected by the automatic feature list.",
+    "generated_feature_list": [
+      "CTI",
+      "HSI_r1",
+      "HSI_r5",
+      "HSI_r10",
+      "HSI_r20",
+      "HSI_r60",
+      "SI_r1",
+      "SI_r5",
+      "SI_r10",
+      "SI_r20",
+      "SI_r60",
+      "PI_r1",
+      "PI_r5",
+      "PI_r10",
+      "PI_r20",
+      "PI_r60",
+      "CI_r1",
+      "CI_r5",
+      "CI_r10",
+      "CI_r20",
+      "CI_r60",
+      "DTI_r1",
+      "DTI_r5",
+      "DTI_r10",
+      "DTI_r20",
+      "DTI_r60",
+      "PI_vol10",
+      "PI_vol20",
+      "PI_vol60",
+      "PI_HSI",
+      "PI_SI",
+      "PI_CI",
+      "sin_doy",
+      "cos_doy"
+    ]
+  },
+  "v6_3_corrected": {
+    "candidate_status": "EXPERIMENTAL_RESEARCH_CANDIDATE",
+    "cmo_enabled": false,
+    "cti_excluded": true,
+    "decision_engine_consumption_enabled": false,
+    "dti_enabled": true,
+    "embargo_published_sessions": 10,
+    "ensemble_method": "INVERSE_INNER_VALIDATION_MAE_WEIGHTED_MEAN",
+    "evaluation_class": "RETROSPECTIVE_RESEARCH_ESTIMATE",
+    "evidence_status": "NOT_FRESH_PROMOTION_EVIDENCE",
+    "horizon_published_sessions": 10,
+    "limitations": [
+      "RETROSPECTIVE_RESEARCH_ESTIMATE",
+      "NOT_FRESH_PROMOTION_EVIDENCE",
+      "Architecture-level reuse of 2012-2019 historical holdouts prevents promotion.",
+      "The open Mendeley copy is not a licensed Baltic Exchange production feed.",
+      "PI is a market index in index points, not a route freight rate.",
+      "CMO is disabled and CTI is explicitly excluded."
+    ],
+    "models": [
+      "Ridge",
+      "RandomForest",
+      "ExtraTrees",
+      "HistGradientBoosting"
+    ],
+    "promotion_eligible": false,
+    "promotion_status": "PROMOTION_PENDING_FRESH_EVIDENCE",
+    "random_state": 42,
+    "raw_target_index_levels_excluded": true,
+    "result": {
+      "assessment_end": "2019-07-17",
+      "assessment_observations": 335,
+      "assessment_start": "2018-03-15",
+      "baselines": {
+        "historical_mean_return": {
+          "directional_accuracy": 0.45671641791044776,
+          "mae": 0.12086663258148259,
+          "rmse": 0.16910904623446749
+        },
+        "momentum_return": {
+          "directional_accuracy": 0.6358208955223881,
+          "mae": 0.16176821264427996,
+          "rmse": 0.21178632724088506
+        },
+        "persistence_equivalent": {
+          "directional_accuracy": 0.5313432835820896,
+          "mae": 0.12045221465492659,
+          "rmse": 0.1687452166242002
+        },
+        "zero_return": {
+          "directional_accuracy": 0.5313432835820896,
+          "mae": 0.12045221465492659,
+          "rmse": 0.1687452166242002
+        }
+      },
+      "development_observations": 1334,
+      "ensemble_weights": {
+        "ExtraTrees": 0.2554888202593159,
+        "HistGradientBoosting": 0.25579739074247954,
+        "RandomForest": 0.24166175484889918,
+        "Ridge": 0.24705203414930532
+      },
+      "feature_complete_observations": 1689,
+      "feature_count": 33,
+      "feature_schema": [
+        "HSI_r1",
+        "HSI_r5",
+        "HSI_r10",
+        "HSI_r20",
+        "HSI_r60",
+        "SI_r1",
+        "SI_r5",
+        "SI_r10",
+        "SI_r20",
+        "SI_r60",
+        "PI_r1",
+        "PI_r5",
+        "PI_r10",
+        "PI_r20",
+        "PI_r60",
+        "CI_r1",
+        "CI_r5",
+        "CI_r10",
+        "CI_r20",
+        "CI_r60",
+        "DTI_r1",
+        "DTI_r5",
+        "DTI_r10",
+        "DTI_r20",
+        "DTI_r60",
+        "PI_vol10",
+        "PI_vol20",
+        "PI_vol60",
+        "PI_HSI",
+        "PI_SI",
+        "PI_CI",
+        "sin_doy",
+        "cos_doy"
+      ],
+      "first_origin_date": "2012-10-25",
+      "fold_aggregate": {
+        "directional_accuracy": 0.5416666666666667,
+        "mae": 0.12147400989564233,
+        "rmse": 0.1478671799664156
+      },
+      "folds": [
+        {
+          "directional_accuracy": 0.55,
+          "embargo_published_sessions": 10,
+          "fold": 1,
+          "mae": 0.13319356781165628,
+          "observations": 60,
+          "rmse": 0.1597483690816351,
+          "train_end": "2017-01-17",
+          "train_start": "2012-10-25",
+          "validation_end": "2017-04-27",
+          "validation_start": "2017-02-01",
+          "weights": {
+            "ExtraTrees": 0.25251738575212834,
+            "HistGradientBoosting": 0.2739639426077759,
+            "RandomForest": 0.25295928596045336,
+            "Ridge": 0.22055938567964248
+          }
+        },
+        {
+          "directional_accuracy": 0.4166666666666667,
+          "embargo_published_sessions": 10,
+          "fold": 2,
+          "mae": 0.14254344387182252,
+          "observations": 60,
+          "rmse": 0.16722635890602133,
+          "train_end": "2017-04-27",
+          "train_start": "2012-10-25",
+          "validation_end": "2017-08-07",
+          "validation_start": "2017-05-15",
+          "weights": {
+            "ExtraTrees": 0.25617774138186267,
+            "HistGradientBoosting": 0.26201928251253265,
+            "RandomForest": 0.24584430193470774,
+            "Ridge": 0.23595867417089686
+          }
+        },
+        {
+          "directional_accuracy": 0.55,
+          "embargo_published_sessions": 10,
+          "fold": 3,
+          "mae": 0.11009102256943672,
+          "observations": 60,
+          "rmse": 0.140820086940572,
+          "train_end": "2017-08-07",
+          "train_start": "2012-10-25",
+          "validation_end": "2017-11-14",
+          "validation_start": "2017-08-22",
+          "weights": {
+            "ExtraTrees": 0.2566071835683618,
+            "HistGradientBoosting": 0.26530772449783285,
+            "RandomForest": 0.25541165725774173,
+            "Ridge": 0.22267343467606365
+          }
+        },
+        {
+          "directional_accuracy": 0.65,
+          "embargo_published_sessions": 10,
+          "fold": 4,
+          "mae": 0.10006800532965383,
+          "observations": 60,
+          "rmse": 0.123673904937434,
+          "train_end": "2017-11-14",
+          "train_start": "2012-10-25",
+          "validation_end": "2018-02-28",
+          "validation_start": "2017-11-29",
+          "weights": {
+            "ExtraTrees": 0.2566529703349108,
+            "HistGradientBoosting": 0.22189861335177682,
+            "RandomForest": 0.21243177424269388,
+            "Ridge": 0.30901664207061835
+          }
+        }
+      ],
+      "last_origin_date": "2019-07-17",
+      "model_metrics": {
+        "directional_accuracy": 0.6656716417910448,
+        "mae": 0.10198493812002937,
+        "rmse": 0.13504281282054287
+      },
+      "probabilistic": {
+        "calibration_residual_observations": 240,
+        "distribution_shift_warning": "Coverage is a retrospective measurement, not an 80% calibration claim; non-stationary market regimes can violate exchangeability.",
+        "mean_interval_width_log_return": 0.4083247451623537,
+        "measured_coverage": 0.8895522388059701,
+        "method": "SPLIT_CONFORMAL_SYMMETRIC_P10_P90",
+        "nominal_coverage": 0.8
+      },
+      "relative_mae_improvement_vs_zero_return": 0.1533162058315205,
+      "target_complete_observations": 1679,
+      "worst_fold": {
+        "directional_accuracy": 0.4166666666666667,
+        "mae": 0.14254344387182252,
+        "rmse": 0.16722635890602133
+      }
+    },
+    "runtime_serving_enabled": false,
+    "target": "PI",
+    "target_formulation": "FUTURE_LOG_RETURN"
+  }
+}

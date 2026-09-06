@@ -25,9 +25,58 @@
       ]
     }
   ],
+  "experimental_candidates": [
+    {
+      "candidate_id": "PANAMAX_PI_H10_V6_3_EXPERIMENTAL",
+      "candidate_status": "EXPERIMENTAL_RESEARCH_CANDIDATE",
+      "target_series_id": "PI",
+      "target_formulation": "FUTURE_LOG_RETURN",
+      "horizon_published_sessions": 10,
+      "dataset_id": "MENDELEY-T76CKH2YGG-V1-PI",
+      "dataset_version": "mendeley-v1+received-38f43ae99bbf",
+      "dataset_sha256": "38f43ae99bbf7e3b65af7ee5470905a5868ddd3752c143fc97087bf82a6d55f9",
+      "dataset_doi": "10.17632/t76ckh2ygg.1",
+      "licence_class": "CC-BY-4.0",
+      "models": ["Ridge", "RandomForest", "ExtraTrees", "HistGradientBoosting"],
+      "ensemble_method": "INVERSE_INNER_VALIDATION_MAE_WEIGHTED_MEAN",
+      "random_state": 42,
+      "feature_schema": [
+        "HSI_r1", "HSI_r5", "HSI_r10", "HSI_r20", "HSI_r60",
+        "SI_r1", "SI_r5", "SI_r10", "SI_r20", "SI_r60",
+        "PI_r1", "PI_r5", "PI_r10", "PI_r20", "PI_r60",
+        "CI_r1", "CI_r5", "CI_r10", "CI_r20", "CI_r60",
+        "DTI_r1", "DTI_r5", "DTI_r10", "DTI_r20", "DTI_r60",
+        "PI_vol10", "PI_vol20", "PI_vol60",
+        "PI_HSI", "PI_SI", "PI_CI", "sin_doy", "cos_doy"
+      ],
+      "cti_excluded": true,
+      "cmo_enabled": false,
+      "evaluation_class": "RETROSPECTIVE_RESEARCH_ESTIMATE",
+      "evidence_status": "NOT_FRESH_PROMOTION_EVIDENCE",
+      "promotion_status": "PROMOTION_PENDING_FRESH_EVIDENCE",
+      "promotion_eligible": false,
+      "fresh_evidence_requirement": "Provenance-approved observations never used for development, architecture selection, hyperparameter selection, or previous final-test inspection.",
+      "preferred_fresh_data": "Post-2019 Panamax observations from a provenance-approved source.",
+      "runtime_serving_enabled": false,
+      "decision_engine_consumption_enabled": false,
+      "retrained_from_audited_source_data": true,
+      "supplied_serialized_artifact_loaded": false,
+      "evaluation_path": "data/reference/freight/evaluations/panamax_pi_h10_v6_3_retrospective.json",
+      "evaluation_sha256": "fe3b937da585742b8ffd36495ebb07c72b3026914fdb52b37612fafc4e657527",
+      "limitations": [
+        "RETROSPECTIVE_RESEARCH_ESTIMATE — NOT_FRESH_PROMOTION_EVIDENCE.",
+        "Architecture-level reuse of 2012–2019 historical holdouts prevents ML_WINNER promotion.",
+        "Fresh provenance-approved observations are required before promotion eligibility.",
+        "DTI is used only through same-date lagged returns; no intraday timestamp or revision history is available.",
+        "The Mendeley dataset is open research evidence, not a licensed Baltic Exchange production feed.",
+        "PI is a market index in index points and cannot be converted to route freight USD/MT."
+      ]
+    }
+  ],
   "availability_status": "AVAILABLE",
   "limitations": [
     "Only the research-only historical Panamax PI h14 artifact is installed.",
+    "The H10 v6.3 candidate is metadata-only, experimental, non-serving, and pending genuinely fresh evidence.",
     "No route-specific freight-rate or production model is installed."
   ]
 }

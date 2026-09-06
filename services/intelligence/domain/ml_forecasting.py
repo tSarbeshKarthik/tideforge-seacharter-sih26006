@@ -225,11 +225,55 @@ class FreightModelRegistryEntry(BaseModel):
     limitations: tuple[str, ...] = ()
 
 
+class ExperimentalResearchCandidateRegistryEntry(BaseModel):
+    """Metadata-only candidate that cannot enter the serving registry."""
+
+    model_config = ConfigDict(frozen=True, extra="forbid")
+
+    candidate_id: str = Field(min_length=1)
+    candidate_status: Literal["EXPERIMENTAL_RESEARCH_CANDIDATE"]
+    target_series_id: Literal["PI"]
+    target_formulation: Literal["FUTURE_LOG_RETURN"]
+    horizon_published_sessions: Literal[10]
+    dataset_id: str = Field(min_length=1)
+    dataset_version: str = Field(min_length=1)
+    dataset_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    dataset_doi: str = Field(min_length=1)
+    licence_class: Literal["CC-BY-4.0"]
+    models: tuple[str, ...] = Field(min_length=1)
+    ensemble_method: str = Field(min_length=1)
+    random_state: int
+    feature_schema: tuple[str, ...] = Field(min_length=1)
+    cti_excluded: Literal[True]
+    cmo_enabled: Literal[False]
+    evaluation_class: Literal["RETROSPECTIVE_RESEARCH_ESTIMATE"]
+    evidence_status: Literal["NOT_FRESH_PROMOTION_EVIDENCE"]
+    promotion_status: Literal["PROMOTION_PENDING_FRESH_EVIDENCE"]
+    promotion_eligible: Literal[False]
+    fresh_evidence_requirement: str = Field(min_length=1)
+    preferred_fresh_data: str = Field(min_length=1)
+    runtime_serving_enabled: Literal[False]
+    decision_engine_consumption_enabled: Literal[False]
+    retrained_from_audited_source_data: Literal[True]
+    supplied_serialized_artifact_loaded: Literal[False]
+    evaluation_path: str = Field(min_length=1)
+    evaluation_sha256: str = Field(pattern=r"^[a-f0-9]{64}$")
+    limitations: tuple[str, ...] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def enforce_feature_boundary(self) -> ExperimentalResearchCandidateRegistryEntry:
+        forbidden = {"Date", "HSI", "SI", "PI", "CI", "DTI", "CTI"}
+        if forbidden.intersection(self.feature_schema):
+            raise ValueError("Experimental candidate cannot contain raw index features.")
+        return self
+
+
 class FreightModelRegistry(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
     schema_version: Literal["1.0"] = "1.0"
     entries: tuple[FreightModelRegistryEntry, ...] = ()
+    experimental_candidates: tuple[ExperimentalResearchCandidateRegistryEntry, ...] = ()
     availability_status: ForecastAvailabilityStatus
     limitations: tuple[str, ...] = ()
 
@@ -238,6 +282,9 @@ class FreightModelRegistry(BaseModel):
         identities = [(item.model_id, item.model_version) for item in self.entries]
         if len(identities) != len(set(identities)):
             raise ValueError("Model registry identities must be unique.")
+        candidate_ids = [item.candidate_id for item in self.experimental_candidates]
+        if len(candidate_ids) != len(set(candidate_ids)):
+            raise ValueError("Experimental candidate identities must be unique.")
         if self.availability_status == ForecastAvailabilityStatus.AVAILABLE and not self.entries:
             raise ValueError("AVAILABLE model registry cannot be empty.")
         return self
