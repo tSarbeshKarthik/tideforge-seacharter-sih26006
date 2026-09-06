@@ -169,6 +169,7 @@ class FreightForecastExecutionResult(BaseModel):
     model_version: str | None = None
     training_cutoff: datetime | None = None
     target_timestamp: datetime | None = None
+    current_index_points: float | None = Field(default=None, gt=0)
     distribution: FreightForecastDistribution | None = None
     point_forecast: float | None = None
     promotion_status: ModelPromotionStatus
@@ -192,9 +193,14 @@ class FreightForecastExecutionResult(BaseModel):
                 or self.model_version is None
                 or self.training_cutoff is None
                 or self.target_timestamp is None
+                or self.current_index_points is None
             ):
                 raise ValueError("AVAILABLE requires forecast values and distribution.")
-        elif self.distribution is not None or self.point_forecast is not None:
+        elif (
+            self.distribution is not None
+            or self.point_forecast is not None
+            or self.current_index_points is not None
+        ):
             raise ValueError("Blocked forecast results must not contain numeric predictions.")
         return self
 

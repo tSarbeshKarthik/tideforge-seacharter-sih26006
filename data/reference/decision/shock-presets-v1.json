@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "classification": "SCENARIO_ASSUMPTION",
+  "current_conditions_claimed": false,
+  "shocks": {
+    "FUEL_SURGE": {
+      "description": "Add 25 percentage points to the bunker-price change assumption.",
+      "changes": {"bunker_price_change_addition": 0.25}
+    },
+    "PORT_CONGESTION": {
+      "description": "Add three days to every destination-wait distribution bound.",
+      "changes": {"destination_wait_days_addition": 3.0}
+    },
+    "FREIGHT_SURGE": {
+      "description": "Add 20 percentage points to independently supplied open freight movement.",
+      "changes": {"freight_rate_change_addition": 0.2}
+    },
+    "FREIGHT_DROP": {
+      "description": "Subtract 15 percentage points from independently supplied open freight movement.",
+      "changes": {"freight_rate_change_addition": -0.15}
+    },
+    "SUPPLY_TIGHTNESS": {
+      "description": "Reduce open vessel availability by 25 points and add two schedule-delay days.",
+      "changes": {
+        "vessel_availability_probability_addition": -0.25,
+        "schedule_delay_days_addition": 2.0
+      }
+    },
+    "CYCLONE_DISRUPTION": {
+      "description": "Prototype disruption only: add waits/delay and reduce productivity assumptions.",
+      "changes": {
+        "origin_wait_days_addition": 2.0,
+        "destination_wait_days_addition": 3.0,
+        "loading_productivity_factor": 0.75,
+        "discharge_productivity_factor": 0.75,
+        "schedule_delay_days_addition": 4.0
+      }
+    }
+  }
+}

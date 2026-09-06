@@ -14,6 +14,17 @@ from fastapi import APIRouter, FastAPI, HTTPException, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
+from decision import (
+    evaluate_charter_decision,
+    evaluate_historical_decision_replay,
+    evaluate_shock,
+)
+from domain.decision_intelligence import (
+    CharterDecisionRequest,
+    CharterDecisionResult,
+    CharterShockRequest,
+    CharterShockResult,
+)
 from domain.freight_forecasting import DatasetReadinessReport, FreightDatasetRegistry
 from domain.maritime_routes import MaritimeRouteResult, RouteDistanceRequest
 from domain.ml_forecasting import (
@@ -58,7 +69,7 @@ from ports import (
     load_snapshot,
     load_visakhapatnam_snapshot,
 )
-from reference_cases import load_tf_rc01_result
+from reference_cases import load_tf_rc01_result, run_tf_rc01_decision
 from routes import ScgraphMaritimeDistanceProvider
 from routes.scgraph import RouteEndpointNotFoundError, RouteReferenceError
 from voyage import calculate_voyage_economics
@@ -68,9 +79,8 @@ app = FastAPI(
     description=(
         "SIH2026 · SIH26006 · Ministry of Steel. "
         "Intelligent freight forecasting and vessel chartering decision service. "
-        "Recovery Phase D3 — reproducible maritime routing, transparent voyage "
-        "economics, and a synthetic reference calculation. Forecast serving "
-        "fails closed until an approved target and evaluated artifact are installed."
+        "Reproducible charter decision intelligence, maritime routing, transparent "
+        "voyage economics, and research-only Panamax market-regime signals."
     ),
     version="0.1.0",
     docs_url="/docs",
@@ -115,16 +125,16 @@ async def health() -> HealthResponse:
         status="ok",
         service="tideforge-intelligence",
         version="0.1.0",
-        phase="freight-ml-foundation",
+        phase="decision-intelligence",
         timestamp=datetime.now(UTC).isoformat(),
         engines_implemented={
             "forecasting": True,
             "feasibility": True,
             "voyage": True,
             "routing": True,
-            "simulation": False,
-            "optimization": False,
-            "decision": False,
+            "simulation": True,
+            "optimization": True,
+            "decision": True,
         },
     )
 
@@ -139,11 +149,62 @@ _voyage_router = APIRouter(prefix="/voyage", tags=["Voyage"])
 _simulation_router = APIRouter(prefix="/simulation", tags=["Simulation"])
 _optimization_router = APIRouter(prefix="/optimization", tags=["Optimization"])
 _decision_router = APIRouter(prefix="/decision", tags=["Decision"])
+_decisions_router = APIRouter(prefix="/decisions", tags=["Decision intelligence"])
 _provenance_router = APIRouter(prefix="/provenance", tags=["Provenance"])
 _ports_router = APIRouter(prefix="/ports", tags=["Ports"])
 _routes_router = APIRouter(prefix="/routes", tags=["Routes"])
 _freight_router = APIRouter(prefix="/freight", tags=["Freight data"])
 _reference_cases_router = APIRouter(prefix="/reference-cases", tags=["Reference cases"])
+
+
+@_decisions_router.post(
+    "/charter",
+    response_model=CharterDecisionResult,
+    summary="Evaluate FIX, WAIT, and PARTIAL_FIX charter strategies",
+)
+async def charter_decision(request: CharterDecisionRequest) -> CharterDecisionResult:
+    """Run deterministic bounded enumeration; no LLM participates in the decision."""
+    try:
+        return evaluate_charter_decision(request)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=str(exc),
+        ) from exc
+
+
+@_decisions_router.post(
+    "/charter/shock",
+    response_model=CharterShockResult,
+    summary="Recompute a charter decision under one explicit shock overlay",
+)
+async def charter_decision_shock(request: CharterShockRequest) -> CharterShockResult:
+    """Apply only declared scenario changes and recompute with the original seed."""
+    try:
+        return evaluate_shock(request)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=str(exc),
+        ) from exc
+
+
+@_decisions_router.post(
+    "/charter/historical-replay",
+    response_model=CharterDecisionResult,
+    summary="Replay a decision with a point-in-time archived Panamax regime signal",
+)
+async def charter_historical_replay(
+    request: CharterDecisionRequest,
+) -> CharterDecisionResult:
+    """Load only the installed as-of snapshot; index points remain a regime signal."""
+    try:
+        return evaluate_historical_decision_replay(request)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=str(exc),
+        ) from exc
 
 
 @_voyage_router.post(
@@ -169,6 +230,22 @@ async def tf_rc01_reference_case() -> TfRc01ReferenceCaseResult:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Validated TF-RC01 prototype result is unavailable.",
+        ) from exc
+
+
+@_reference_cases_router.get(
+    "/tf-rc01/decision",
+    response_model=CharterDecisionResult,
+    summary="Recompute the deterministic TF-RC01 prototype charter decision",
+)
+async def tf_rc01_charter_decision() -> CharterDecisionResult:
+    """Expose a synthetic governed scenario, never a SAIL charter instruction."""
+    try:
+        return run_tf_rc01_decision()
+    except (OSError, ValueError) as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Validated TF-RC01 decision scenario is unavailable.",
         ) from exc
 
 
@@ -385,6 +462,7 @@ app.include_router(_voyage_router, prefix="/v1")
 app.include_router(_simulation_router)
 app.include_router(_optimization_router)
 app.include_router(_decision_router)
+app.include_router(_decisions_router, prefix="/v1")
 app.include_router(_provenance_router)
 app.include_router(_ports_router, prefix="/v1")
 app.include_router(_terminals_router, prefix="/v1")

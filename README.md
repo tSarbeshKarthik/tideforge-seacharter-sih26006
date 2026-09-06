@@ -7,13 +7,11 @@
 
 ---
 
-## Status: Recovery Phase A
+## Status: Decision Intelligence
 
-The previous development machine was lost. This repository has been rebuilt from the established architecture specification.
-
-**Current phase:** Foundation only — repository structure, domain models, provenance framework, FastAPI skeleton, placeholder frontend.
-
-**Intelligence engines are not yet implemented.**
+The quantitative charter engine now performs reproducible common-random-number
+scenario evaluation and bounded FIX/WAIT/PARTIAL_FIX strategy search. Historical
+Panamax forecasts remain research-only market-regime signals, never route rates.
 
 ---
 
@@ -27,7 +25,7 @@ TideForge aims to provide quantitatively-grounded, uncertainty-aware decision su
 
 ---
 
-## Target Decision Output (Not Yet Implemented)
+## Target Decision Output
 
 ```
 FIX / WAIT / PARTIAL FIX

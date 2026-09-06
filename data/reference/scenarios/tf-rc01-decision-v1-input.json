@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "request_id": "TF-RC01-DECISION-V1",
+  "procurement_requirement_id": "00000000-0000-0000-0000-00000000c101",
+  "required_cargo_mt": 75000.0,
+  "as_of": "2026-09-05T12:00:00Z",
+  "review_at": "2026-09-12T12:00:00Z",
+  "delivery_deadline": "2026-10-10T12:00:00Z",
+  "risk_profile": "BALANCED",
+  "objective_policy": {
+    "risk_profile": "BALANCED",
+    "cvar95_excess_weight": 0.35,
+    "delay_penalty_usd_per_day": 25000.0,
+    "shortfall_penalty_usd_per_mt": 40.0,
+    "conditional_feasibility_penalty_usd": 75000.0,
+    "unknown_feasibility_penalty_usd": 150000.0,
+    "classification": "POLICY_CONFIGURATION"
+  },
+  "scenario": {
+    "scenario_count": 5000,
+    "random_seed": 26006,
+    "freight_rate_change_fraction": {"low": -0.15, "mode": 0.05, "high": 0.35, "unit": "FRACTION"},
+    "bunker_price_change_fraction": {"low": -0.1, "mode": 0.05, "high": 0.25, "unit": "FRACTION"},
+    "origin_wait_days": {"low": 0.25, "mode": 0.5, "high": 2.0, "unit": "DAYS"},
+    "destination_wait_days": {"low": 0.5, "mode": 0.75, "high": 4.0, "unit": "DAYS"},
+    "loading_productivity_multiplier": {"low": 0.7, "mode": 1.0, "high": 1.1, "unit": "MULTIPLIER"},
+    "discharge_productivity_multiplier": {"low": 0.7, "mode": 1.0, "high": 1.1, "unit": "MULTIPLIER"},
+    "schedule_delay_days": {"low": 0.0, "mode": 1.0, "high": 6.0, "unit": "DAYS"},
+    "vessel_availability_probability": 0.85,
+    "fixed_capacity_reliability": 0.98,
+    "classification": "SCENARIO_ASSUMPTION"
+  },
+  "candidates": [
+    {
+      "candidate_id": "TF-RC01-SPOT",
+      "name": "TF-RC01 synthetic Panamax spot capacity",
+      "origin_location_id": "TERMINAL-DBCT",
+      "destination_location_id": "PORT-PARADIP",
+      "origin_berth_id": "DBCT-BERTH-1",
+      "destination_berth_id": "PPA-BERTH-03",
+      "route_id": "TF-RC01-DBCT-PARADIP",
+      "route_evidence_status": "MARITIME_ROUTE_APPROXIMATION",
+      "vessel_id": "00000000-0000-0000-0000-00000000d301",
+      "vessel_size_class": "PANAMAX",
+      "contract_structure": "SPOT",
+      "feasibility_status": "UNKNOWN",
+      "feasibility_warnings": [
+        "DBCT admissible LOA, beam and operating-draft limits remain unknown; design references are not acceptance limits.",
+        "Prototype analytical economics are permitted, but operational charter execution is not cleared."
+      ],
+      "committed_rate_usd_per_mt": 14.25,
+      "open_market_rate_usd_per_mt": 13.75,
+      "base_non_freight_cost_usd": 230000.0,
+      "base_bunker_cost_usd": 328428.17210457,
+      "base_sailing_days": 16.388650919892475,
+      "base_loading_days": 0.78125,
+      "base_discharge_days": 1.0416666666666667,
+      "time_cost_usd_per_day": 20000.0,
+      "maximum_fixation_fraction": 1.0,
+      "provenance_status": "MIXED"
+    },
+    {
+      "candidate_id": "TF-RC01-COA",
+      "name": "TF-RC01 synthetic Panamax COA-style capacity",
+      "origin_location_id": "TERMINAL-DBCT",
+      "destination_location_id": "PORT-PARADIP",
+      "origin_berth_id": "DBCT-BERTH-1",
+      "destination_berth_id": "PPA-BERTH-03",
+      "route_id": "TF-RC01-DBCT-PARADIP",
+      "route_evidence_status": "MARITIME_ROUTE_APPROXIMATION",
+      "vessel_id": null,
+      "vessel_size_class": "PANAMAX",
+      "contract_structure": "COA",
+      "feasibility_status": "UNKNOWN",
+      "feasibility_warnings": [
+        "COA commercial terms and vessel nomination are explicit prototype assumptions, not an actual offer.",
+        "Prototype analytical economics are permitted, but operational charter execution is not cleared."
+      ],
+      "committed_rate_usd_per_mt": 14.5,
+      "open_market_rate_usd_per_mt": 13.6,
+      "base_non_freight_cost_usd": 230000.0,
+      "base_bunker_cost_usd": 328428.17210457,
+      "base_sailing_days": 16.388650919892475,
+      "base_loading_days": 0.78125,
+      "base_discharge_days": 1.0416666666666667,
+      "time_cost_usd_per_day": 20000.0,
+      "maximum_fixation_fraction": 1.0,
+      "provenance_status": "SCENARIO_ASSUMPTION"
+    }
+  ],
+  "fixation_fraction_grid": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0],
+  "cost_threshold_usd": 2200000.0,
+  "market_regime_signal": null,
+  "market_regime_mapping": {
+    "sensitivity": 0.0,
+    "maximum_absolute_adjustment_fraction": 0.0,
+    "mapping": "CLAMPED_INDEX_MEDIAN_CHANGE_TIMES_SENSITIVITY",
+    "classification": "POLICY_CONFIGURATION"
+  },
+  "assumption_status": "SCENARIO_ASSUMPTION",
+  "prototype_warning": "Prototype decision scenario — not an actual SAIL chartering recommendation or verified savings claim."
+}

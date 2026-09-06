@@ -62,6 +62,7 @@ def test_installed_research_api_returns_index_quantiles_with_provenance() -> Non
     ]
     assert quantiles == sorted(quantiles)
     assert payload["target_timestamp"] == "2019-07-31T00:00:00Z"
+    assert payload["current_index_points"] == 1881.0
     assert payload["route_rate_conversion_permitted"] is False
     assert "USD/MT" in " ".join(payload["source_limitations"])
 

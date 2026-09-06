@@ -131,3 +131,22 @@ TF-RC01 is not navigation software, terminal clearance, vessel acceptance,
 freight forecasting, charter optimization, a FIX/WAIT/PARTIAL_FIX decision, or
 evidence of savings. Port, terminal, pilotage and maritime authorities retain
 responsibility for operational approval.
+
+## Decision scenario extension
+
+`data/reference/scenarios/tf-rc01-decision-v1-input.json` adds a separately
+governed 5,000-scenario charter decision demonstration. It reuses the synthetic
+reference vessel, voyage durations, bunker cost and port-cost subtotal while
+keeping independently supplied USD/MT commercial terms and every probability
+as `SCENARIO_ASSUMPTION`. The optimizer recomputes it through
+`GET /v1/reference-cases/tf-rc01/decision`.
+
+The checked result summary is
+`data/reference/scenarios/tf-rc01-decision-v1-result-summary.json`; the API
+recomputes the complete typed result from the input rather than trusting the
+summary as an execution source.
+
+This extension does not change the base voyage result above. It remains
+analytical because DBCT operating acceptance limits are unresolved. Its banner
+is: **Prototype decision scenario — not an actual SAIL chartering
+recommendation or verified savings claim.**

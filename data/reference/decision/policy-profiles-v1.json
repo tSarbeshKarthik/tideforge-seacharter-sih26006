@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "classification": "POLICY_CONFIGURATION",
+  "calibration_status": "PROTOTYPE_NOT_EMPIRICALLY_CALIBRATED",
+  "profiles": {
+    "COST_FOCUSED": {
+      "cvar95_excess_weight": 0.1,
+      "delay_penalty_usd_per_day": 10000.0,
+      "shortfall_penalty_usd_per_mt": 15.0,
+      "conditional_feasibility_penalty_usd": 25000.0,
+      "unknown_feasibility_penalty_usd": 50000.0
+    },
+    "BALANCED": {
+      "cvar95_excess_weight": 0.35,
+      "delay_penalty_usd_per_day": 25000.0,
+      "shortfall_penalty_usd_per_mt": 40.0,
+      "conditional_feasibility_penalty_usd": 75000.0,
+      "unknown_feasibility_penalty_usd": 150000.0
+    },
+    "SUPPLY_SECURITY": {
+      "cvar95_excess_weight": 0.7,
+      "delay_penalty_usd_per_day": 50000.0,
+      "shortfall_penalty_usd_per_mt": 100.0,
+      "conditional_feasibility_penalty_usd": 150000.0,
+      "unknown_feasibility_penalty_usd": 300000.0
+    }
+  }
+}

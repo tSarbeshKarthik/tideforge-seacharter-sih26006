@@ -1,7 +1,7 @@
 # TideForge System Architecture Overview
 
 > **SIH2026 · SIH26006 · Ministry of Steel**
-> *Recovery Phase D3 — Deterministic synthetic TF-RC01 reference execution*
+> *Decision intelligence — reproducible scenario evaluation and bounded optimization*
 
 ---
 
@@ -28,11 +28,11 @@ The platform takes a structured **Procurement Requirement** as input and produce
 | Maritime Routing Provider | ✅ Analytical approximation implemented | Phase D2 |
 | TF-RC01 Reference Case | ✅ Synthetic feasibility-first calculation | Phase D3 |
 | Berth Feasibility Engine | ✅ Implemented for current references | Phase B–D |
-| Monte Carlo Simulation | 🔴 Not implemented | Phase E |
-| Portfolio Optimization | 🔴 Not implemented | Phase E |
-| FIX/WAIT/PARTIAL_FIX Decision | 🔴 Not implemented | Phase F |
-| Explainability Layer | 🔴 Not implemented | Phase F |
-| Decision Ledger | 🔴 Not implemented | Phase F |
+| Monte Carlo Simulation | ✅ Explicit prototype assumptions | Decision intelligence |
+| Portfolio Optimization | ✅ Bounded deterministic enumeration | Decision intelligence |
+| FIX/WAIT/PARTIAL_FIX Decision | ✅ Implemented | Decision intelligence |
+| Explainability Layer | ✅ Deterministic factors | Decision intelligence |
+| Decision Ledger | 🟡 Snapshot emitted; persistence remains | Decision intelligence |
 | Native Operational UI | 🔴 Not implemented | Phase G |
 
 ---
@@ -151,6 +151,11 @@ Forecasting Engine ──produces──→ ForecastDistribution (p10, p25, p50, 
 - They communicate only via `ForecastDistribution` domain objects.
 - This separation enables independent testing, validation, and evolution of each system.
 
+The installed historical PI artifact is a separate
+`FREIGHT_MARKET_REGIME_SIGNAL` in `INDEX_POINTS`, not a route
+`ForecastDistribution` in USD/MT. An explicit, capped policy mapping may affect
+scenario direction, but never converts index points into a route rate.
+
 ---
 
 ## Service Boundaries
@@ -165,10 +170,8 @@ FastAPI application exposing:
 | `feasibility/` | Port/berth/vessel constraint checking | Implemented for current references |
 | `voyage/` | Deterministic transparent voyage economics | Phase D1 implemented |
 | `routes/` | Checksum-pinned offline analytical maritime routing | Phase D2 implemented |
-| `reference_cases/` | Synthetic feasibility-first reference orchestration | Phase D3 implemented |
-| `simulation/` | Monte Carlo scenario simulation | Phase E |
-| `optimization/` | Charter portfolio optimization | Phase E |
-| `decision/` | FIX/WAIT decision and explainability | Phase F |
+| `reference_cases/` | Synthetic voyage and decision reference orchestration | Implemented |
+| `decision/` | Scenario simulation, enumeration, shocks, replay and explanations | Implemented |
 | `provenance/` | Data provenance contracts | Foundation implemented |
 | `ports/` | Authoritative port and terminal reference providers | Current references implemented |
 | `domain/` | Shared domain models | Phase A ✅ |
@@ -204,8 +207,8 @@ business logic.
 |---|---|
 | Frontend | Next.js 15 App Router, TypeScript strict, Tailwind CSS 4 |
 | Intelligence API | FastAPI, Pydantic v2, Python 3.12 |
-| Forecasting (planned) | To be determined in Phase C |
-| Optimization (planned) | To be determined in Phase E |
+| Forecasting | Frozen scikit-learn research artifact; baseline won final holdout |
+| Optimization | Vectorized NumPy plus bounded exhaustive enumeration |
 | Data storage (planned) | To be determined in Phase B |
 
 ---
@@ -216,7 +219,8 @@ business logic.
 - [ADR-002: LandFree Design Foundation](../decisions/ADR-002-landfree-design-system.md)
 - [Data Provenance Policy](../data-provenance/policy.md)
 - [Reference Case TF-RC01](../domain/TF-RC01.md)
+- [Decision Intelligence Methodology](../methodology/decision-intelligence.md)
 
 ---
 
-*Architecture last updated: Recovery Phase A — 2026-09-04*
+*Architecture last updated: Decision intelligence — 2026-09-05*

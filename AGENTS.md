@@ -234,14 +234,14 @@ Panamax-index dataset at DOI 10.17632/t76ckh2ygg.1 is installed for
 baselines (`BASELINE_WINNER`). The artifact is not SAIL, enterprise,
 route-freight, or licensed Baltic production evidence.
 
-**Phase D (current):** Transparent voyage economics, existing berth
-feasibility, Phase D2 reproducible open-source maritime-route approximation,
-and the Phase D3 deterministic synthetic TF-RC01 reference calculation. There
-is no prediction, optimization, or certified navigational routing.
+**Phase D (complete):** Transparent voyage economics, existing berth
+feasibility, reproducible open-source maritime-route approximation, and the
+deterministic synthetic TF-RC01 reference calculation.
 
-**Phase E:** Monte Carlo simulation and risk-aware portfolio optimization.
-
-**Phase F:** FIX/WAIT/PARTIAL_FIX decision engine and explainability layer.
+**Decision intelligence (current):** Explicit Monte Carlo assumptions,
+common-random-number strategy comparison, bounded charter portfolio search,
+CVaR95, Cost of Waiting, FIX/WAIT/PARTIAL_FIX, deterministic explanation,
+historical market-regime replay, and shock overlays are implemented.
 
 **Phase G:** Decision Ledger, full UI integration, SIH presentation preparation.
 
@@ -261,6 +261,19 @@ When citing data sources, use these quality classes (from `packages/domain`):
 | `UNKNOWN` | Provenance not established — must not drive decisions |
 
 **Synthetic data must never reach production decision outputs.**
+
+### Decision Intelligence Rules
+
+1. Forecast index points are never route freight rates.
+2. Decision recommendations must come from quantitative evaluation.
+3. Strategy comparisons must use the same simulated futures.
+4. Scenario distributions remain labelled assumptions unless calibrated.
+5. CVaR definitions and every objective weight must remain visible.
+6. A `REJECTED` voyage cannot win a strategy search.
+7. Scenario-estimated impact is not verified realized savings.
+8. No LLM may generate or override a quantitative decision.
+9. Historical replay must preserve as-of data boundaries.
+10. Never call an SIH demo recommendation an actual SAIL charter instruction.
 
 ### Maritime Routing Rules
 
@@ -286,5 +299,5 @@ See `docs/domain/TF-RC01.md` for the prototype reference case (synthetic, coking
 
 ---
 
-*Last updated: Panamax research evaluation — 2026-09-05*
+*Last updated: charter decision intelligence — 2026-09-05*
 *Authoritative for all agents until superseded by a team ADR.*

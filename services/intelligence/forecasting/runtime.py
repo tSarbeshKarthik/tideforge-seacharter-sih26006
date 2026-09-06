@@ -114,10 +114,18 @@ def forecast_from_registry(
         names = snapshot.get("feature_names")
         values = snapshot.get("feature_values")
         target_date_text = snapshot.get("target_date")
-        if not isinstance(names, tuple) or not isinstance(values, tuple) or not isinstance(
-            target_date_text, str
+        if (
+            not isinstance(names, tuple)
+            or not isinstance(values, tuple)
+            or not isinstance(target_date_text, str)
         ):
             raise ModelRegistryError("Installed feature snapshot schema is invalid.")
+        try:
+            current_index_points = float(values[names.index("current_level")])
+        except (ValueError, IndexError, TypeError) as exc:
+            raise ModelRegistryError(
+                "Installed feature snapshot has no valid current index level."
+            ) from exc
         target_date = date.fromisoformat(target_date_text)
         point_forecast = point_model.predict((values,))[0]
         quantiles = repair_quantile_crossing(quantile_model.predict((values,))[0])
@@ -191,6 +199,7 @@ def forecast_from_registry(
         model_version=matching.model_version,
         training_cutoff=at_midnight(evaluation.final_training_cutoff),
         target_timestamp=target_timestamp,
+        current_index_points=current_index_points,
         distribution=distribution,
         point_forecast=point_forecast,
         promotion_status=matching.promotion_status,
