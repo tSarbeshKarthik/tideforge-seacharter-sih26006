@@ -15,6 +15,7 @@
     "web:build": "npm run build --workspace=apps/web",
     "web:lint": "npm run lint --workspace=apps/web",
     "web:typecheck": "npm run typecheck --workspace=apps/web",
+    "web:test": "npm run test --workspace=apps/web",
     "format": "npm run format --workspace=apps/web",
     "py:dev": "uvicorn services.intelligence.main:app --reload --host 0.0.0.0 --port 8000",
     "py:lint": "cd services/intelligence && ruff check .",
@@ -25,7 +26,7 @@
     "py:refresh:dbct": "cd services/intelligence && python -m scripts.refresh_dbct_reference",
     "py:refresh:visakhapatnam": "cd services/intelligence && python -m scripts.refresh_visakhapatnam_reference",
     "py:provision:maritime": "cd services/intelligence && python -m scripts.provision_maritime_network",
-    "verify": "npm run lint && npm run typecheck && npm run build && npm run py:lint && npm run py:typecheck && npm run py:test",
+    "verify": "npm run lint && npm run typecheck && npm run web:test && npm run build && npm run py:lint && npm run py:typecheck && npm run py:test",
     "audit": "npm audit --audit-level=moderate"
   },
   "engines": {

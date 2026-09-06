@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { MissionControl } from "@/components/demo-views";
 
 export default function Home() {
-  redirect("/landfree/index.html");
+  return <MissionControl />;
 }

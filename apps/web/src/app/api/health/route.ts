@@ -10,8 +10,8 @@ export async function GET(): Promise<NextResponse> {
   return NextResponse.json({
     status: "ok",
     service: "tideforge-web",
-    phase: "recovery-phase-a",
+    phase: "sih-decision-war-room",
     timestamp: new Date().toISOString(),
-    note: "Intelligence service at localhost:8000 — not proxied in this phase",
+    note: "Decision demo proxy available at /api/tideforge/demo",
   });
 }

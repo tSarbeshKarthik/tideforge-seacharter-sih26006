@@ -1,0 +1,145 @@
+"use client";
+
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+
+import { useDemo } from "@/components/demo-provider";
+import { presentationMode } from "@/lib/demo-model.mjs";
+import { record, records, textValue } from "@/lib/demo-ui";
+
+const NAVIGATION = [
+  { href: "/", label: "Mission Control", code: "01" },
+  { href: "/decision", label: "Charter Decision", code: "02" },
+  { href: "/war-room", label: "War Room", code: "03" },
+  { href: "/intelligence", label: "Intelligence", code: "04" },
+  { href: "/impact", label: "India Impact", code: "05" },
+];
+
+function EvidenceDrawer({ close }: { close: () => void }) {
+  const { data } = useDemo();
+  const inputs = records(data?.referenceCase.classified_inputs);
+  const observed = inputs.filter(
+    (item) => item.classification === "AUTHORITATIVE_OBSERVED",
+  );
+  const assumptions = inputs.filter(
+    (item) => item.classification === "SCENARIO_ASSUMPTION",
+  );
+  const unknown = inputs.filter((item) => item.classification === "UNKNOWN");
+
+  return (
+    <div className="drawer-scrim" role="presentation" onMouseDown={close}>
+      <aside
+        aria-label="Evidence and provenance"
+        className="evidence-drawer"
+        onMouseDown={(event) => event.stopPropagation()}
+      >
+        <div className="drawer-head">
+          <div>
+            <span className="eyebrow">Evidence register</span>
+            <h2>What is fact, assumption, or unknown?</h2>
+          </div>
+          <button className="icon-button" onClick={close} aria-label="Close evidence drawer">
+            ×
+          </button>
+        </div>
+        <div className="evidence-summary" aria-label="Evidence classification totals">
+          <span><b>{observed.length}</b> observed</span>
+          <span><b>{assumptions.length}</b> assumptions</span>
+          <span><b>{unknown.length}</b> unknown</span>
+        </div>
+        <div className="drawer-list">
+          {inputs.map((item) => {
+            const provenance = record(item.provenance);
+            const url = typeof provenance.source_url === "string" ? provenance.source_url : null;
+            return (
+              <article className="evidence-item" key={textValue(item.input_id)}>
+                <div className="evidence-item-head">
+                  <span className={`source-badge ${String(item.classification).toLowerCase()}`}>
+                    {textValue(item.classification)}
+                  </span>
+                  <span>{textValue(provenance.quality_class)}</span>
+                </div>
+                <h3>{textValue(item.label)}</h3>
+                <p>{textValue(item.value_description, "Explicitly unresolved")}</p>
+                {url ? (
+                  <a href={url} target="_blank" rel="noreferrer">
+                    {textValue(provenance.publisher, "Open source")} ↗
+                  </a>
+                ) : (
+                  <small>{textValue(provenance.notes, "No external source claimed")}</small>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </aside>
+    </div>
+  );
+}
+
+export function AppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const { data, status } = useDemo();
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const mode = presentationMode(data?.dataMode ?? "REFERENCE_ARTIFACT_FALLBACK");
+
+  return (
+    <div className="app-frame">
+      <a className="skip-link" href="#main-content">Skip to main content</a>
+      <aside className="sidebar">
+        <Link className="brand" href="/" aria-label="TideForge Mission Control">
+          {/* The official LandFree-derived TideForge wordmark remains the visual anchor. */}
+          <Image
+            src="/landfree/images/tideforge-wordmark.svg"
+            alt="TideForge"
+            width={169}
+            height={34}
+            priority
+          />
+          <span>SIH26006</span>
+        </Link>
+        <nav aria-label="Primary navigation">
+          {NAVIGATION.map((item) => {
+            const active = pathname === item.href;
+            return (
+              <Link
+                className={active ? "nav-link active" : "nav-link"}
+                href={item.href}
+                key={item.href}
+                aria-current={active ? "page" : undefined}
+              >
+                <span>{item.code}</span>{item.label}
+              </Link>
+            );
+          })}
+        </nav>
+        <div className="sidebar-foot">
+          <span>Ministry of Steel</span>
+          <b>Decision intelligence prototype</b>
+        </div>
+      </aside>
+
+      <div className="workspace">
+        <header className="topbar">
+          <div className="topbar-context">
+            <span className="pulse-dot" aria-hidden="true" />
+            <span>TF-RC01</span>
+            <span>DBCT / Hay Point → Paradip</span>
+          </div>
+          <div className="topbar-actions">
+            <span className={`connection-badge ${mode.tone}`}>
+              {status === "loading" ? "Connecting…" : mode.label}
+            </span>
+            <button className="evidence-button" onClick={() => setDrawerOpen(true)}>
+              Evidence <span>{data ? records(data.referenceCase.classified_inputs).length : "—"}</span>
+            </button>
+          </div>
+        </header>
+        <main id="main-content" tabIndex={-1}>{children}</main>
+      </div>
+      {drawerOpen ? <EvidenceDrawer close={() => setDrawerOpen(false)} /> : null}
+    </div>
+  );
+}
