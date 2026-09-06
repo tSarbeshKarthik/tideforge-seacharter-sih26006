@@ -190,8 +190,8 @@ function RouteMap({ referenceCase }: { referenceCase: JsonRecord }) {
       <svg className="route-map" viewBox="0 0 720 260" role="img" aria-label="GeoJSON trace from Hay Point to Paradip">
         <defs>
           <linearGradient id="route-glow" x1="0" x2="1">
-            <stop stopColor="#dbfb36" />
-            <stop offset="1" stopColor="#56c8ff" />
+            <stop stopColor="var(--accent-strong)" />
+            <stop offset="1" stopColor="var(--text)" />
           </linearGradient>
           <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
         </defs>
