@@ -416,14 +416,40 @@ const SHOCK_LABELS: Record<string, string> = {
   FUEL_SURGE: "Fuel surge",
   PORT_CONGESTION: "Port congestion",
   FREIGHT_SURGE: "Freight surge",
-  FREIGHT_DROP: "Freight drop",
+  FREIGHT_DROP: "Freight opportunity transition",
   SUPPLY_TIGHTNESS: "Supply tightness",
   CYCLONE_DISRUPTION: "Cyclone disruption",
 };
 
+const ASSUMPTION_LABELS: Record<string, string> = {
+  freight_rate_change_addition: "Open freight movement",
+  bunker_price_change_addition: "Bunker-price movement",
+  origin_wait_days_addition: "Origin wait",
+  destination_wait_days_addition: "Destination wait",
+  loading_productivity_factor: "Loading productivity",
+  discharge_productivity_factor: "Discharge productivity",
+  vessel_availability_probability_addition: "Open-vessel availability",
+  schedule_delay_days_addition: "Schedule delay",
+};
+
+function assumptionMagnitude(key: string, value: unknown): string {
+  if (key.endsWith("_probability_addition") || key.endsWith("_change_addition")) {
+    return signedPercentPoints(value);
+  }
+  if (key.endsWith("_days_addition")) {
+    const amount = numeric(value);
+    return amount == null ? "Unknown" : `${amount >= 0 ? "+" : "−"}${number(Math.abs(amount), 1)} days`;
+  }
+  const amount = numeric(value);
+  return amount == null ? "Unknown" : `×${number(amount, 2)}`;
+}
+
 function ShockComparison({ base, shock }: { base: JsonRecord; shock: JsonRecord }) {
   const shockedResult = record(shock.shocked_result);
   const comparison = compareDecisionPresentations(base, shockedResult);
+  const objectiveReason = records(shockedResult.explanation).find(
+    (factor) => textValue(factor.factor_id, "") === "OBJECTIVE_ADVANTAGE",
+  );
   const rows = [
     ["Expected cost", money(comparison.base.expectedCost), money(comparison.shocked.expectedCost), signedMoney(comparison.expectedCostDelta)],
     ["CVaR95", money(comparison.base.cvar95), money(comparison.shocked.cvar95), signedMoney(comparison.cvar95Delta)],
@@ -438,10 +464,11 @@ function ShockComparison({ base, shock }: { base: JsonRecord; shock: JsonRecord 
         <strong>{comparison.base.recommendation} {percent(comparison.base.fixationFraction, 0)} <i>→</i> {comparison.shocked.recommendation} {percent(comparison.shocked.fixationFraction, 0)}</strong>
         <p>{comparison.decisionChanged ? "The selected action or fixation changed under this governed overlay." : "The recommendation remained optimal, but the risk and cost profile moved."}</p>
       </div>
-      <div className="comparison-table" role="table" aria-label="Base and shocked decision comparison">
-        <div className="comparison-row header" role="row"><span>Metric</span><span>Base</span><span>Shocked</span><span>Delta</span></div>
+      <div className="comparison-table" role="table" aria-label="Base and scenario decision comparison">
+        <div className="comparison-row header" role="row"><span>Metric</span><span>Base</span><span>Scenario</span><span>Delta</span></div>
         {rows.map(([label, before, after, delta]) => <div className="comparison-row" role="row" key={label}><span>{label}</span><b>{before}</b><b>{after}</b><em>{delta}</em></div>)}
       </div>
+      {objectiveReason ? <div className="quantitative-reason"><span>Quantitative reason for transition</span><p>{textValue(objectiveReason.message)}</p></div> : null}
       <div className="changed-inputs"><span>Changed inputs</span>{Array.isArray(shock.changed_variables) ? shock.changed_variables.map((item) => <code key={String(item)}>{String(item)}</code>) : null}</div>
     </>
   );
@@ -461,13 +488,14 @@ export function ScenarioWarRoom() {
       {(data) => {
         const presets = record(data.shockPresets.shocks);
         const activePreset = selectedShock ? record(presets[selectedShock]) : {};
+        const activeChanges = record(activePreset.changes);
         return (
           <div className="page war-page">
             <PageHeading code="03 / SCENARIO WAR ROOM" title="Stress the charter decision" description="Apply one explicit assumption overlay. The backend reruns the same optimizer with the original random seed." />
             <PrototypeBanner compact />
             <div className="war-layout">
               <aside className="shock-console panel">
-                <div className="panel-heading"><div><span className="eyebrow">Shock library v1</span><h2>Select a disruption</h2></div><span className="source-badge synthetic">ASSUMPTION</span></div>
+                <div className="panel-heading"><div><span className="eyebrow">Shock library v1</span><h2>Select a scenario</h2></div><span className="source-badge synthetic">ASSUMPTION</span></div>
                 <div className="shock-buttons">
                   {Object.keys(presets).map((shockType) => <button key={shockType} className={selectedShock === shockType ? "shock-button active" : "shock-button"} onClick={() => runShock(shockType)} disabled={shockStatus === "loading"}><span>{SHOCK_LABELS[shockType] ?? shockType}</span><small>{textValue(record(presets[shockType]).description)}</small></button>)}
                 </div>
@@ -476,11 +504,13 @@ export function ScenarioWarRoom() {
               </aside>
               <section className="shock-output panel" aria-live="polite">
                 <div className="panel-heading"><div><span className="eyebrow">Live recomputation</span><h2>{selectedShock ? SHOCK_LABELS[selectedShock] : "Base decision ready"}</h2></div><span className={`status-pill ${shockStatus}`}>{shockStatus.toUpperCase()}</span></div>
+                {selectedShock === "FREIGHT_DROP" ? <div className="opportunity-banner" role="note"><strong>HYPOTHETICAL STRESS/OPPORTUNITY SCENARIO</strong><span>SCENARIO_ASSUMPTION · NOT A FORECAST OR CURRENT MARKET CONDITION</span></div> : null}
                 {selectedShock ? <p className="shock-description">{textValue(activePreset.description)}</p> : null}
+                {selectedShock ? <div className="assumption-magnitudes"><span>Assumption overlay</span>{Object.entries(activeChanges).map(([key, value]) => <div key={key}><small>{ASSUMPTION_LABELS[key] ?? key}</small><b>{assumptionMagnitude(key, value)}</b></div>)}</div> : null}
                 {shockStatus === "loading" ? <div className="shock-loading"><span className="loader" /><b>Running {number(decisionPresentation(data.decision).scenarioCount, 0)} common-random-number scenarios…</b></div> : null}
                 {shockStatus === "error" ? <div className="inline-error" role="alert"><b>Shock unavailable</b><p>{shockError}</p><small>Base decision is unchanged. No fallback shock result is fabricated.</small></div> : null}
                 {shockResult && shockStatus === "ready" ? <ShockComparison base={data.decision} shock={shockResult} /> : null}
-                {shockStatus === "idle" ? <div className="war-empty"><span>06</span><h3>Governed scenarios armed</h3><p>Choose a disruption to compare base and shocked recommendation, economics, tail risk and service exposure.</p></div> : null}
+                {shockStatus === "idle" ? <div className="war-empty"><span>06</span><h3>Governed scenarios armed</h3><p>Choose a scenario to compare base and scenario recommendation, economics, tail risk and service exposure.</p></div> : null}
               </section>
             </div>
           </div>

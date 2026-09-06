@@ -97,6 +97,14 @@ test("all six governed shock presets are wired through the API proxy", async () 
     "PORT_CONGESTION",
     "SUPPLY_TIGHTNESS",
   ]);
+  assert.deepEqual(artifact.shocks.FREIGHT_DROP.changes, {
+    freight_rate_change_addition: -0.4,
+    vessel_availability_probability_addition: 0.1,
+  });
+  assert.match(
+    artifact.shocks.FREIGHT_DROP.description,
+    /HYPOTHETICAL STRESS\/OPPORTUNITY SCENARIO/,
+  );
   const proxy = await readFile("src/app/api/tideforge/shock/route.ts", "utf8");
   assert.match(proxy, /\/v1\/decisions\/charter\/shock/);
   assert.match(proxy, /base_request/);
@@ -109,6 +117,7 @@ test("research and synthetic boundaries are prominent in rendered surfaces", asy
   assert.match(viewSource, /SYNTHETIC ASSUMPTIONS/);
   assert.match(viewSource, /not an actual SAIL chartering recommendation/);
   assert.match(viewSource, /Verified realized savings/);
+  assert.match(viewSource, /SCENARIO_ASSUMPTION · NOT A FORECAST OR CURRENT MARKET CONDITION/);
 });
 
 test("baseline winner wording states the measured governance result", () => {

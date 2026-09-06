@@ -277,6 +277,23 @@ def test_named_shock_configuration_is_explicit_and_complete() -> None:
         "CYCLONE_DISRUPTION",
     }
     assert all(item.classification == "SCENARIO_ASSUMPTION" for item in presets.values())
+    opportunity = presets["FREIGHT_DROP"]
+    assert opportunity.changes.freight_rate_change_addition == -0.4
+    assert opportunity.changes.vessel_availability_probability_addition == 0.1
+    assert "HYPOTHETICAL STRESS/OPPORTUNITY SCENARIO" in opportunity.description
+    assert "not a forecast or current market condition" in opportunity.description
+
+    result = evaluate_shock(
+        CharterShockRequest(
+            base_request=load_tf_rc01_decision_request(),
+            shock=opportunity,
+        )
+    )
+    assert result.base_result.recommendation == DecisionRecommendation.FIX
+    assert result.base_result.fixation_fraction == 1.0
+    assert result.shocked_result.recommendation == DecisionRecommendation.PARTIAL_FIX
+    assert result.shocked_result.fixation_fraction == 0.8
+    assert result.decision_changed is True
 
 
 def test_shock_changes_only_declared_variable_and_fingerprint() -> None:

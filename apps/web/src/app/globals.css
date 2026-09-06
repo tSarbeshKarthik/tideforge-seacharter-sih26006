@@ -184,6 +184,14 @@ td em { padding: 3px 5px; background: var(--lime); color: #050505; font-size: 7p
 .reset-button { width: 100%; margin-top: 12px; min-height: 34px; border: 1px solid var(--line-strong); background: transparent; color: var(--muted); font: 9px/1 var(--mono); text-transform: uppercase; cursor: pointer; }
 .reset-button:disabled { opacity: .35; cursor: not-allowed; }
 .shock-description { margin: -4px 0 16px; color: var(--muted); font-size: 11px; }
+.opportunity-banner { display: grid; gap: 6px; margin: -4px 0 16px; padding: 12px; border: 1px solid rgba(255,184,77,.55); background: rgba(255,184,77,.08); }
+.opportunity-banner strong { color: var(--amber); font: 700 10px/1.25 var(--mono); letter-spacing: .06em; }
+.opportunity-banner span { color: #d4c29f; font: 8px/1.35 var(--mono); }
+.assumption-magnitudes { display: flex; flex-wrap: wrap; gap: 1px; margin: 0 0 16px; background: var(--line); }
+.assumption-magnitudes > span { flex-basis: 100%; padding: 7px 9px; background: #080908; color: var(--dim); font: 8px/1 var(--mono); text-transform: uppercase; }
+.assumption-magnitudes > div { min-width: 180px; flex: 1; display: grid; gap: 6px; padding: 10px; background: #090a09; }
+.assumption-magnitudes small { color: var(--muted); font: 8px/1 var(--mono); }
+.assumption-magnitudes b { color: var(--cyan); font: 700 14px/1 var(--mono); }
 .war-empty, .shock-loading { min-height: 390px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
 .war-empty > span { color: rgba(219,251,54,.12); font: 700 130px/.8 var(--mono); }
 .war-empty h3 { margin: -12px 0 7px; font-size: 20px; }
@@ -206,6 +214,9 @@ td em { padding: 3px 5px; background: var(--lime); color: #050505; font-size: 7p
 .comparison-row.header { color: var(--dim); background: #080908; text-transform: uppercase; }
 .comparison-row.header span { font-size: 8px; }
 .comparison-row em { color: var(--amber); font-style: normal; }
+.quantitative-reason { margin-top: 16px; padding: 13px; border-left: 2px solid var(--lime); background: var(--lime-soft); }
+.quantitative-reason span { color: var(--lime); font: 8px/1 var(--mono); text-transform: uppercase; }
+.quantitative-reason p { margin: 7px 0 0; color: #cfd7ce; font-size: 10px; line-height: 1.5; }
 .changed-inputs { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 16px; }
 .changed-inputs > span { margin-right: 5px; color: var(--dim); font: 8px/1 var(--mono); text-transform: uppercase; }
 .changed-inputs code { padding: 6px 8px; border: 1px solid var(--line); color: var(--cyan); font: 8px/1 var(--mono); }

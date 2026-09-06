@@ -16,8 +16,11 @@
       "changes": {"freight_rate_change_addition": 0.2}
     },
     "FREIGHT_DROP": {
-      "description": "Subtract 15 percentage points from independently supplied open freight movement.",
-      "changes": {"freight_rate_change_addition": -0.15}
+      "description": "HYPOTHETICAL STRESS/OPPORTUNITY SCENARIO: subtract 40 percentage points from independently supplied open freight movement and add 10 percentage points to open-vessel availability. SCENARIO_ASSUMPTION only; not a forecast or current market condition.",
+      "changes": {
+        "freight_rate_change_addition": -0.4,
+        "vessel_availability_probability_addition": 0.1
+      }
     },
     "SUPPLY_TIGHTNESS": {
       "description": "Reduce open vessel availability by 25 points and add two schedule-delay days.",

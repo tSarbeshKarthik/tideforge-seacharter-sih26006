@@ -37,10 +37,16 @@ To use a different API origin on the server, set
 2. **Charter Decision (40 seconds).** Open the ranked alternatives. Define CVaR95
    as mean cost in the worst 5% of simulated outcomes. Show the deterministic
    “Why this decision?” factors and the scenario fingerprint.
-3. **War Room (50 seconds).** Select **Cyclone disruption**. Wait for the live
-   backend result. If the recommendation remains unchanged, say: “The decision
-   was retained, but the risk/cost profile changed.” Show the changed-input chips
-   and cost/risk deltas. Reset to base case.
+3. **War Room (50 seconds).** Select **Freight opportunity transition** (the
+   existing `FREIGHT_DROP` family). State both displayed assumptions before the
+   live backend result: open-freight movement shifts down 40 percentage points
+   and open-vessel availability shifts up 10 percentage points, from 85% to 95%.
+   Point to **HYPOTHETICAL STRESS/OPPORTUNITY SCENARIO** and
+   **SCENARIO_ASSUMPTION**. The deterministic result changes from **FIX 100%** to
+   **PARTIAL_FIX 80%**. Its $2,767,263.18 objective is $9,705.34 below the
+   scenario's full-fix alternative and $4,434.97 below the 60%-fix runner-up.
+   Show the base/scenario cost and risk deltas, then reset to base case. Never
+   describe this overlay as a forecast or current market condition.
 4. **Intelligence + Evidence (40 seconds).** Show p10/p25/p50/p75/p90 in index
    points and the historical as-of replay. Emphasize **BASELINE WINNER**: ML was
    not promoted because persistence remained stronger on the untouched test.
@@ -48,6 +54,28 @@ To use a different API origin on the server, set
 5. **India Impact (25 seconds).** Discuss decision discipline: procurement
    continuity, foreign-exchange exposure, auditability and transparent risk.
    Call the displayed comparison “scenario-estimated,” never verified savings.
+
+## 90-SECOND EMERGENCY DEMO
+
+1. **Mission Control.** Point to the prototype boundary, 5,000 seeded scenarios,
+   feasibility gate and evidence-backed route trace.
+2. **Recommendation.** State the unchanged base result: **FIX 100%** under the
+   governed TF-RC01 assumptions; this is prototype decision support, not a SAIL
+   charter instruction.
+3. **War Room scenario.** Open War Room and select **Freight opportunity
+   transition**. Read the two assumption chips: open freight **−40 percentage
+   points** and vessel availability **+10 percentage points (85% → 95%)**.
+4. **Changed/retained decision.** Show the live **FIX 100% → PARTIAL_FIX 80%**
+   transition. Say that the algorithm, seed, objective policy and risk weights
+   were retained; only the labelled scenario variables changed.
+5. **India Impact.** Connect the result to disciplined timing, supply continuity,
+   foreign-exchange exposure and an auditable procurement rationale—not claimed
+   savings.
+6. **Closing statement.** “TideForge does not force drama. Under the base case it
+   fixes; under this explicit hypothetical opportunity it leaves 20% open because
+   that strategy wins the same transparent risk-adjusted objective.”
+7. **Run complete verification.** Before presenting, run `npm run verify`; never
+   improvise values if either service is unavailable.
 
 ## If something is unavailable
 
