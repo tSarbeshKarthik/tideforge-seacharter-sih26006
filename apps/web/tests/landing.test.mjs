@@ -11,25 +11,26 @@ const landing = await read("../src/components/landing/landing-page.tsx");
 const visual = await read("../src/components/landing/hero-visual.tsx");
 const scene = await read("../src/components/landing/hero-scene.ts");
 const css = await read("../src/components/landing/landing.module.css");
+const pause = await read("../src/components/landing/pause-control.tsx");
 
 test("home renders the TideForge landing experience without the operational data provider", async () => {
   assert.match(page, /return <LandingPage \/>/);
   const layout = await read("../src/app/layout.tsx");
   assert.doesNotMatch(layout, /DemoProvider|AppShell/);
   assert.match(landing, /alt="TideForge"/);
-  assert.match(landing, /SMART INDIA HACKATHON 2026/);
+  assert.match(landing, /Smart India Hackathon 2026/);
 });
 
 test("landing contains the requested headline and direct command-center CTAs", () => {
-  assert.match(landing, /See the freight market <span>before you charter\.<\/span>/);
-  assert.match(landing, /ML-powered Panamax freight intelligence, uncertainty simulation/);
-  assert.match(landing, /href="\/mission-control"[^>]+>ENTER COMMAND CENTER/);
-  assert.match(landing, /href="\/mission-control"[^>]+>OPEN TIDEFORGE/);
-  assert.match(landing, /href="#how-it-works"[^>]+>HOW TIDEFORGE WORKS/);
+  assert.match(landing, /Charter with<\/span><span>foresight,<\/span>/);
+  assert.match(landing, /not guesswork\./);
+  assert.match(landing, /Evaluate charter timing and exposure before you commit/);
+  assert.equal((landing.match(/href="\/mission-control"[^>]+>Enter Command Center/g) ?? []).length, 2);
+  assert.match(landing, /href="#how-it-works"[^>]+>How TideForge Works/);
 });
 
 test("landing contains only static product capabilities and the compact decision chain", () => {
-  for (const text of ["H10 forecast horizon", "5,000 scenarios", "FIX · WAIT · PARTIAL FIX", "PREDICT", "SIMULATE", "DECIDE", "CVaR95", "Cost of Waiting"]) {
+  for (const text of ["baseline fallback", "common freight, vessel, fuel and delay scenarios", "FIX / WAIT / PARTIAL FIX", "Predict", "Simulate", "Decide", "CVaR95", "Cost of Waiting"]) {
     assert.ok(landing.includes(text), text);
   }
   assert.match(landing, /id="how-it-works"/);
@@ -38,7 +39,7 @@ test("landing contains only static product capabilities and the compact decision
 
 test("no teammate branding, fake telemetry, current-market claim or private result appears", () => {
   assert.doesNotMatch(landing + visual, /SEA CHARTER|SeaCharter|LATEST OBSERVED|VESSEL TELEMETRY ACTIVE|BDI COMPLIANT|currentPI|1891|INTERNAL_ML_WINNER|Investing\.com|USAGE_RIGHTS|private.validation|guaranteed savings|accuracy percentage|live market feed/i);
-  assert.match(visual, /SYNTHETIC ILLUSTRATION · NOT A LIVE VESSEL OR FORECAST/);
+  assert.match(visual, /Synthetic maritime illustration/);
 });
 
 test("all operational pages retain their original view and shared provider", async () => {
@@ -53,29 +54,42 @@ test("all operational pages retain their original view and shared provider", asy
   assert.match(shell, /aria-current=\{active \? "page" : undefined\}/);
 });
 
-test("3D is deferred behind a local still and skipped initially for reduced motion", () => {
-  assert.match(visual, /import\("\.\/hero-scene"\)/);
-  assert.match(visual, /if \(cancelled \|\| started \|\| motion.matches \|\| document.hidden\) return/);
-  assert.match(visual, /src="\/tideforge\/panamax-still.svg"/);
-  assert.match(visual, /catch\(\(\) => \{ if \(!cancelled\) setReady\(false\)/);
-  assert.doesNotMatch(visual, /from "three"|from "\.\/hero-scene"/);
+test("cinematic hero renders a local responsive image without any WebGL dependency", () => {
+  assert.match(visual, /src="\/tideforge\/cinematic-panamax-v2.webp"/);
+  assert.match(visual, /sizes="100vw"/);
+  assert.match(visual, /priority/);
+  assert.doesNotMatch(visual, /hero-scene|from "three"|useEffect|useState|canvas|requestAnimationFrame/);
 });
 
-test("animation is bounded, pausable, visibility-aware and touch-scroll friendly", () => {
+test("cinematic scenery is pausable and respects reduced motion", () => {
   assert.match(scene, /Math.min\(window.devicePixelRatio \|\| 1, width < 480 \? 1.25 : 1.5\)/);
   assert.match(scene, /1000 \/ 30/);
   assert.match(scene, /!document.hidden && visible && !paused && !motion.matches/);
   assert.match(scene, /"pointermove", move, \{ passive: true \}/);
-  assert.match(css, /touch-action: pan-y/);
-  assert.match(visual, /aria-pressed=\{paused\}/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+  assert.match(css, /transition: none !important; animation: none !important/);
+  assert.match(css, /prefers-reduced-motion: no-preference/);
+  assert.match(css, /\.hero:has\(\.motionToggle:checked\).*--scenery-play: paused/);
+  assert.match(css, /animation-play-state: running, var\(--scenery-play, running\)/);
+  assert.match(pause, /type="checkbox" className=\{styles.motionToggle\} data-motion-toggle/);
+  for (const name of ["oceanDrift", "routeTravel", "cueFloat", "copyReveal"]) assert.ok(css.includes(`@keyframes ${name}`));
+  assert.doesNotMatch(css, /touch-action: none/);
+});
+
+test("hero uses full-viewport artwork with a readable overlay and no split image card", () => {
+  assert.match(css, /min-height: 100svh/);
+  assert.match(css, /\.visual \{ position: absolute; inset: 0/);
+  assert.match(css, /\.visual::after.*linear-gradient/);
+  assert.match(css, /\.vesselImage \{ object-fit: cover/);
+  assert.doesNotMatch(css, /\.hero \{[^}]*grid-template-columns/);
+  assert.match(visual, /Conceptual route/);
 });
 
 test("scene teardown releases GPU resources, observers, listeners and scheduled work", () => {
   for (const snippet of ["geometry.dispose()", "material.dispose()", "renderer.dispose()", "renderer.forceContextLoss()", "canvas.remove()", "cancelAnimationFrame(frame)", "observer.disconnect()", "intersection.disconnect()", 'removeEventListener("visibilitychange"', 'removeEventListener("pointermove"', 'removeEventListener("webglcontextlost"']) {
     assert.ok(scene.includes(snippet), snippet);
   }
-  assert.match(visual, /clearTimeout\(timer\)/);
-  assert.match(visual, /scene.current\?\.dispose\(\)/);
+  assert.doesNotMatch(visual, /addEventListener|setTimeout|IntersectionObserver/);
 });
 
 test("fallback, keyboard controls and responsive layouts keep messaging independent of WebGL", async () => {

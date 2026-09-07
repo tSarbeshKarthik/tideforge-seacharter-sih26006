@@ -1,62 +1,27 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import styles from "./landing.module.css";
 
-type SceneHandle = { dispose: () => void; setPaused: (value: boolean) => void };
-
+/** Synthetic editorial artwork. CSS scenery with optional pointer/scroll enhancement. */
 export function HeroVisual() {
-  const host = useRef<HTMLDivElement>(null);
-  const scene = useRef<SceneHandle | null>(null);
-  const [ready, setReady] = useState(false);
-  const [paused, setPaused] = useState(false);
-  useEffect(() => {
-    const element = host.current;
-    if (!element) return;
-    let cancelled = false;
-    let started = false;
-    let timer: ReturnType<typeof setTimeout>;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const load = () => {
-      // Reduced motion uses the bundled still without loading any Three.js code.
-      if (cancelled || started || motion.matches || document.hidden) return;
-      started = true;
-      timer = setTimeout(() => {
-        import("./hero-scene").then(({ mountHeroScene }) => {
-          if (cancelled || motion.matches) { started = false; return; }
-          scene.current = mountHeroScene(element, () => { if (!cancelled) setReady(false); });
-          setReady(true);
-        }).catch(() => { if (!cancelled) setReady(false); });
-      }, 150);
-    };
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) load();
-    }, { rootMargin: "100px" });
-    observer.observe(element);
-    motion.addEventListener("change", load);
-    document.addEventListener("visibilitychange", load);
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-      observer.disconnect();
-      motion.removeEventListener("change", load);
-      document.removeEventListener("visibilitychange", load);
-      scene.current?.dispose();
-      scene.current = null;
-    };
-  }, []);
-
   return (
-    <figure className={styles.visual} aria-label="Decorative synthetic Panamax vessel on a pale blue ocean">
-      {!ready && <Image className={styles.fallback} src="/tideforge/panamax-still.svg" alt="Synthetic illustration of a bulk carrier; not a live vessel or computed route" fill sizes="(max-width: 780px) 100vw, 50vw" priority />}
-      <div ref={host} className={styles.scene} aria-hidden="true" data-scene-ready={ready} />
-      <div className={styles.visualHeader}><span>PANAMAX / BULK CARRIER</span><span>ILLUSTRATIVE STUDY</span></div>
-      {ready && <button className={styles.motionControl} aria-pressed={paused} onClick={() => {
-        scene.current?.setPaused(!paused);
-        setPaused(!paused);
-      }}>{paused ? "Resume motion" : "Pause motion"}</button>}
-      <figcaption>SYNTHETIC ILLUSTRATION · NOT A LIVE VESSEL OR FORECAST</figcaption>
+    <figure className={styles.visual}>
+      <div className={styles.imageFrame}>
+        <Image src="/tideforge/cinematic-panamax-v2.webp"
+          alt="Synthetic illustration of a full-scale bulk carrier crossing a calm blue sea"
+          fill sizes="100vw"
+          className={styles.vesselImage} priority />
+      </div>
+      <div className={styles.atmosphere} aria-hidden="true" />
+        <svg className={styles.routeTrace} viewBox="0 0 1440 900" fill="none" aria-hidden="true">
+          <path d="M660 900C690 770 810 730 920 650S1020 410 1150 350S1350 320 1500 200" />
+          <path className={styles.routeGlow} pathLength="100" d="M660 900C690 770 810 730 920 650S1020 410 1150 350S1350 320 1500 200" />
+          <path className={styles.routePulse} pathLength="100" d="M660 900C690 770 810 730 920 650S1020 410 1150 350S1350 320 1500 200" />
+          <circle cx="1150" cy="350" r="5" /><circle cx="1150" cy="350" r="15" />
+        </svg>
+        <div className={styles.intelligenceCue}>
+          <div><span>Decision framework</span><p>Fix. Wait. Partial fix.</p><small>Compare the options. Understand the exposure.</small></div>
+        </div>
+      <figcaption>Synthetic maritime illustration · Conceptual route</figcaption>
     </figure>
   );
 }
