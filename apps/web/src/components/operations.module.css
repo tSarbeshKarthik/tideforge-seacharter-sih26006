@@ -1,0 +1,330 @@
+/* Operational shell only. The approved landing and global tokens are untouched. */
+.interface {
+  --operations-sans: var(--font-operations), "Segoe UI", Arial, sans-serif;
+  --operations-code: "SFMono-Regular", Consolas, monospace;
+  /* Legacy operational font shorthands now inherit the editorial face.
+     Actual identifiers explicitly opt back into the code face below. */
+  --mono: var(--operations-sans);
+  font-family: var(--operations-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.interface :global(:is(h1, h2, h3)) { font-weight: 650; text-wrap: balance; }
+.interface :global(:is(button, a, [tabindex]):focus-visible) { outline: 2px solid var(--accent-strong); outline-offset: 3px; }
+.interface :global(.page) { padding: 32px 32px 48px; }
+.interface :global(.page-heading) { grid-template-columns: minmax(0, 1.35fr) minmax(240px, .65fr); gap: 32px; margin-bottom: 26px; }
+.interface :global(.page-heading h1) { margin-top: 9px; font-size: clamp(30px, 2.65vw, 42px); line-height: 1.08; letter-spacing: -.025em; }
+.interface :global(.page-heading > p) { font-size: 15px; line-height: 1.5; }
+.interface :global(.eyebrow) { font-size: 13px; line-height: 1.35; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.interface :global(.page-heading .eyebrow) { color: var(--muted); }
+
+/* Familiar navigation, with a quieter selected edge and legible labels. */
+.interface :global(.brand) { min-height: 72px; }
+.interface :global(.brand > span) { font-family: var(--operations-code); letter-spacing: 0; }
+.interface :global(.sidebar nav) { padding-top: 25px; gap: 6px; }
+.interface :global(.nav-link) { min-height: 46px; gap: 10px; border-radius: 7px; font-weight: 550; }
+.interface :global(.nav-link > span:first-child) { font-size: 11px; font-weight: 450; }
+.interface :global(.nav-link .nav-label) { color: inherit; font: inherit; font-size: 15px; line-height: 1.2; }
+.interface :global(.nav-link.active) { border-color: transparent; box-shadow: inset 2px 0 var(--accent-strong); }
+.interface :global(.nav-link.active .nav-label) { font-weight: 650; }
+.interface :global(.sidebar-foot span) { font-size: 12px; text-transform: none; letter-spacing: 0; }
+.interface :global(.sidebar-foot b) { font-size: 13px; font-weight: 450; text-transform: none; letter-spacing: 0; }
+.interface :global(.topbar) { min-height: 60px; height: auto; gap: 12px; padding: 10px 32px; }
+.interface :global(.topbar-context) { font-size: 13px; text-transform: none; letter-spacing: 0; line-height: 1.4; }
+.interface :global(.topbar-context span:nth-child(2)) { font-family: var(--operations-code); font-size: 11px; }
+.interface :global(.pulse-dot) { width: 5px; height: 5px; }
+.interface :global(.connection-badge) { min-height: 28px; font-size: 11px; font-weight: 600; letter-spacing: 0; border-radius: 3px; }
+.interface :global(.evidence-button) { min-height: 36px; font-size: 13px; font-weight: 600; text-transform: none; letter-spacing: 0; border-radius: 7px; background: var(--surface); }
+
+/* Three levels: decision surfaces, open secondary sections, inline metadata. */
+.interface :global(.panel) { border-radius: 12px; box-shadow: none; }
+.interface :global(.panel-heading) { gap: 12px; margin-bottom: 20px; }
+.interface :global(.panel-heading h2) { font-size: 21px; line-height: 1.2; letter-spacing: -.015em; margin-top: 4px; }
+.interface :global(:is(.route-panel, .risk-panel, .strategy-panel, .forecast-panel, .shock-output)) { padding: 24px; }
+.interface :global(:is(.forecast-strip, .feasibility-panel, .economics-panel, .why-panel, .governance-panel, .baseline-panel, .source-panel, .shock-console)) { border: 0; border-top: 1px solid var(--line-strong); border-radius: 0; background: transparent; padding: 24px 0 0; }
+.interface :global(:is(.source-badge, .status-pill)) { border-radius: 3px; font-size: 10px; font-weight: 600; line-height: 1.35; letter-spacing: .015em; padding: 3px 6px; min-height: 23px; }
+.interface :global(.mono-note) { padding: 0; border: 0; font-size: 12px; text-transform: none; letter-spacing: 0; }
+.interface :global(.source-panel .mono-note) { font: 10px/1.5 var(--operations-code); }
+.interface :global(.prototype-banner) { grid-template-columns: 130px 1fr; border-block: 0; border-right: 0; border-left-width: 2px; padding: 10px 14px; margin-bottom: 20px; }
+.interface :global(.prototype-banner span) { font-size: 12px; font-weight: 650; letter-spacing: 0; text-transform: none; }
+.interface :global(.prototype-banner p) { font-size: 13px; line-height: 1.45; }
+.interface :global(.integrity-note) { font-size: 12px; line-height: 1.5; margin-top: 15px; }
+
+/* Recommendation first; the scenario count is supporting context, not telemetry. */
+.interface :global(.decision-hero) { grid-template-columns: minmax(240px, .95fr) minmax(0, 1.55fr) 114px; border-radius: 12px; min-height: 192px; margin-bottom: 24px; box-shadow: 0 2px 6px rgb(15 23 42 / 3%); }
+.interface :global(.decision-command) { padding: 24px 28px; background: transparent; overflow: visible; }
+.interface :global(.decision-command::after) { display: none; }
+.interface :global(.decision-command > span) { font-size: 13px; text-transform: none; letter-spacing: 0; }
+.interface :global(.decision-command h2) { font-size: clamp(40px, 4vw, 60px); line-height: .98; letter-spacing: -.035em; font-weight: 650; margin: 10px 0 12px; }
+.interface :global(.fixation-readout) { flex-wrap: wrap; gap: 3px 8px; }
+.interface :global(.fixation-readout strong) { font-size: 27px; font-weight: 650; line-height: 1; }
+.interface :global(.fixation-readout span) { font-size: 14px; text-transform: none; letter-spacing: 0; }
+.interface :global(.decision-spec) { padding: 26px; gap: 22px 24px; }
+.interface :global(:is(.decision-spec span, .route-stats span, .forecast-values span, .metric > span, .feasibility-lanes span, .replay-grid span, .impact-footer span)) { font-size: 12px; line-height: 1.35; letter-spacing: 0; text-transform: none; }
+.interface :global(.decision-spec b) { font-size: 14px; font-weight: 600; line-height: 1.4; overflow: visible; overflow-wrap: anywhere; }
+.interface :global(.decision-seal) { background: transparent; align-items: flex-start; padding: 18px 14px; border-radius: 0 12px 12px 0; }
+.interface :global(.decision-seal span) { font-size: 10px; font-weight: 600; letter-spacing: .02em; }
+.interface :global(.decision-seal b) { font-size: 20px; font-weight: 600; margin-top: 12px; }
+.interface :global(.decision-seal small) { font-size: 12px; line-height: 1.25; }
+.interface :global(.mission-grid) { gap: 24px; margin-bottom: 30px; }
+.interface :global(.mission-lower-grid) { gap: 32px; }
+.interface :global(.mission-economics) { margin-top: 30px; }
+.interface :global(.route-map) { height: 252px; border-radius: 6px; }
+.interface :global(.route-map text) { font-size: 11px; font-weight: 600; letter-spacing: .01em; }
+.interface :global(.route-map > text:nth-of-type(2)) { text-anchor: start; transform: translateX(11px); }
+.interface :global(.route-map .map-caption) { font-size: 8px; font-weight: 450; }
+.interface :global(.route-stats) { gap: 18px; background: transparent; margin-top: 18px; grid-template-columns: .65fr .85fr 1.4fr; }
+.interface :global(.route-stats div) { background: transparent; padding: 0; }
+.interface :global(.route-stats b) { font-size: 13px; font-weight: 600; white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+.interface :global(.route-stats div:last-child b) { font: 10px/1.5 var(--operations-code); }
+.interface :global(.metric-stack) { background: transparent; gap: 0; }
+.interface :global(.metric-stack .metric) { padding: 14px 0; border-top: 1px solid var(--line); }
+.interface :global(.metric-stack .metric:first-child) { border-top: 0; padding-top: 0; }
+.interface :global(.metric) { padding: 16px; gap: 7px; background: transparent; }
+.interface :global(.metric strong) { font-size: clamp(23px, 2vw, 29px); line-height: 1.08; font-weight: 650; letter-spacing: -.02em; overflow: visible; overflow-wrap: anywhere; }
+.interface :global(.metric-stack .metric:first-child strong) { font-size: 33px; }
+.interface :global(.metric small) { font-size: 12px; line-height: 1.4; }
+.interface :global(.text-link) { font-size: 14px; font-weight: 600; }
+.interface :global(.forecast-values) { gap: 0; background: transparent; }
+.interface :global(.forecast-values div) { padding: 12px 8px; background: transparent; border-right: 1px solid var(--line); }
+.interface :global(.forecast-values div:last-child) { border-right: 0; }
+.interface :global(.forecast-values .median) { background: var(--accent-soft); }
+.interface :global(.forecast-values b) { font-size: 19px; font-weight: 600; }
+.interface :global(.forecast-meta) { font-size: 12px; line-height: 1.5; letter-spacing: 0; text-transform: none; }
+.interface :global(.feasibility-lanes b) { font-size: 19px; font-weight: 600; }
+.interface :global(.feasibility-lanes small) { font-size: 13px; }
+.interface :global(.economics-grid) { gap: 0; background: transparent; }
+.interface :global(.economics-grid .metric) { border-left: 1px solid var(--line); }
+.interface :global(.economics-grid .metric:first-child) { border-left: 0; padding-left: 0; }
+.interface :global(.economics-grid .metric:last-child strong) { font-size: 22px; }
+
+/* Decision memorandum: open metrics, dense aligned table, then explanation/ledger. */
+.interface :global(.metric-grid-6) { gap: 0; background: transparent; border-inline: 0; margin: 24px 0 30px; }
+.interface :global(.metric-grid-6 .metric) { padding: 18px 14px; border-right: 1px solid var(--line); }
+.interface :global(.metric-grid-6 .metric:last-child) { border-right: 0; }
+.interface :global(.metric-grid-6 .metric strong) { font-size: 25px; }
+.interface :global(.strategy-panel) { margin-bottom: 32px; }
+.interface :global(.table-wrap) { scrollbar-color: var(--control-line) var(--surface-secondary); padding-bottom: 6px; }
+.interface :global(table) { font-size: 13px; }
+.interface :global(th) { padding: 11px 12px; font-size: 12px; line-height: 1.3; text-transform: none; letter-spacing: 0; font-weight: 550; }
+.interface :global(td) { padding: 15px 12px; font-size: 14px; line-height: 1.4; }
+.interface :global(td:first-child) { display: table-cell; min-width: 245px; }
+.interface :global(td:first-child b) { font: 10px/1.5 var(--operations-code); margin-inline: 10px; }
+.interface :global(td em) { display: inline-block; font-size: 9px; font-weight: 600; border-radius: 3px; padding: 2px 4px; background: transparent; color: var(--accent-strong); }
+.interface :global(.selected-row td) { font-weight: 600; }
+.interface :global(.selected-row td:first-child) { box-shadow: inset 2px 0 var(--accent-strong); }
+.interface :global(.two-column) { gap: 36px; }
+.interface :global(.explanation-list li) { padding: 16px 0; gap: 8px; }
+.interface :global(.explanation-list li > span) { font-size: 12px; }
+.interface :global(.explanation-list p) { font-size: 14px; line-height: 1.55; }
+.interface :global(.governance-panel h2) { font-size: 21px; margin: 4px 0 20px; }
+.interface :global(.governance-panel dl > div) { grid-template-columns: minmax(90px, .8fr) minmax(0, 1fr); padding: 12px 0; }
+.interface :global(.governance-panel dt) { font-size: 12px; text-transform: none; }
+.interface :global(.governance-panel dd) { font-size: 13px; }
+
+/* Scenario selection and comparison retain their existing calculation/state flow. */
+.interface :global(.war-layout) { gap: 30px; grid-template-columns: minmax(250px, .65fr) minmax(0, 1.35fr); align-items: start; }
+.interface :global(.shock-console) { padding-top: 0; border: 0; }
+.interface :global(.shock-buttons) { gap: 8px; }
+.interface :global(.shock-button) { padding: 14px; border-radius: 7px; gap: 5px; }
+.interface :global(.shock-button span) { font-size: 16px; font-weight: 600; line-height: 1.25; }
+.interface :global(.shock-button small) { font-size: 13px; line-height: 1.4; }
+.interface :global(.shock-button.active) { box-shadow: inset 3px 0 var(--accent-strong); }
+.interface :global(.reset-button) { min-height: 40px; border-radius: 7px; font-size: 13px; text-transform: none; font-weight: 600; }
+.interface :global(.shock-description) { font-size: 14px; line-height: 1.5; }
+.interface :global(.war-empty) { min-height: 390px; align-items: flex-start; text-align: left; padding: 20px; }
+.interface :global(.war-empty > span) { font-size: 25px; font-weight: 500; line-height: 1; color: var(--muted); }
+.interface :global(.war-empty h3) { font-size: 26px; margin: 18px 0 0; }
+.interface :global(.war-empty p) { font-size: 15px; }
+.interface :global(.shock-loading) { font-size: 14px; }
+.interface :global(.opportunity-banner) { border-radius: 6px; padding: 14px; }
+.interface :global(.opportunity-banner strong) { font-size: 12px; line-height: 1.4; letter-spacing: 0; }
+.interface :global(.opportunity-banner span) { font-size: 11px; line-height: 1.4; }
+.interface :global(.assumption-magnitudes) { background: transparent; gap: 10px 22px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.interface :global(.assumption-magnitudes > span) { padding: 0; font-size: 12px; text-transform: none; }
+.interface :global(.assumption-magnitudes > div) { min-width: 0; padding: 0; background: transparent; }
+.interface :global(.assumption-magnitudes small) { font-size: 12px; line-height: 1.3; }
+.interface :global(.assumption-magnitudes b) { font-size: 21px; font-weight: 600; }
+.interface :global(.decision-change) { border-radius: 8px; padding: 20px; }
+.interface :global(.decision-change > span) { font-size: 11px; font-weight: 600; letter-spacing: .02em; }
+.interface :global(.decision-change strong) { font-size: clamp(26px, 2.8vw, 40px); font-weight: 650; line-height: 1.15; letter-spacing: -.02em; }
+.interface :global(.decision-change p) { font-size: 13px; line-height: 1.5; }
+.interface :global(.comparison-table) { border-inline: 0; }
+.interface :global(.comparison-row) { grid-template-columns: 1.25fr repeat(3, 1fr); }
+.interface :global(.comparison-row > *) { border-left: 0; padding: 13px 8px; font-size: 14px; font-weight: 550; line-height: 1.4; min-width: 0; }
+.interface :global(.comparison-row.header) { text-transform: none; }
+.interface :global(.comparison-row.header span) { font-size: 12px; font-weight: 450; }
+.interface :global(.quantitative-reason) { padding: 16px; }
+.interface :global(.quantitative-reason span) { font-size: 13px; font-weight: 600; text-transform: none; }
+.interface :global(.quantitative-reason p) { font-size: 14px; line-height: 1.5; }
+.interface :global(.changed-inputs > span) { font-size: 12px; text-transform: none; }
+.interface :global(.changed-inputs code) { font: 10px/1.5 var(--operations-code); border: 0; padding: 0; }
+.interface :global(.inline-error p) { font-size: 14px; }
+
+/* Research narrative: distribution, governance, as-of replay, source records. */
+.interface :global(.intelligence-grid) { gap: 30px; grid-template-columns: minmax(0, 1.5fr) minmax(260px, .7fr); margin-bottom: 32px; }
+.interface :global(.forecast-headline) { background: transparent; gap: 24px; }
+.interface :global(.forecast-headline > div) { background: transparent; padding: 12px 0; }
+.interface :global(.forecast-headline span) { font-size: 12px; text-transform: none; }
+.interface :global(.forecast-headline b) { font-size: 29px; font-weight: 600; line-height: 1.1; }
+.interface :global(.forecast-headline small) { font-size: 12px; line-height: 1.4; }
+.interface :global(.quantile-chart) { margin: 22px 18px 0; height: 142px; }
+.interface :global(.quantile-marker b) { font-size: 14px; font-weight: 600; }
+.interface :global(.quantile-marker span) { font-size: 11px; }
+.interface :global(.quantile-marker.p50 b) { font-size: 17px; }
+.interface :global(.quantile-marker.p25 b), .interface :global(.quantile-marker.p75 b) { bottom: 25px; }
+.interface :global(.quantile-marker.p25 span), .interface :global(.quantile-marker.p75 span) { top: 71px; }
+.interface :global(.baseline-winner) { font-size: 29px; line-height: 1.08; font-weight: 600; letter-spacing: -.015em; margin: 12px 0 18px; color: var(--text); }
+.interface :global(.baseline-panel p) { font-size: 14px; line-height: 1.5; }
+.interface :global(.baseline-stats) { background: transparent; gap: 0; }
+.interface :global(.baseline-stats > div) { background: transparent; padding: 12px 0; border-top: 1px solid var(--line); }
+.interface :global(.baseline-stats span) { font-size: 13px; text-transform: none; }
+.interface :global(.baseline-stats b) { font-size: 16px; font-weight: 600; }
+.interface :global(.baseline-panel > small) { font-size: 12px; text-transform: none; line-height: 1.5; display: block; }
+.interface :global(.replay-panel) { margin-bottom: 32px; padding: 24px; }
+.interface :global(.replay-grid) { grid-template-columns: repeat(3, minmax(0, 1fr)); background: transparent; gap: 20px 26px; }
+.interface :global(.replay-grid > div) { padding: 0; background: transparent; }
+.interface :global(.replay-grid b) { font-size: 16px; font-weight: 600; overflow: visible; overflow-wrap: anywhere; }
+.interface :global([aria-label="Internal ML serving mode"]) { border-radius: 8px; border-left: 2px solid var(--accent-strong); }
+.interface :global([aria-label="Internal ML serving mode"] > p) { font-size: 14px; line-height: 1.5; }
+.interface :global(.source-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); background: transparent; gap: 0 32px; }
+.interface :global(.source-grid article) { background: transparent; padding: 20px 0; border-top: 1px solid var(--line); }
+.interface :global(.source-grid h3) { font-size: 17px; line-height: 1.3; margin: 10px 0 8px; }
+.interface :global(.source-grid p) { font-size: 14px; line-height: 1.5; min-height: 0; margin: 0 0 10px; }
+.interface :global(:is(.source-grid a, .evidence-item a)) { font-size: 13px; line-height: 1.5; }
+
+/* Executive impact: comparison leads, evidence limitation remains prominent. */
+.interface :global(.impact-hero) { grid-template-columns: minmax(0, 1fr) 290px; margin-bottom: 36px; }
+.interface :global(.impact-hero > div) { padding: 32px; }
+.interface :global(.impact-hero h2) { font-size: clamp(44px, 5vw, 66px); font-weight: 600; letter-spacing: -.03em; line-height: 1; margin: 14px 0; }
+.interface :global(.impact-hero > div > p) { font-size: 14px; line-height: 1.5; letter-spacing: 0; text-transform: none; overflow-wrap: anywhere; }
+.interface :global(.impact-hero > div > p b) { font: 11px/1.5 var(--operations-code); }
+.interface :global(.impact-verification) { border-radius: 0 12px 12px 0; background: var(--warning-soft); }
+.interface :global(.impact-verification span) { color: var(--amber); font-size: 12px; font-weight: 650; letter-spacing: .025em; line-height: 1.5; }
+.interface :global(.impact-verification strong) { font-size: 38px; line-height: 1; font-weight: 650; }
+.interface :global(.impact-verification small) { font-size: 13px; line-height: 1.4; }
+.interface :global(.impact-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; background: transparent; border: 0; margin-bottom: 36px; }
+.interface :global(.impact-grid article) { background: transparent; border-top: 1px solid var(--line-strong); padding: 20px 0 0; min-height: 0; }
+.interface :global(.impact-grid article > span) { font-size: 12px; }
+.interface :global(.impact-grid h2) { font-size: 23px; line-height: 1.2; margin: 12px 0 8px; }
+.interface :global(.impact-grid p) { font-size: 15px; line-height: 1.5; margin: 0 0 20px; }
+.interface :global(.impact-grid b) { font-size: 17px; line-height: 1.4; font-weight: 600; border: 0; padding-top: 0; }
+.interface :global(.impact-footer) { padding: 24px 0 0; border: 0; border-top: 1px solid var(--line-strong); }
+.interface :global(.impact-footer b) { font-size: 15px; font-weight: 550; }
+.interface :global(.primary-button) { border-radius: 7px; font-size: 14px; font-weight: 600; padding: 10px 18px; }
+
+/* Evidence remains a readable research register rather than a wall of pills. */
+.interface :global(.evidence-drawer) { padding: 28px; }
+.interface :global(.drawer-head h2) { font-size: 27px; line-height: 1.15; letter-spacing: -.02em; }
+.interface :global(.icon-button) { flex-shrink: 0; border-radius: 7px; min-width: 36px; min-height: 36px; }
+.interface :global(.evidence-summary) { gap: 0; background: transparent; border-block: 1px solid var(--line); }
+.interface :global(.evidence-summary span) { padding: 14px 8px; font-size: 12px; line-height: 1.5; text-transform: none; }
+.interface :global(.evidence-summary b) { font-size: 19px; display: block; }
+.interface :global(.drawer-list) { gap: 0; }
+.interface :global(.evidence-item) { border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 20px 0; }
+.interface :global(.evidence-item-head) { gap: 8px; font-size: 10px; }
+.interface :global(.evidence-item h3) { font-size: 17px; line-height: 1.3; }
+.interface :global(.evidence-item p) { font-size: 14px; line-height: 1.5; }
+.interface :global(.evidence-item small) { font-size: 12px; line-height: 1.5; }
+.interface :global(.state-screen p) { font-size: 15px; }
+.interface :global(:is(.machine-id, .fingerprint)) { font-family: var(--operations-code); font-size: 10px; line-height: 1.5; }
+
+@media (max-width: 1280px) {
+  .interface :global(.page) { padding-inline: 24px; }
+  .interface :global(.decision-hero) { grid-template-columns: minmax(210px, .85fr) minmax(0, 1.5fr); }
+  .interface :global(.decision-seal) { grid-column: 1 / -1; flex-direction: row; align-items: baseline; justify-content: flex-start; border: 0; border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; padding: 10px 26px; min-height: 0; gap: 8px; }
+  .interface :global(.decision-seal b) { margin: 0 0 0 12px; font-size: 15px; }
+  .interface :global(.metric-grid-6) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .interface :global(.metric-grid-6 .metric:nth-child(3)) { border-right: 0; }
+  .interface :global(.metric-grid-6 .metric:nth-child(n + 4)) { border-top: 1px solid var(--line); }
+  .interface :global(.mission-lower-grid) { grid-template-columns: 1fr; }
+  .interface :global(.intelligence-grid) { grid-template-columns: minmax(0, 1.3fr) minmax(230px, .7fr); gap: 24px; }
+  .interface :global(.comparison-row > *) { padding-inline: 5px; font-size: 13px; }
+}
+
+@media (min-width: 781px) and (max-width: 1120px) {
+  .interface :global(.nav-link) { flex-direction: column; gap: 5px; min-height: 64px; padding: 7px 2px; text-align: center; }
+  .interface :global(.nav-link .nav-label) { font-size: 11px; line-height: 1.1; }
+  .interface :global(.brand img) { width: 58px; }
+}
+
+@media (max-width: 1024px) {
+  .interface :global(.page-heading) { grid-template-columns: 1fr; gap: 12px; }
+  .interface :global(.page-heading > p) { max-width: 650px; }
+  .interface :global(.war-layout) { grid-template-columns: 250px minmax(0, 1fr); gap: 20px; }
+  .interface :global(.shock-output) { padding: 20px; }
+  .interface :global(.two-column) { grid-template-columns: 1fr; gap: 26px; }
+}
+
+@media (max-width: 780px) {
+  .interface { padding-bottom: 82px; }
+  .interface :global(.page) { padding: 26px 20px 38px; }
+  .interface :global(.sidebar) { height: 78px; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .interface :global(.sidebar nav) { padding: 6px; gap: 2px; }
+  .interface :global(.nav-link) { min-height: 60px; padding: 5px 1px; gap: 5px; flex-direction: column; text-align: center; }
+  .interface :global(.nav-link .nav-label) { font-size: 12px; line-height: 1.1; max-width: 90px; }
+  .interface :global(.nav-link.active) { box-shadow: inset 0 2px var(--accent-strong); }
+  .interface :global(.topbar) { position: relative; flex-wrap: wrap; padding: 12px 20px; gap: 10px; }
+  .interface :global(.topbar-context) { flex-basis: 100%; gap: 8px; font-size: 12px; }
+  .interface :global(.topbar-context span:nth-child(3)) { display: inline; }
+  .interface :global(.topbar-context span + span) { padding-left: 8px; }
+  .interface :global(.topbar-actions) { flex: 1; justify-content: space-between; gap: 8px; }
+  .interface :global(.connection-badge) { display: inline-flex; font-size: 10px; white-space: normal; line-height: 1.3; max-width: 65%; padding: 5px 8px; }
+  .interface :global(.page-heading h1) { font-size: 34px; }
+  .interface :global(.prototype-banner) { grid-template-columns: 1fr; gap: 5px; }
+  .interface :global(.decision-hero) { grid-template-columns: 1fr; }
+  .interface :global(.decision-command) { padding: 22px; }
+  .interface :global(.decision-command h2) { font-size: 50px; }
+  .interface :global(.decision-spec) { padding: 22px; gap: 18px; }
+  .interface :global(.decision-seal) { padding-inline: 22px; }
+  .interface :global(:is(.mission-grid, .mission-lower-grid, .war-layout, .intelligence-grid, .impact-hero)) { grid-template-columns: 1fr; }
+  .interface :global(.mission-grid) { gap: 24px; }
+  .interface :global(.route-stats) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .interface :global(.route-stats div:last-child) { grid-column: 1 / -1; }
+  .interface :global(.metric-grid-6) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .interface :global(.metric-grid-6 .metric:nth-child(n)) { border-right: 0; border-top: 1px solid var(--line); }
+  .interface :global(.metric-grid-6 .metric:nth-child(-n + 2)) { border-top: 0; }
+  .interface :global(.metric-grid-6 .metric:nth-child(odd)) { border-right: 1px solid var(--line); }
+  .interface :global(.forecast-values) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .interface :global(.forecast-values div:nth-child(3)) { border-right: 0; }
+  .interface :global(.economics-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 0; }
+  .interface :global(.economics-grid .metric:nth-child(odd)) { border-left: 0; padding-left: 0; }
+  .interface :global(.war-empty) { min-height: 280px; padding: 10px; }
+  .interface :global(.comparison-row > *) { font-size: 14px; }
+  .interface :global(.replay-grid) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .interface :global(.impact-verification) { border-radius: 0 0 12px 12px; }
+  .interface :global(.impact-hero > div) { padding: 24px; }
+  .interface :global(.impact-grid) { gap: 26px; }
+  .interface :global(.impact-footer) { align-items: flex-start; }
+  .interface :global(.impact-footer .primary-button) { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  .interface :global(.page) { padding-inline: 16px; }
+  .interface :global(.page-heading h1) { font-size: 31px; }
+  .interface :global(.topbar) { padding-inline: 16px; }
+  .interface :global(.nav-link .nav-label) { font-size: 10px; max-width: 59px; }
+  .interface :global(:is(.route-panel, .risk-panel, .strategy-panel, .forecast-panel, .shock-output, .replay-panel)) { padding: 18px; }
+  .interface :global(.decision-spec) { grid-template-columns: 1fr; gap: 15px; }
+  .interface :global(.decision-spec div) { gap: 3px; }
+  .interface :global(.route-map) { height: 186px; }
+  .interface :global(.route-map text) { font-size: 24px; }
+  .interface :global(.route-map .map-caption) { font-size: 18px; }
+  .interface :global(.feasibility-lanes) { grid-template-columns: 1fr; gap: 18px; }
+  .interface :global(.lane-arrow) { display: none; }
+  .interface :global(.economics-grid) { grid-template-columns: 1fr; gap: 0; }
+  .interface :global(.economics-grid .metric) { padding: 16px 0; border-left: 0; border-top: 1px solid var(--line); }
+  .interface :global(.forecast-headline) { gap: 14px; }
+  .interface :global(.forecast-headline b) { font-size: 24px; }
+  .interface :global(.quantile-chart) { margin-inline: 12px; }
+  .interface :global(.quantile-marker b) { font-size: 12px; }
+  .interface :global(.quantile-marker.p50 b) { font-size: 15px; }
+  .interface :global(.comparison-row) { grid-template-columns: 1.1fr repeat(3, 1fr); }
+  .interface :global(.comparison-row > *) { font-size: 11px; padding: 12px 3px; }
+  .interface :global(.comparison-row.header span) { font-size: 11px; }
+  .interface :global(.decision-change) { padding: 16px; }
+  .interface :global(.source-grid), .interface :global(.impact-grid) { grid-template-columns: 1fr; }
+  .interface :global(.evidence-drawer) { padding: 22px 18px; }
+}

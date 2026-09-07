@@ -2,12 +2,23 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import localFont from "next/font/local";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 import { useDemo } from "@/components/demo-provider";
 import { presentationMode } from "@/lib/demo-model.mjs";
 import { record, records, textValue } from "@/lib/demo-ui";
+import styles from "./operations.module.css";
+
+const operationsSans = localFont({
+  src: "./landing/fonts/SourceSans3VF-Upright.woff2",
+  variable: "--font-operations",
+  weight: "200 900",
+  style: "normal",
+  display: "swap",
+  preload: true,
+});
 
 const NAVIGATION = [
   { href: "/mission-control", label: "Mission Control", code: "01" },
@@ -86,7 +97,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const mode = presentationMode(data?.dataMode ?? "REFERENCE_ARTIFACT_FALLBACK");
 
   return (
-    <div className="app-frame">
+    <div className={`app-frame ${styles.interface} ${operationsSans.variable}`}>
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <aside className="sidebar">
         <Link className="brand" href="/" aria-label="TideForge home">
@@ -110,7 +121,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 key={item.href}
                 aria-current={active ? "page" : undefined}
               >
-                <span>{item.code}</span>{item.label}
+                <span>{item.code}</span><span className="nav-label">{item.label}</span>
               </Link>
             );
           })}
@@ -132,7 +143,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <span className={`connection-badge ${mode.tone}`}>
               {status === "loading" ? "Connecting…" : mode.label}
             </span>
-            <button className="evidence-button" onClick={() => setDrawerOpen(true)}>
+            <button className="evidence-button" aria-expanded={drawerOpen} onClick={() => setDrawerOpen(true)}>
               Evidence <span>{data ? records(data.referenceCase.classified_inputs).length : "—"}</span>
             </button>
           </div>

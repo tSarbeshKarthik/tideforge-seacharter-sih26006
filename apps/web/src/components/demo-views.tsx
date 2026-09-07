@@ -120,7 +120,7 @@ function DecisionHero({ data }: { data: DemoEnvelope }) {
   return (
     <section className="decision-hero" aria-label="Recommended charter action">
       <div className="decision-command">
-        <span>Quantitative recommendation</span>
+        <span>Recommendation</span>
         <h2>{view.recommendation ?? "NO DECISION"}</h2>
         <div className="fixation-readout">
           <strong>{percent(view.fixationFraction, 0)}</strong>
@@ -131,7 +131,7 @@ function DecisionHero({ data }: { data: DemoEnvelope }) {
         <div><span>Contract</span><b>{view.contractStructure ?? textValue(inputCandidate.contract_structure)}</b></div>
         <div><span>Vessel class</span><b>{textValue(vessel.size_class)}</b></div>
         <div><span>Destination</span><b>{destination} · {berth}</b></div>
-        <div><span>Strategy ID</span><b>{view.strategyId ?? "Unavailable"}</b></div>
+        <div><span>Strategy ID</span><b className="machine-id">{view.strategyId ?? "Unavailable"}</b></div>
       </div>
       <div className="decision-seal">
         <span>{view.status}</span>
@@ -301,7 +301,7 @@ export function MissionControl() {
         const view = decisionPresentation(data.decision);
         return (
           <div className="page mission-page">
-            <PageHeading code="01 / MISSION CONTROL" title="Charter decision command center" description="One governed reference mission. Every number is computed, sourced, or explicitly unknown." />
+            <PageHeading code="01 / Mission Control" title="Charter decision command center" description="One governed reference mission. Every number is computed, sourced, or explicitly unknown." />
             <PrototypeBanner />
             <DecisionHero data={data} />
             <div className="mission-grid">
@@ -340,9 +340,9 @@ function StrategyTable({ decision }: { decision: JsonRecord }) {
     return <p className="integrity-note">Full strategy detail requires the live decision API; the fallback contains only the verified result summary.</p>;
   }
   return (
-    <div className="table-wrap">
-      <table>
-        <thead><tr><th>Rank / strategy</th><th>Fix</th><th>Contract</th><th>Expected cost</th><th>CVaR95</th><th>Shortfall</th><th>Objective</th></tr></thead>
+    <div className="table-wrap" role="region" aria-label="Ranked strategies — scroll horizontally for all columns" tabIndex={0}>
+      <table aria-label="Ranked charter strategies">
+        <thead><tr><th scope="col">Rank / strategy</th><th scope="col">Fix</th><th scope="col">Contract</th><th scope="col">Expected cost</th><th scope="col">CVaR95</th><th scope="col">Shortfall</th><th scope="col">Objective</th></tr></thead>
         <tbody>
           {strategies.slice(0, 8).map((strategy, index) => {
             const score = record(strategy.score);
@@ -373,7 +373,7 @@ export function CharterDecision() {
         const explanation = records(data.decision.explanation);
         return (
           <div className="page">
-            <PageHeading code="02 / CHARTER DECISION" title="The decision, with its evidence attached" description="Bounded enumeration ranks every feasible FIX, WAIT and PARTIAL FIX strategy on the same simulated futures." />
+            <PageHeading code="02 / Charter Decision" title="The decision, with its evidence attached" description="Bounded enumeration ranks every feasible FIX, WAIT and PARTIAL FIX strategy on the same simulated futures." />
             <PrototypeBanner compact />
             <DecisionHero data={data} />
             <div className="decision-metrics metric-grid-6">
@@ -400,7 +400,7 @@ export function CharterDecision() {
                 <dl>
                   <div><dt>Seed</dt><dd>{number(view.randomSeed, 0)}</dd></div>
                   <div><dt>Scenarios</dt><dd>{number(view.scenarioCount, 0)}</dd></div>
-                  <div><dt>Optimizer</dt><dd>{textValue(data.decision.optimizer_version)}</dd></div>
+                  <div><dt>Optimizer</dt><dd className="machine-id">{textValue(data.decision.optimizer_version)}</dd></div>
                   <div><dt>Fingerprint</dt><dd className="fingerprint">{view.fingerprint ?? "Unavailable"}</dd></div>
                   <div><dt>Operationally executable</dt><dd>{view.operationallyExecutable ? "TRUE" : "FALSE"}</dd></div>
                 </dl>
@@ -466,8 +466,8 @@ function ShockComparison({ base, shock }: { base: JsonRecord; shock: JsonRecord 
         <p>{comparison.decisionChanged ? "The selected action or fixation changed under this governed overlay." : "The recommendation remained optimal, but the risk and cost profile moved."}</p>
       </div>
       <div className="comparison-table" role="table" aria-label="Base and scenario decision comparison">
-        <div className="comparison-row header" role="row"><span>Metric</span><span>Base</span><span>Scenario</span><span>Delta</span></div>
-        {rows.map(([label, before, after, delta]) => <div className="comparison-row" role="row" key={label}><span>{label}</span><b>{before}</b><b>{after}</b><em>{delta}</em></div>)}
+        <div className="comparison-row header" role="row"><span role="columnheader">Metric</span><span role="columnheader">Base</span><span role="columnheader">Scenario</span><span role="columnheader">Delta</span></div>
+        {rows.map(([label, before, after, delta]) => <div className="comparison-row" role="row" key={label}><span role="rowheader">{label}</span><b role="cell">{before}</b><b role="cell">{after}</b><em role="cell">{delta}</em></div>)}
       </div>
       {objectiveReason ? <div className="quantitative-reason"><span>Quantitative reason for transition</span><p>{textValue(objectiveReason.message)}</p></div> : null}
       <div className="changed-inputs"><span>Changed inputs</span>{Array.isArray(shock.changed_variables) ? shock.changed_variables.map((item) => <code key={String(item)}>{String(item)}</code>) : null}</div>
@@ -492,13 +492,13 @@ export function ScenarioWarRoom() {
         const activeChanges = record(activePreset.changes);
         return (
           <div className="page war-page">
-            <PageHeading code="03 / SCENARIO WAR ROOM" title="Stress the charter decision" description="Apply one explicit assumption overlay. The backend reruns the same optimizer with the original random seed." />
+            <PageHeading code="03 / Scenario War Room" title="Stress the charter decision" description="Apply one explicit assumption overlay. The backend reruns the same optimizer with the original random seed." />
             <PrototypeBanner compact />
             <div className="war-layout">
               <aside className="shock-console panel">
                 <div className="panel-heading"><div><span className="eyebrow">Shock library v1</span><h2>Select a scenario</h2></div><span className="source-badge synthetic">ASSUMPTION</span></div>
                 <div className="shock-buttons">
-                  {Object.keys(presets).map((shockType) => <button key={shockType} className={selectedShock === shockType ? "shock-button active" : "shock-button"} onClick={() => runShock(shockType)} disabled={shockStatus === "loading"}><span>{SHOCK_LABELS[shockType] ?? shockType}</span><small>{textValue(record(presets[shockType]).description)}</small></button>)}
+                  {Object.keys(presets).map((shockType) => <button key={shockType} className={selectedShock === shockType ? "shock-button active" : "shock-button"} aria-pressed={selectedShock === shockType} onClick={() => runShock(shockType)} disabled={shockStatus === "loading"}><span>{SHOCK_LABELS[shockType] ?? shockType}</span><small>{textValue(record(presets[shockType]).description)}</small></button>)}
                 </div>
                 <button className="reset-button" onClick={resetShock} disabled={!selectedShock}>Reset to base case</button>
                 <p className="integrity-note">No preset claims current port, weather, fuel, vessel, or freight conditions.</p>
@@ -554,7 +554,7 @@ export function IntelligenceEvidence() {
         const sources = records(data.referenceCase.classified_inputs).filter((item) => item.classification === "AUTHORITATIVE_OBSERVED");
         return (
           <div className="page intelligence-page">
-            <PageHeading code="04 / INTELLIGENCE + EVIDENCE" title="A signal with a governed boundary" description="Historical market-index research informs regime context only. It does not become a route freight quote." />
+            <PageHeading code="04 / Intelligence + Evidence" title="A signal with a governed boundary" description="Historical market-index research informs regime context only. It does not become a route freight quote." />
             <InternalMlPanel decision={data.decision} />
             <div className="intelligence-grid">
               <section className="panel forecast-panel">
@@ -563,7 +563,7 @@ export function IntelligenceEvidence() {
                 <p className="integrity-note">{INDEX_UNIT_GUARD}</p>
               </section>
               <section className="panel baseline-panel">
-                <span className="eyebrow">Model governance</span><div className="baseline-winner">BASELINE<br />WINNER</div>
+                <span className="eyebrow">Model governance</span><div className="baseline-winner">BASELINE WINNER</div>
                 <p>{BASELINE_GOVERNANCE_COPY}</p>
                 <div className="baseline-stats"><div><span>ML MAE</span><b>{number(metrics.mae, 1)}</b></div><div><span>Persistence MAE</span><b>{number(persistence.mae, 1)}</b></div><div><span>Final test</span><b>{number(metrics.observations, 0)} obs.</b></div></div>
                 <small>No “accuracy percentage” is claimed for continuous freight-index regression.</small>
@@ -599,7 +599,7 @@ export function IndiaImpact() {
         const decision = decisionPresentation(data.decision);
         return (
           <div className="page impact-page">
-            <PageHeading code="05 / INDIA IMPACT" title="Decision discipline for steel supply resilience" description="TideForge turns uncertainty into a reproducible procurement posture while preserving every evidence limitation." />
+            <PageHeading code="05 / India Impact" title="Decision discipline for steel supply resilience" description="TideForge turns uncertainty into a reproducible procurement posture while preserving every evidence limitation." />
             <PrototypeBanner />
             <section className="impact-hero panel">
               <div><span className="eyebrow">Scenario-estimated comparison</span><h2>{money(impact.expected_cost_difference_usd)}</h2><p>expected economic-cost difference versus <b>{textValue(impact.comparison_strategy_id)}</b></p></div>
