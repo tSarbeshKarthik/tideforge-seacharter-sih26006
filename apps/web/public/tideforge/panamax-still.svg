@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 500" role="img" aria-labelledby="title desc">
+  <title id="title">Synthetic Panamax illustration</title>
+  <desc id="desc">A stylized steel bulk carrier on a pale blue ocean. Decorative only, not a real vessel, live position, or computed route.</desc>
+  <rect width="700" height="500" fill="#eef7ff"/>
+  <path d="M0 210Q170 175 350 220T700 215V500H0Z" fill="#d5ecf8"/>
+  <g fill="none" stroke="#b9d8f2"><path d="M0 310Q170 275 350 320T700 315"/><path d="M0 365Q170 330 350 375T700 370"/><path d="M0 425Q170 390 350 435T700 430"/></g>
+  <path d="M70 390Q230 420 470 340T650 260" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-dasharray="7 7"/>
+  <g transform="translate(55 125)">
+    <path d="M30 155L395 115L567 154L513 207L77 230Z" fill="#8aa8c2"/>
+    <path d="M30 155L89 118L464 97L567 154L122 193Z" fill="#d7e6f5" stroke="#789bb8"/>
+    <path d="M122 193L567 154L513 207L77 230Z" fill="#668caa"/>
+    <g fill="#3675b5" stroke="#eef7ff" stroke-width="2"><path d="M171 142L218 138L258 158L209 164Z"/><path d="M225 137L272 133L313 153L263 159Z"/><path d="M279 132L326 128L367 148L317 154Z"/><path d="M333 127L380 123L421 143L371 149Z"/><path d="M387 122L434 118L475 138L425 144Z"/></g>
+    <path d="M77 91L133 85L175 110V151L117 162L77 139Z" fill="#ffffff" stroke="#9cb8ce"/>
+    <path d="M77 101L133 95L175 120V132L133 109L77 116Z" fill="#193650"/>
+    <path d="M88 73L130 68L158 85L116 92Z" fill="#eef7ff" stroke="#9cb8ce"/>
+    <path d="M116 91V53M98 58H137" fill="none" stroke="#193650" stroke-width="3"/>
+    <path d="M45 146L91 110L466 90L553 142" fill="none" stroke="#ffffff" stroke-width="3"/>
+  </g>
+</svg>

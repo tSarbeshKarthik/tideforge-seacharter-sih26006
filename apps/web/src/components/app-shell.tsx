@@ -10,7 +10,7 @@ import { presentationMode } from "@/lib/demo-model.mjs";
 import { record, records, textValue } from "@/lib/demo-ui";
 
 const NAVIGATION = [
-  { href: "/", label: "Mission Control", code: "01" },
+  { href: "/mission-control", label: "Mission Control", code: "01" },
   { href: "/decision", label: "Charter Decision", code: "02" },
   { href: "/war-room", label: "War Room", code: "03" },
   { href: "/intelligence", label: "Intelligence", code: "04" },
@@ -89,7 +89,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="app-frame">
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <aside className="sidebar">
-        <Link className="brand" href="/" aria-label="TideForge Mission Control">
+        <Link className="brand" href="/" aria-label="TideForge home">
           {/* The official LandFree-derived TideForge wordmark remains the visual anchor. */}
           <Image
             src="/landfree/images/tideforge-wordmark.svg"

@@ -19,7 +19,11 @@ npm run py:dev
 npm run dev
 ```
 
-Open `http://localhost:3000`. The header should show **API connected**. If the API
+Open `http://localhost:3000` and select **ENTER COMMAND CENTER**. Mission Control
+is directly available at `http://localhost:3000/mission-control`; its header
+should show **API connected**. The landing vessel/ocean is a synthetic illustration,
+not telemetry or a forecast, and has a static fallback if WebGL is unavailable.
+If the API
 is not reachable, Mission Control can display the checked-in TF-RC01 reference
 artifacts with **Reference artifact fallback** or **API partial**. Forecast and
 historical-replay values remain unavailable rather than being synthesized. Shock
