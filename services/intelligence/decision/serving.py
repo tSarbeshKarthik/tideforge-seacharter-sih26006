@@ -14,6 +14,8 @@ from forecasting.internal_serving import (
     baseline_selection,
     internal_ml_enabled,
     select_forecast_signal,
+    select_v8_fallback,
+    v8_fallback,
 )
 
 
@@ -32,7 +34,17 @@ def prepare_serving_request(
     cap = mapping.maximum_absolute_adjustment_fraction
     adjustment = max(-cap, min(cap, mapped))
     if request.scenario.freight_rate_change_fraction.low + adjustment <= -1:
-        return request, baseline_selection("INTERNAL_REGIME_INCOMPATIBLE_WITH_SCENARIO")
+        reason = "INTERNAL_REGIME_INCOMPATIBLE_WITH_SCENARIO"
+        if selection.metadata.requested_model != "v8":
+            return request, baseline_selection(reason)
+        # Preserve the governed admissibility test for both optional models.
+        selection = select_v8_fallback(request.as_of, reason)
+        if selection.signal is None:
+            return request, selection
+        mapped = selection.signal.bounded_index_change_fraction * mapping.sensitivity
+        adjustment = max(-cap, min(cap, mapped))
+        if request.scenario.freight_rate_change_fraction.low + adjustment <= -1:
+            return request, v8_fallback(baseline_selection(reason), reason)
     prepared = CharterDecisionRequest.model_validate(
         {**request.model_dump(), "market_regime_signal": selection.signal}
     )

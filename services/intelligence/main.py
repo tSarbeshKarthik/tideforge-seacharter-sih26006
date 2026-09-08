@@ -211,7 +211,10 @@ async def charter_historical_replay(
 @_freight_router.get("/serving-signal", response_model=ServingSelection)
 async def freight_serving_signal() -> ServingSelection:
     """Explicit internal selection; official H14 /forecast contract is unchanged."""
-    return select_forecast_signal(datetime.now(UTC))
+    try:
+        return select_forecast_signal(datetime.now(UTC))
+    except ValueError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
 @_voyage_router.post(

@@ -5,3 +5,4 @@ data/reference/freight/panamax_pi_h10_v64_frozen.json text eol=lf
 data/reference/freight/panamax_fresh_quarantine.json text eol=lf
 data/reference/freight/panamax_v64_archived_window.json text eol=lf
 data/reference/freight/internal_model_registry.json text eol=lf
+data/reference/freight/internal_v8_point_registry.json text eol=lf

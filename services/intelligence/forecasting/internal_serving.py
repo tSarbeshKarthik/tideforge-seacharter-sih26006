@@ -22,6 +22,7 @@ from domain.internal_ml import (
     ServingSelection,
     bounded_h10_change,
 )
+from forecasting.internal_v8_serving import select_v8_signal
 from forecasting.panamax_v64 import (
     CANDIDATE_ID,
     CUTOFF,
@@ -47,9 +48,20 @@ INTERNAL_WARNINGS = (
 )
 
 
+def selected_internal_model() -> str:
+    """The explicit selector wins; legacy true is honored only when it is unset."""
+    selected = os.environ.get("TIDEFORGE_INTERNAL_ML_MODEL")
+    if selected is not None:
+        if selected not in {"off", "v64", "v8"}:
+            raise ValueError("TIDEFORGE_INTERNAL_ML_MODEL must be exactly off, v64 or v8.")
+        return selected
+    return "v64" if (
+        os.environ.get("TIDEFORGE_INTERNAL_ML_V64", "false").strip().lower() == "true"
+    ) else "off"
+
+
 def internal_ml_enabled() -> bool:
-    """Only explicit true enables the server path; missing/unknown values stay off."""
-    return os.environ.get("TIDEFORGE_INTERNAL_ML_V64", "false").strip().lower() == "true"
+    return selected_internal_model() != "off"
 
 
 def baseline_selection(reason: str | None = None) -> ServingSelection:
@@ -159,7 +171,7 @@ def load_archived_window() -> BdiDataset:
     return data
 
 
-def select_forecast_signal(as_of: datetime) -> ServingSelection:
+def _select_v64_signal(as_of: datetime) -> ServingSelection:
     """A failed ML attempt leaves the caller's original baseline request intact."""
     if not internal_ml_enabled():
         return baseline_selection()
@@ -197,3 +209,39 @@ def select_forecast_signal(as_of: datetime) -> ServingSelection:
         # Deliberately broad only around optional ML loading/inference. Never swallow
         # errors from the baseline decision engine or alter its feasibility/policy.
         return baseline_selection(f"INTERNAL_MODEL_UNAVAILABLE:{type(exc).__name__}")
+
+
+def v8_fallback(selection: ServingSelection, reason: str) -> ServingSelection:
+    status = (
+        "V8_INTERNAL_FALLBACK_TO_V64" if selection.signal is not None
+        else "V8_INTERNAL_FALLBACK_TO_BASELINE"
+    )
+    metadata = ForecastServingMetadata.model_validate({
+        **selection.metadata.model_dump(), "requested_model": "v8",
+        "serving_status": status, "fallback_status": status, "fallback_reason": reason,
+        "warnings": (status, "v8 PI point model was not served.", *selection.metadata.warnings),
+    })
+    signal = None if selection.signal is None else InternalMarketRegimeSignal.model_validate({
+        **selection.signal.model_dump(), "serving": metadata,
+    })
+    return ServingSelection(metadata=metadata, signal=signal)
+
+
+def select_forecast_signal(as_of: datetime) -> ServingSelection:
+    selected = selected_internal_model()  # Invalid configuration must not silently fall back.
+    if selected == "off":
+        return baseline_selection()
+    if selected == "v64":
+        return _select_v64_signal(as_of)
+    try:
+        return select_v8_signal(as_of)
+    except Exception as exc:
+        # Only optional v8 inference is guarded; never catch decision-engine failures.
+        return select_v8_fallback(as_of, f"V8_MODEL_UNAVAILABLE:{type(exc).__name__}")
+
+
+def select_v8_fallback(as_of: datetime, reason: str) -> ServingSelection:
+    fallback = _select_v64_signal(as_of)
+    if fallback.metadata.fallback_reason:
+        reason += f";{fallback.metadata.fallback_reason}"
+    return v8_fallback(fallback, reason)
