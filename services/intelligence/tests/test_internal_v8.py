@@ -529,7 +529,7 @@ def test_shock_preserves_v8_point_provenance(installed):
         ),
         (
             "apps/web/src/components/landing/landing-page.tsx",
-            "a16a4f226e6fb4f4fb4fdf53988cfb4abce14741e2ab79a9bcb7193b9378f87d",
+            "c319071a04578ffc3bbf3ebe06f82d2eec17ce8fe7a2a0c526e65060972e0b6f",
         ),
         (
             "apps/web/src/components/landing/landing.module.css",
@@ -537,7 +537,7 @@ def test_shock_preserves_v8_point_provenance(installed):
         ),
         (
             "apps/web/src/components/demo-views.tsx",
-            "fd44491bfe471658773ee6a5c68ac861b8078259a980e556323cf3be51986622",
+            "2738d77dbc1859c4b2843dd3916ab72f9526c984e7e99b08d27551ee5d482e91",
         ),
         (
             "apps/web/src/components/operations.module.css",
@@ -545,10 +545,42 @@ def test_shock_preserves_v8_point_provenance(installed):
         ),
         (
             "apps/web/src/components/app-shell.tsx",
-            "3dca01b84fc515d7fc8f2deb18271787dd9398f762fcda358504cbf66b8237d0",
+            "a78507b7705b4d3cee23361e281aca9af2675be7fc987dbc6cb491f6f4907a93",
         ),
     ],
 )
 def test_frozen_baseline_v64_risk_engine_and_visual_surfaces_unchanged(path, expected):
+    # Presentation pins reflect the explicitly approved forecast-first copy/navigation pass.
+    # Frozen model, economics, CSS and decision-policy identities have not changed.
+    normalized = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
+    assert hashlib.sha256(normalized).hexdigest() == expected
+
+
+@pytest.mark.parametrize(
+    "path,expected",
+    [
+        (
+            "services/intelligence/forecasting/panamax_v8.py",
+            "fead9cc5c5b4a608106f7eb72388ae8f749175097c8631b6431867d2dbe2ef75",
+        ),
+        (
+            "data/reference/freight/internal_v8_point_registry.json",
+            "605a7dbfa1823e3543cd5a84dadb08d02118292a639e0cebd7b08729ccc1978f",
+        ),
+        (
+            "data/reference/scenarios/tf-rc01-base-v1-result.json",
+            "3c01c3ac7797376448008957b23f7f4ed0cac2a550a5587e8768dde068ad7215",
+        ),
+        (
+            "data/reference/scenarios/tf-rc01-decision-v1-input.json",
+            "3351672ac4f941cada0800f13ed5f3bdd153810f7c8343449a8463551f080cab",
+        ),
+        (
+            "data/reference/scenarios/tf-rc01-decision-v1-result-summary.json",
+            "f379537182232ab85ea27f7d921ef5ff861efe9a8b778d5ea298a454a3d7fd0d",
+        ),
+    ],
+)
+def test_forecast_first_alignment_cannot_change_model_economics_or_impact(path, expected):
     normalized = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(normalized).hexdigest() == expected

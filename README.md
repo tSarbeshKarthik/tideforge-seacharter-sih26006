@@ -3,13 +3,15 @@
 > **Smart India Hackathon 2026 — Problem SIH26006**
 > Ministry of Steel, Government of India
 
-**TideForge** is an uncertainty-aware freight procurement and vessel-chartering decision intelligence platform for Indian steel producers importing bulk commodities from overseas origins to the East Coast of India.
+**TideForge** puts freight forecasting first and charter optimization second for overseas bulk cargo movement to India's East Coast. Its current research prototype forecasts Panamax market movement; production route-specific USD/MT forecasting awaits rights-cleared historical fixture-rate targets. Charter strategy and procurement support are downstream applications, not substitutes for the forecasting problem.
 
 ---
 
-## Status: Decision Intelligence
+## Status: Freight Forecasting + Downstream Charter Intelligence
 
-The quantitative charter engine now performs reproducible common-random-number
+Start at `/freight-forecast` to inspect the current market quantity, horizon,
+uncertainty and production target-data boundary. The quantitative charter engine
+performs reproducible common-random-number
 scenario evaluation and bounded FIX/WAIT/PARTIAL_FIX strategy search. Historical
 Panamax forecasts remain research-only market-regime signals, never route rates.
 
@@ -161,4 +163,4 @@ Private repository. Competition submission under SIH2026 rules. All rights reser
 
 ---
 
-*TideForge — Making bulk freight procurement smarter for Indian steel.*
+*TideForge — Freight forecasting first. Charter optimization second.*

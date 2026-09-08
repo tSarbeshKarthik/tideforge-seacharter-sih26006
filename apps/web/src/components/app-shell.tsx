@@ -21,11 +21,12 @@ const operationsSans = localFont({
 });
 
 const NAVIGATION = [
-  { href: "/mission-control", label: "Mission Control", code: "01" },
-  { href: "/decision", label: "Charter Decision", code: "02" },
-  { href: "/war-room", label: "War Room", code: "03" },
-  { href: "/intelligence", label: "Intelligence", code: "04" },
-  { href: "/impact", label: "India Impact", code: "05" },
+  { href: "/freight-forecast", label: "Freight Forecast", code: "01" },
+  { href: "/mission-control", label: "Mission Control", code: "02" },
+  { href: "/decision", label: "Charter Decision", code: "03" },
+  { href: "/war-room", label: "War Room", code: "04" },
+  { href: "/intelligence", label: "Intelligence", code: "05" },
+  { href: "/impact", label: "India Impact", code: "06" },
 ];
 
 function EvidenceDrawer({ close }: { close: () => void }) {
@@ -128,7 +129,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
         <div className="sidebar-foot">
           <span>Ministry of Steel</span>
-          <b>Decision intelligence prototype</b>
+          <b>Freight forecasting prototype</b>
         </div>
       </aside>
 

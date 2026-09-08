@@ -16,15 +16,15 @@ const editorialSans = localFont({
 });
 
 const capabilities = [
-  { name: "Predict", title: "Read the freight signal.", description: "Put Panamax market signals in context with governed forecasting and an explicit baseline fallback.", detail: "Freight-market intelligence", icon: "signal" },
-  { name: "Simulate", title: "Explore what could change.", description: "Compare exposure across common freight, vessel, fuel and delay scenarios before committing capacity.", detail: "Uncertainty made explicit", icon: "scenarios" },
-  { name: "Decide", title: "See the trade-offs clearly.", description: "Evaluate FIX / WAIT / PARTIAL FIX using expected cost, CVaR95 and Cost of Waiting.", detail: "Evidence-led charter planning", icon: "decision" },
+  { name: "FORECAST", title: "Estimate freight-market direction and route-rate exposure", description: "Start with governed Panamax market forecasting and an explicit baseline fallback. Route-rate forecasting awaits historical fixture targets.", detail: "Freight forecasting first", icon: "signal" },
+  { name: "SIMULATE", title: "Stress-test freight, fuel, vessel and delay uncertainty", description: "Compare exposure across common freight, vessel, fuel and delay scenarios. Keep hypothetical conditions separate from forecasts.", detail: "Uncertainty made explicit", icon: "scenarios" },
+  { name: "OPTIMIZE", title: "Compare FIX / WAIT / PARTIAL FIX charter strategies", description: "Apply the freight outlook to charter timing using expected cost, CVaR95 and Cost of Waiting.", detail: "Charter optimization second", icon: "decision" },
 ] as const;
 
 const workflow = [
-  ["01", "Frame the procurement decision", "Start with the cargo, voyage and timing constraints. Keep supplied facts separate from scenario assumptions."],
-  ["02", "Compare the same possible futures", "Evaluate charter strategies against common scenarios, with cost and downside risk visible side by side."],
-  ["03", "Review the decision and its evidence", "Inspect the recommendation, exposure and structured explanation in the command center."],
+  ["01", "Start with the freight forecast", "Identify the market signal, horizon and evidence. A route-specific USD/MT forecast requires historical fixture-rate targets."],
+  ["02", "Explore freight uncertainty", "Keep forecast uncertainty distinct from hypothetical freight, fuel, vessel and delay scenarios."],
+  ["03", "Optimize the charter strategy", "Compare FIX / WAIT / PARTIAL FIX on common futures, then review downstream procurement impact."],
 ] as const;
 
 function CapabilityIcon({ type }: { type: "signal" | "scenarios" | "decision" }) {
@@ -45,20 +45,20 @@ export function LandingPage() {
         <nav aria-label="Landing navigation" className={styles.navigation}>
           <a href="#capabilities">The platform</a><a href="#how-it-works">How it works</a>
         </nav>
-        <Link href="/mission-control" prefetch={false} className={styles.headerLink}>Open command center</Link>
+        <Link href="/freight-forecast" prefetch={false} className={styles.headerLink}>Open command center</Link>
       </header>
       <main id="landing-main" tabIndex={-1} className={styles.main}>
         <section className={styles.hero} aria-labelledby="hero-heading" data-hero>
           <HeroVisual />
           <div className={styles.copy}>
-            <p className={styles.eyebrow}><span aria-hidden="true" /> Maritime decision intelligence</p>
-            <h1 id="hero-heading"><span className={styles.headlineFirst}>Charter with</span><span>foresight,</span><span className={styles.headlineLast}>not guesswork.</span></h1>
-            <p className={styles.description}>Evaluate charter timing and exposure before you commit. TideForge brings freight signals, scenario simulation and governed decision support together for bulk-import planning.</p>
+            <p className={styles.eyebrow}><span aria-hidden="true" /> Maritime freight intelligence</p>
+            <h1 id="hero-heading"><span className={styles.headlineFirst}>Forecast freight</span><span>before you</span><span className={styles.headlineLast}>charter.</span></h1>
+            <p className={styles.description}>TideForge combines governed freight forecasting, uncertainty simulation and charter optimization for overseas bulk cargo movement to India&apos;s East Coast.</p>
             <div className={styles.actions}>
-              <Link href="/mission-control" prefetch={false} className={styles.primary}>Enter Command Center</Link>
+              <Link href="/freight-forecast" prefetch={false} className={styles.primary}>Enter Command Center</Link>
               <a href="#how-it-works" className={styles.secondary}>How TideForge Works</a>
             </div>
-            <div className={styles.heroFootnote}><p>Built for the decisions behind<br /><strong>India&apos;s bulk-import supply chain.</strong></p></div>
+            <div className={styles.heroFootnote}><p>Freight forecasting first.<br /><strong>Charter optimization second.</strong></p></div>
           </div>
           <PauseControl />
         </section>
@@ -72,20 +72,20 @@ export function LandingPage() {
         <section id="how-it-works" className={styles.workflow} aria-labelledby="workflow-heading">
           <div className={styles.workflowHeading}>
             <p className={styles.eyebrow}>How TideForge works</p>
-            <h2 id="workflow-heading">One decision.<br />Every assumption <span>in view.</span></h2>
-            <p>Forecasting informs the picture. Simulation explores the uncertainty. The decision engine makes the trade-offs explicit.</p>
+            <h2 id="workflow-heading">Forecast first.<br />Every assumption <span>in view.</span></h2>
+            <p>Freight forecasting frames the outlook. Simulation explores uncertainty. Charter optimization turns that outlook into a decision.</p>
           </div>
           <ol className={styles.steps}>
             {workflow.map(([number, title, description]) => <li key={number}><span>{number}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}
           </ol>
         </section>
         <section className={styles.closing} aria-labelledby="closing-heading">
-          <div><p className={styles.eyebrow}>From signals to commitment</p><h2 id="closing-heading">Make your next charter<br />a considered decision.</h2></div>
-          <div className={styles.closingAction}><Link href="/mission-control" prefetch={false} className={styles.primary}>Enter Command Center</Link><p>Explore the TideForge decision workspace.</p></div>
+          <div><p className={styles.eyebrow}>From freight outlook to commitment</p><h2 id="closing-heading">Start with the forecast.<br />Then consider the charter.</h2></div>
+          <div className={styles.closingAction}><Link href="/freight-forecast" prefetch={false} className={styles.primary}>Enter Command Center</Link><p>Explore the TideForge freight forecasting workspace.</p></div>
         </section>
         </div>
       </main>
-      <footer className={styles.footer}><span>TideForge <span className={styles.footerDivider}>/</span> Maritime decision intelligence</span><span>Smart India Hackathon 2026</span></footer>
+      <footer className={styles.footer}><span>TideForge <span className={styles.footerDivider}>/</span> Maritime freight intelligence</span><span>Smart India Hackathon 2026</span></footer>
     </div>
   );
 }

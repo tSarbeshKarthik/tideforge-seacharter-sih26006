@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "TideForge — Charter Decision War Room",
+  title: "TideForge — Freight Forecasting & Charter Optimization",
   description:
     "Smart India Hackathon 2026 · SIH26006 · Ministry of Steel. " +
-    "Intelligent freight forecasting and vessel chartering decision support for Indian steel procurement.",
+    "Freight forecasting first. Charter optimization second. Governed maritime intelligence for overseas bulk cargo movement to India's East Coast.",
   keywords: [
     "freight forecasting",
     "vessel chartering",

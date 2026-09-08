@@ -2,6 +2,54 @@
 
 These statements are safe to use only with their stated evidence boundary.
 
+## Freight forecasting first. Charter optimization second.
+
+Freight-rate forecasting is the primary predictive problem. Our current open-data
+prototype forecasts Panamax market movement because we do not have a licensed
+route-specific fixture-rate target. In deployment, historical fixture rates become
+the supervised USD/MT target, while Panamax index, bunker price, vessel availability,
+distance, timing and port conditions become model features. The charter optimizer
+is the downstream consumer of that forecast.
+
+Forecasting creates value when it changes the chartering decision; the optimizer
+is therefore downstream application, not a replacement for freight forecasting.
+That is the value proposition, not a claim that a forecast has changed TF-RC01:
+the base remains FIX 100%, and its market mapping sensitivity/cap remain zero.
+
+## SIH26006 implementation mapping
+
+| Problem-statement requirement | TideForge implementation |
+| --- | --- |
+| Freight forecasting | Panamax forecasting layer + proposed route-rate forecast architecture; USD/MT target history not supplied. |
+| Vessel chartering | Downstream FIX / WAIT / PARTIAL FIX optimizer. |
+| Bulk cargo | TF-RC01 synthetic coking-coal case, 75,000 MT voyage basis. |
+| Overseas sourcing | Queensland / Hay Point / DBCT reference context. |
+| East Coast India | Paradip / Visakhapatnam prototype reference and feasibility coverage; TF-RC01 targets Paradip. |
+| Optimization | Monte Carlo + CVaR95 + Cost of Waiting; assumptions remain explicit. |
+| Explainability | Provenance + Decision Ledger + reproducibility fingerprints. |
+
+Current model modes form the **freight-market forecasting layer**:
+
+- `BASELINE_WINNER`: official governed H14 index-point research contract, unchanged.
+- v6.4: frozen-before-evaluation Panamax H10 market model, internal-only; unchanged artifact and fallback role.
+- v8: extended-history Panamax H10 point model, internal-only, rights unresolved;
+  archived through March 2025, `RETROSPECTIVE_LOCKBOX_NOT_PRISTINE`. No v8 intervals
+  or reproduced probabilistic calibration are served.
+
+H10 is a log-return signal over published observations, not a calendar-day USD/MT
+forecast. The new `/freight-forecast` surface displays the actual served mode;
+missing signals stay unavailable. It never relabels H14 index quantiles as v8
+uncertainty. Direct PI → USD/MT conversion: prohibited.
+
+Production pathway (proposed, not live): historical SAIL / enterprise charter
+fixtures + licensed market data + bunker data + port / vessel / AIS inputs →
+point-in-time features → supervised route-specific USD/MT model with validated
+uncertainty → scenario simulation → charter optimizer → procurement impact.
+Require documented rights, comparable fixture terms and chronological validation;
+do not imply enterprise fixtures, AIS or licensed feeds are currently installed.
+
+## Verified facts
+
 | Verified fact | Evidence / boundary |
 |---|---|
 | TideForge is built for SIH2026 problem statement SIH26006 sponsored by the Ministry of Steel. | Repository `AGENTS.md`; project identity, not an operational data claim. |

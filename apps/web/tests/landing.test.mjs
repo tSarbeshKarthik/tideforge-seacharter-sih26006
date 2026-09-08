@@ -22,15 +22,15 @@ test("home renders the TideForge landing experience without the operational data
 });
 
 test("landing contains the requested headline and direct command-center CTAs", () => {
-  assert.match(landing, /Charter with<\/span><span>foresight,<\/span>/);
-  assert.match(landing, /not guesswork\./);
-  assert.match(landing, /Evaluate charter timing and exposure before you commit/);
-  assert.equal((landing.match(/href="\/mission-control"[^>]+>Enter Command Center/g) ?? []).length, 2);
+  assert.match(landing, /Forecast freight<\/span><span>before you<\/span>/);
+  assert.match(landing, />charter\.<\/span>/);
+  assert.match(landing, /TideForge combines governed freight forecasting, uncertainty simulation and charter optimization/);
+  assert.equal((landing.match(/href="\/freight-forecast"[^>]+>Enter Command Center/g) ?? []).length, 2);
   assert.match(landing, /href="#how-it-works"[^>]+>How TideForge Works/);
 });
 
 test("landing contains only static product capabilities and the compact decision chain", () => {
-  for (const text of ["baseline fallback", "common freight, vessel, fuel and delay scenarios", "FIX / WAIT / PARTIAL FIX", "Predict", "Simulate", "Decide", "CVaR95", "Cost of Waiting"]) {
+  for (const text of ["baseline fallback", "common freight, vessel, fuel and delay scenarios", "FIX / WAIT / PARTIAL FIX", "FORECAST", "SIMULATE", "OPTIMIZE", "CVaR95", "Cost of Waiting"]) {
     assert.ok(landing.includes(text), text);
   }
   assert.match(landing, /id="how-it-works"/);
@@ -50,7 +50,8 @@ test("all operational pages retain their original view and shared provider", asy
   const layout = await read("../src/app/(operations)/layout.tsx");
   assert.match(layout, /<DemoProvider><AppShell>\{children\}<\/AppShell><\/DemoProvider>/);
   const shell = await read("../src/components/app-shell.tsx");
-  assert.match(shell, /href: "\/mission-control", label: "Mission Control", code: "01"/);
+  assert.match(shell, /href: "\/freight-forecast", label: "Freight Forecast", code: "01"/);
+  assert.match(shell, /href: "\/mission-control", label: "Mission Control", code: "02"/);
   assert.match(shell, /aria-current=\{active \? "page" : undefined\}/);
 });
 

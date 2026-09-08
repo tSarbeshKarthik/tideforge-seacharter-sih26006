@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import { useDemo } from "@/components/demo-provider";
 import { InternalMlPanel } from "@/components/internal-ml-panel.mjs";
+import { FreightForecastContent, MarketRateDistinction } from "@/components/freight-forecast-content.mjs";
 import {
   BASELINE_GOVERNANCE_COPY,
   INDEX_UNIT_GUARD,
@@ -35,7 +36,7 @@ function PageState({ children }: { children: (data: DemoEnvelope) => React.React
       <section className="state-screen" aria-live="polite">
         <span className="loader" aria-hidden="true" />
         <h1>{loadingPresentation("loading")}</h1>
-        <p>Recomputing the reference decision and assembling governed evidence.</p>
+        <p>Loading freight-market evidence and the downstream reference charter decision.</p>
       </section>
     );
   }
@@ -280,7 +281,7 @@ function EconomicsPanel({ referenceCase }: { referenceCase: JsonRecord }) {
   return (
     <section className="panel economics-panel">
       <div className="panel-heading">
-        <div><span className="eyebrow">Voyage economics</span><h2>Transparent cost build-up</h2></div>
+        <div><span className="eyebrow">Voyage economics</span><h2>IMPLIED VOYAGE ECONOMIC COST</h2></div>
         <span className="source-badge synthetic">SYNTHETIC ASSUMPTIONS</span>
       </div>
       <div className="economics-grid">
@@ -289,8 +290,23 @@ function EconomicsPanel({ referenceCase }: { referenceCase: JsonRecord }) {
         <Metric label="Voyage duration" value={`${number(timeline.total_voyage_days, 1)} days`} detail="Explicit timeline" />
         <Metric label="Market freight rate" value={textValue(economics.market_freight_rate, "Unknown / not supplied")} detail="No quote inferred" />
       </div>
-      <p className="integrity-note">Calculated implied voyage economic cost is not a quoted or forecast market freight rate.</p>
+      <p className="integrity-note">Calculated implied voyage economic cost is not a quoted or forecast market freight rate. IMPLIED VOYAGE ECONOMIC COST is not FORECAST FREIGHT RATE.</p>
     </section>
+  );
+}
+
+export function FreightForecast() {
+  return (
+    <PageState>
+      {(data) => (
+        <div className="page intelligence-page">
+          <PageHeading code="01 / Freight Forecast" title="Freight forecasting first. Charter optimization second." description="Understand the forecast quantity, horizon and uncertainty before considering a charter strategy." />
+          <PrototypeBanner />
+          <FreightForecastContent data={data} />
+          <Link className="primary-button" href="/mission-control">Continue to Mission Control →</Link>
+        </div>
+      )}
+    </PageState>
   );
 }
 
@@ -301,8 +317,14 @@ export function MissionControl() {
         const view = decisionPresentation(data.decision);
         return (
           <div className="page mission-page">
-            <PageHeading code="01 / Mission Control" title="Charter decision command center" description="One governed reference mission. Every number is computed, sourced, or explicitly unknown." />
+            <PageHeading code="02 / Mission Control" title="From freight outlook to charter action" description="Freight outlook → Physical feasibility → Voyage economics → Risk simulation → Charter recommendation." />
             <PrototypeBanner />
+            <section className="panel replay-panel" aria-label="Freight outlook before charter recommendation">
+              <span className="eyebrow">Start with the predictive problem</span>
+              <h2>Freight outlook</h2>
+              <p>Review the selected market signal and its uncertainty before the physical and economic constraints. Route-specific USD/MT forecasting awaits historical fixture-rate targets.</p>
+              <Link className="text-link" href="/freight-forecast">Review Freight Forecast →</Link>
+            </section>
             <DecisionHero data={data} />
             <div className="mission-grid">
               <RouteMap referenceCase={data.referenceCase} />
@@ -373,7 +395,7 @@ export function CharterDecision() {
         const explanation = records(data.decision.explanation);
         return (
           <div className="page">
-            <PageHeading code="02 / Charter Decision" title="The decision, with its evidence attached" description="Bounded enumeration ranks every feasible FIX, WAIT and PARTIAL FIX strategy on the same simulated futures." />
+            <PageHeading code="03 / Charter Decision" title="The freight outlook, applied to charter strategy" description="The charter optimizer consumes the governed freight outlook rather than replacing the forecasting problem." />
             <PrototypeBanner compact />
             <DecisionHero data={data} />
             <div className="decision-metrics metric-grid-6">
@@ -492,7 +514,7 @@ export function ScenarioWarRoom() {
         const activeChanges = record(activePreset.changes);
         return (
           <div className="page war-page">
-            <PageHeading code="03 / Scenario War Room" title="Stress the charter decision" description="Apply one explicit assumption overlay. The backend reruns the same optimizer with the original random seed." />
+            <PageHeading code="04 / Scenario War Room" title="Stress the freight outlook and charter decision" description="Stress-testing the freight forecast and charter decision under alternative market and operational conditions. Hypothetical shocks are assumptions, not forecasts." />
             <PrototypeBanner compact />
             <div className="war-layout">
               <aside className="shock-console panel">
@@ -554,7 +576,8 @@ export function IntelligenceEvidence() {
         const sources = records(data.referenceCase.classified_inputs).filter((item) => item.classification === "AUTHORITATIVE_OBSERVED");
         return (
           <div className="page intelligence-page">
-            <PageHeading code="04 / Intelligence + Evidence" title="A signal with a governed boundary" description="Historical market-index research informs regime context only. It does not become a route freight quote." />
+            <PageHeading code="05 / Intelligence + Evidence" title="Forecast evidence, with its governed boundary" description="Historical market-index research informs freight-market context. A commercial route-rate target requires historical fixture data." />
+            <MarketRateDistinction />
             <InternalMlPanel decision={data.decision} />
             <div className="intelligence-grid">
               <section className="panel forecast-panel">
@@ -599,7 +622,7 @@ export function IndiaImpact() {
         const decision = decisionPresentation(data.decision);
         return (
           <div className="page impact-page">
-            <PageHeading code="05 / India Impact" title="Decision discipline for steel supply resilience" description="TideForge turns uncertainty into a reproducible procurement posture while preserving every evidence limitation." />
+            <PageHeading code="06 / India Impact" title="Freight foresight for steel supply resilience" description="Better freight forecast → better charter timing → reduced freight exposure → stronger procurement continuity → steel supply-chain resilience. This is the intended value pathway, not a measured improvement claim." />
             <PrototypeBanner />
             <section className="impact-hero panel">
               <div><span className="eyebrow">Scenario-estimated comparison</span><h2>{money(impact.expected_cost_difference_usd)}</h2><p>expected economic-cost difference versus <b>{textValue(impact.comparison_strategy_id)}</b></p></div>
