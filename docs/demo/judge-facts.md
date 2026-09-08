@@ -64,9 +64,20 @@ do not imply enterprise fixtures, AIS or licensed feeds are currently installed.
 | The historical Panamax PI artifact is research-only, CC BY 4.0, and linked to DOI 10.17632/t76ckh2ygg.1. | Dataset/model registry and forecast API. It is not a licensed Baltic production feed or SAIL evidence. |
 | The freight model promotion result is BASELINE_WINNER. | Untouched chronological level holdout: persistence MAE 301.0 index points; ML MAE 357.9065 over 56 observations. This is not an “accuracy percentage.” |
 | Panamax PI forecasts remain index points and are not converted into DBCT→Paradip USD/MT. | Forecast contract and API output: `route_rate_conversion_permitted=false`. |
-| The shock library contains fuel surge, port congestion, freight surge/drop, supply tightness and cyclone disruption overlays. | `data/reference/decision/shock-presets-v1.json`; assumptions only, with no current-conditions claim. |
+| The shock library contains fuel surge, port congestion, freight surge/drop, supply tightness and Severe weather disruption overlays. | `data/reference/decision/shock-presets-v1.json`; assumptions only, with no current-conditions claim. |
 | Numerical India-impact values shown by the UI are scenario-estimated comparisons and `verified_realized_savings=false`. | Decision API `impact` object. They are not realized enterprise savings. |
 | The platform separates probabilistic forecasting from quantitative optimization. | Domain/API boundary: forecast distribution → optimizer → recommendation. |
+
+## Severe weather disruption — stress test, not prediction
+
+**Hypothetical stress scenario — not a weather forecast.** TideForge does not
+forecast weather or cyclones. Selecting this scenario manually applies a
+hypothetical operational shock to stress-test the existing charter recommendation
+under severe-weather-related delay, waiting and productivity assumptions.
+A future production system could ingest an authoritative external weather forecast
+as an input, but no such live feed exists in the current prototype. No IMD, AIS or
+weather integration is implied. The existing shock values and 5,000-scenario
+engine are unchanged.
 
 ## Claims judges may ask about that remain unknown
 

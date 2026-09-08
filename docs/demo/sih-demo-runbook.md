@@ -121,6 +121,16 @@ To use a different API origin on the server, set
 
 ## If something is unavailable
 
+When presenting or selecting **Severe weather disruption**, read the subtitle:
+**“Hypothetical stress scenario — not a weather forecast.”** TideForge does not
+forecast weather or cyclones. This selection manually applies a hypothetical
+operational shock to the existing charter recommendation using delay, waiting
+and productivity assumptions. It does not predict an event or its probability.
+A future production system could ingest an authoritative external weather forecast
+as an input; no such live feed or IMD/AIS/weather integration exists here.
+Keep the displayed assumption magnitudes and quantitative outputs unchanged.
+
+
 - Click **Retry connection** once after confirming the API is running.
 - A fallback banner is expected and safe when only the static reference artifact
   is available; do not describe it as a live recomputation.

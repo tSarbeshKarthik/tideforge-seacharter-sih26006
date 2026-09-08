@@ -66,3 +66,20 @@ test("research and impact limitations remain readable, explicit and unhidden", (
   assert.match(css, /\.impact-verification\) \{[^}]+background: var\(--warning-soft\)/);
   assert.match(css, /\.integrity-note\)[^}]+font-size: 12px/);
 });
+
+test("severe-weather scenario label and subtitle are explicit in selection and output", () => {
+  assert.match(views, /CYCLONE_DISRUPTION: "Severe weather disruption"/);
+  assert.doesNotMatch(views, /Cyclone disruption/i);
+  assert.match(views, /Hypothetical stress scenario — not a weather forecast\./);
+  assert.match(views, /shockType === "CYCLONE_DISRUPTION" \? WEATHER_SCENARIO_NOTE/);
+  assert.match(views, /selectedShock === "CYCLONE_DISRUPTION" \? `\$\{WEATHER_SCENARIO_NOTE\} \$\{WEATHER_SCENARIO_DESCRIPTION\}`/);
+  assert.match(views, /onClick=\{\(\) => runShock\(shockType\)\}/);
+});
+
+test("weather copy describes a manual operational shock, not an installed prediction feed", () => {
+  for (const copy of ["TideForge does not forecast weather or cyclones.",
+    "manually applies a hypothetical operational shock", "stress-test the existing charter recommendation",
+    "delay, waiting and productivity assumptions", "authoritative external weather forecast",
+    "no such live feed exists in the current prototype"])
+    assert.ok(views.includes(copy), copy);
+});

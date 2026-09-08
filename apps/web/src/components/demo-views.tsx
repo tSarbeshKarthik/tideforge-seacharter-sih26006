@@ -441,8 +441,12 @@ const SHOCK_LABELS: Record<string, string> = {
   FREIGHT_SURGE: "Freight surge",
   FREIGHT_DROP: "Freight opportunity transition",
   SUPPLY_TIGHTNESS: "Supply tightness",
-  CYCLONE_DISRUPTION: "Cyclone disruption",
+  CYCLONE_DISRUPTION: "Severe weather disruption",
 };
+
+const WEATHER_SCENARIO_NOTE = "Hypothetical stress scenario — not a weather forecast.";
+const WEATHER_SCENARIO_DESCRIPTION =
+  "TideForge does not forecast weather or cyclones. Selecting this scenario manually applies a hypothetical operational shock to stress-test the existing charter recommendation under severe-weather-related delay, waiting and productivity assumptions. A future production system could ingest an authoritative external weather forecast as an input; no such live feed exists in the current prototype.";
 
 const ASSUMPTION_LABELS: Record<string, string> = {
   freight_rate_change_addition: "Open freight movement",
@@ -520,7 +524,7 @@ export function ScenarioWarRoom() {
               <aside className="shock-console panel">
                 <div className="panel-heading"><div><span className="eyebrow">Shock library v1</span><h2>Select a scenario</h2></div><span className="source-badge synthetic">ASSUMPTION</span></div>
                 <div className="shock-buttons">
-                  {Object.keys(presets).map((shockType) => <button key={shockType} className={selectedShock === shockType ? "shock-button active" : "shock-button"} aria-pressed={selectedShock === shockType} onClick={() => runShock(shockType)} disabled={shockStatus === "loading"}><span>{SHOCK_LABELS[shockType] ?? shockType}</span><small>{textValue(record(presets[shockType]).description)}</small></button>)}
+                  {Object.keys(presets).map((shockType) => <button key={shockType} className={selectedShock === shockType ? "shock-button active" : "shock-button"} aria-pressed={selectedShock === shockType} onClick={() => runShock(shockType)} disabled={shockStatus === "loading"}><span>{SHOCK_LABELS[shockType] ?? shockType}</span><small>{shockType === "CYCLONE_DISRUPTION" ? WEATHER_SCENARIO_NOTE : textValue(record(presets[shockType]).description)}</small></button>)}
                 </div>
                 <button className="reset-button" onClick={resetShock} disabled={!selectedShock}>Reset to base case</button>
                 <p className="integrity-note">No preset claims current port, weather, fuel, vessel, or freight conditions.</p>
@@ -528,7 +532,7 @@ export function ScenarioWarRoom() {
               <section className="shock-output panel" aria-live="polite">
                 <div className="panel-heading"><div><span className="eyebrow">Live recomputation</span><h2>{selectedShock ? SHOCK_LABELS[selectedShock] : "Base decision ready"}</h2></div><span className={`status-pill ${shockStatus}`}>{shockStatus.toUpperCase()}</span></div>
                 {selectedShock === "FREIGHT_DROP" ? <div className="opportunity-banner" role="note"><strong>HYPOTHETICAL STRESS/OPPORTUNITY SCENARIO</strong><span>SCENARIO_ASSUMPTION · NOT A FORECAST OR CURRENT MARKET CONDITION</span></div> : null}
-                {selectedShock ? <p className="shock-description">{textValue(activePreset.description)}</p> : null}
+                {selectedShock ? <p className="shock-description">{selectedShock === "CYCLONE_DISRUPTION" ? `${WEATHER_SCENARIO_NOTE} ${WEATHER_SCENARIO_DESCRIPTION}` : textValue(activePreset.description)}</p> : null}
                 {selectedShock ? <div className="assumption-magnitudes"><span>Assumption overlay</span>{Object.entries(activeChanges).map(([key, value]) => <div key={key}><small>{ASSUMPTION_LABELS[key] ?? key}</small><b>{assumptionMagnitude(key, value)}</b></div>)}</div> : null}
                 {shockStatus === "loading" ? <div className="shock-loading"><span className="loader" /><b>Running {number(decisionPresentation(data.decision).scenarioCount, 0)} common-random-number scenarios…</b></div> : null}
                 {shockStatus === "error" ? <div className="inline-error" role="alert"><b>Shock unavailable</b><p>{shockError}</p><small>Base decision is unchanged. No fallback shock result is fabricated.</small></div> : null}

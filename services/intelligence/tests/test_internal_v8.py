@@ -537,7 +537,7 @@ def test_shock_preserves_v8_point_provenance(installed):
         ),
         (
             "apps/web/src/components/demo-views.tsx",
-            "2738d77dbc1859c4b2843dd3916ab72f9526c984e7e99b08d27551ee5d482e91",
+            "1399e8401c2ae4024795e2da39bdd7d2d09e293fa40a8a92b558a9f124158fda",
         ),
         (
             "apps/web/src/components/operations.module.css",
@@ -550,7 +550,7 @@ def test_shock_preserves_v8_point_provenance(installed):
     ],
 )
 def test_frozen_baseline_v64_risk_engine_and_visual_surfaces_unchanged(path, expected):
-    # Presentation pins reflect the explicitly approved forecast-first copy/navigation pass.
+    # Presentation pins include the approved forecast-first and severe-weather wording passes.
     # Frozen model, economics, CSS and decision-policy identities have not changed.
     normalized = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(normalized).hexdigest() == expected

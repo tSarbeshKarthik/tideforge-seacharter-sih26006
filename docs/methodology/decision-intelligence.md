@@ -122,6 +122,13 @@ Six JSON overlays are available: `FUEL_SURGE`, `PORT_CONGESTION`,
 current conditions. An overlay mutates only declared fields, reuses the seed,
 creates a new fingerprint, reranks strategies, and reports decision change.
 
+The compatibility identifier `CYCLONE_DISRUPTION` is presented as **Severe weather
+disruption**: “Hypothetical stress scenario — not a weather forecast.” The
+identifier, preset values and calculations are unchanged. It manually applies
+operational delay/waiting/productivity assumptions; TideForge does not forecast
+weather or cyclones. An authoritative external weather forecast could be a future
+input, but the prototype has no such live feed.
+
 Explanation factors derive deterministically from rankings, CVaR, open exposure,
 Cost of Waiting and exclusions. Impact is labelled
 `SCENARIO_ESTIMATED_IMPACT`, reports only within-scenario USD/waiting
