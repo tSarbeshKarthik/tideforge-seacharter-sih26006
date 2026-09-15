@@ -63,6 +63,7 @@ from forecasting import (
     load_model_registry,
     readiness_for_dataset,
 )
+from forecasting.external_api import router as external_readiness_router
 from forecasting.internal_serving import select_forecast_signal
 from ports import (
     SnapshotRefreshError,
@@ -479,3 +480,4 @@ app.include_router(_terminals_router, prefix="/v1")
 app.include_router(_routes_router, prefix="/v1")
 app.include_router(_freight_router, prefix="/v1")
 app.include_router(_reference_cases_router, prefix="/v1")
+app.include_router(external_readiness_router)
