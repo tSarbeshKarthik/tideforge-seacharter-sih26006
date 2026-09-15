@@ -517,7 +517,7 @@ def test_shock_preserves_v8_point_provenance(installed):
         ),
         (
             "data/reference/freight/model_registry.json",
-            "e0315ffe8a7379cf89ac49c856d22f703c65c1745e88a64444c7422475ce58d4",
+            "31736485a1dc7853a109cb0ba9defb1d8b57bbe1540f4977e3e879cc83520ed1",
         ),
         (
             "data/reference/decision/policy-profiles-v1.json",
@@ -537,7 +537,7 @@ def test_shock_preserves_v8_point_provenance(installed):
         ),
         (
             "apps/web/src/components/demo-views.tsx",
-            "1399e8401c2ae4024795e2da39bdd7d2d09e293fa40a8a92b558a9f124158fda",
+            "00605975c3f2ce75233f6fb6e0f35c19af8132ba1e771201b79997aced405b30",
         ),
         (
             "apps/web/src/components/operations.module.css",
@@ -550,7 +550,8 @@ def test_shock_preserves_v8_point_provenance(installed):
     ],
 )
 def test_frozen_baseline_v64_risk_engine_and_visual_surfaces_unchanged(path, expected):
-    # Presentation pins include the approved forecast-first and severe-weather wording passes.
+    # Presentation pins include forecast-first, severe-weather and multi-voyage copy passes.
+    # Registry pin includes only the experimental evaluation's canonical LF hash correction.
     # Frozen model, economics, CSS and decision-policy identities have not changed.
     normalized = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
     assert hashlib.sha256(normalized).hexdigest() == expected

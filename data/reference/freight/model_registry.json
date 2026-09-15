@@ -62,7 +62,7 @@
       "retrained_from_audited_source_data": true,
       "supplied_serialized_artifact_loaded": false,
       "evaluation_path": "data/reference/freight/evaluations/panamax_pi_h10_v6_3_retrospective.json",
-      "evaluation_sha256": "fe3b937da585742b8ffd36495ebb07c72b3026914fdb52b37612fafc4e657527",
+      "evaluation_sha256": "2e455d20f3b282c0223f456cf18af5173bf13797e8f412d19ce0c683c2d903ae",
       "limitations": [
         "RETROSPECTIVE_RESEARCH_ESTIMATE — NOT_FRESH_PROMOTION_EVIDENCE.",
         "Architecture-level reuse of 2012–2019 historical holdouts prevents ML_WINNER promotion.",

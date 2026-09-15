@@ -186,7 +186,8 @@ def test_reused_historical_data_can_never_trigger_promotion() -> None:
     assert corrected["promotion_status"] == "PROMOTION_PENDING_FRESH_EVIDENCE"
 
 
-def test_experimental_registry_status_is_non_serving() -> None:
+@pytest.mark.parametrize("line_ending", [b"\n", b"\r\n"], ids=["LF", "CRLF"])
+def test_experimental_registry_status_is_non_serving(line_ending: bytes) -> None:
     registry = load_model_registry()
     candidate = registry.experimental_candidates[0]
     assert candidate.candidate_id == "PANAMAX_PI_H10_V6_3_EXPERIMENTAL"
@@ -198,7 +199,11 @@ def test_experimental_registry_status_is_non_serving() -> None:
     assert candidate.cti_excluded is True
     assert candidate.cmo_enabled is False
     evaluation = (ROOT / candidate.evaluation_path).read_bytes()
-    assert hashlib.sha256(evaluation).hexdigest() == candidate.evaluation_sha256
+    # Text integrity uses canonical LF, matching .gitattributes and the Git blob.
+    # Exercise either checkout representation without changing any other bytes.
+    checkout = evaluation.replace(b"\r\n", b"\n").replace(b"\n", line_ending)
+    canonical = checkout.replace(b"\r\n", b"\n")
+    assert hashlib.sha256(canonical).hexdigest() == candidate.evaluation_sha256
 
 
 def test_conformal_interval_reports_measured_coverage_and_shift_warning() -> None:
