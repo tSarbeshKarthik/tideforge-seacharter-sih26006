@@ -408,6 +408,13 @@ export function CharterDecision() {
             </div>
             <section className="panel strategy-panel">
               <div className="panel-heading"><div><span className="eyebrow">Optimizer result</span><h2>Strategy comparison</h2></div><span className="mono-note">{number(data.decision.evaluated_strategy_count, 0)} evaluated</span></div>
+              <p>TideForge evaluates when repeated spot chartering should remain optimal and when short- or medium-term multi-voyage coverage becomes preferable.</p>
+              <p className="integrity-note">Freight forecast → market-entry timing / uncertainty → SPOT vs multi-voyage contract comparison → fixation exposure → FIX / WAIT / PARTIAL FIX</p>
+              <div className="source-grid">
+                <article><h3>SPOT</h3><p>Single-voyage exposure at prevailing market terms. Flexible, but exposed to repeated short-term freight volatility.</p></article>
+                <article><h3>Contract of Affreightment (COA) / multi-voyage contract</h3><p>An agreed cargo quantity carried across multiple voyages or over a defined period, improving capacity and cost predictability when economically justified.</p></article>
+              </div>
+              <p className="integrity-note">For the TF-RC01 base reference case, the optimizer currently prefers SPOT with 100% fixation under the modeled assumptions. TideForge does not force multi-voyage contracting; it recommends it only when its risk-adjusted economics outperform repeated spot exposure. The prototype compares assumed SPOT and COA-style capacity; it does not model a full multi-voyage inventory schedule.</p>
               <StrategyTable decision={data.decision} />
             </section>
             <div className="two-column">

@@ -67,7 +67,18 @@ To use a different API origin on the server, set
    Follow freight outlook → physical feasibility → voyage economics → risk
    simulation → charter recommendation. The $952.66K / $12.70 per MT voyage values
    are IMPLIED VOYAGE ECONOMIC COST, not FORECAST FREIGHT RATE.
-4. **Charter Decision (30 seconds).** Open the ranked alternatives. Define CVaR95
+4. **Charter Decision (30 seconds).** Read the SPOT and **Contract of Affreightment
+   (COA) / multi-voyage contract** definitions above the ranked alternatives.
+   Explain: freight forecast → market-entry timing / uncertainty → SPOT vs
+   multi-voyage contract comparison → fixation exposure → FIX / WAIT / PARTIAL FIX.
+   “TideForge evaluates when repeated spot chartering should remain optimal and
+   when short- or medium-term multi-voyage coverage becomes preferable.”
+   Point out that the base reference result remains **FIX / 100% / SPOT /
+   TF-RC01-SPOT-FIX-100**. COA is not forced to win: multi-voyage coverage must
+   outperform repeated spot exposure on risk-adjusted economics. This prototype
+   compares assumed SPOT and COA-style capacity, not a full multi-voyage inventory
+   schedule. See `judge-facts.md` for the full jury answer and forecast boundaries.
+   Define CVaR95
    as mean cost in the worst 5% of simulated outcomes. Show the deterministic
    “Why this decision?” factors and the scenario fingerprint.
 5. **War Room (45 seconds).** Stress-test the outlook's implications, not its

@@ -16,12 +16,47 @@ is therefore downstream application, not a replacement for freight forecasting.
 That is the value proposition, not a claim that a forecast has changed TF-RC01:
 the base remains FIX 100%, and its market mapping sensitivity/cap remain zero.
 
+## From repeated spot contracts to multi-voyage coverage
+
+**How does TideForge help move from repeated spot contracts to short-/medium-term
+multiple-voyage contracts?**
+
+TideForge does not blindly replace spot contracts. It forecasts the freight
+environment, evaluates repeated spot exposure against multi-voyage structures such
+as Contract of Affreightment (COA), simulates their expected cost and tail-risk
+behaviour, and recommends the contract structure and fixation level with the best
+risk-adjusted outcome.
+
+**SPOT:** Single-voyage exposure at prevailing market terms. Flexible, but exposed
+to repeated short-term freight volatility.
+
+**Contract of Affreightment (COA) / multi-voyage contract:** An agreed cargo quantity
+carried across multiple voyages or over a defined period, improving capacity and
+cost predictability when economically justified.
+
+Freight forecast → market-entry timing / uncertainty → SPOT vs multi-voyage
+contract comparison → fixation exposure → FIX / WAIT / PARTIAL FIX.
+
+TideForge evaluates when repeated spot chartering should remain optimal and when
+short- or medium-term multi-voyage coverage becomes preferable. In the prototype,
+the comparison uses assumed SPOT and COA-style capacity, not a full multi-voyage
+inventory schedule or actual commercial offers. Route-specific USD/MT forecasting
+still requires historical fixture-rate targets; PI-to-USD/MT conversion remains
+prohibited, and TF-RC01's market mapping sensitivity/cap remain zero.
+
+For the TF-RC01 base reference case, the optimizer currently prefers **FIX / 100%
+fixation / SPOT / TF-RC01-SPOT-FIX-100** under the modeled assumptions. TideForge
+does not force multi-voyage contracting; it recommends it only when its
+risk-adjusted economics outperform repeated spot exposure. This clarification
+does not change candidate economics, objective weights or the optimizer.
+
 ## SIH26006 implementation mapping
 
 | Problem-statement requirement | TideForge implementation |
 | --- | --- |
 | Freight forecasting | Panamax forecasting layer + proposed route-rate forecast architecture; USD/MT target history not supplied. |
 | Vessel chartering | Downstream FIX / WAIT / PARTIAL FIX optimizer. |
+| Repeated spot vs short-/medium-term multi-voyage coverage | Assumed SPOT vs COA-style capacity comparison by risk-adjusted economics; full multi-voyage inventory scheduling is not implemented. |
 | Bulk cargo | TF-RC01 synthetic coking-coal case, 75,000 MT voyage basis. |
 | Overseas sourcing | Queensland / Hay Point / DBCT reference context. |
 | East Coast India | Paradip / Visakhapatnam prototype reference and feasibility coverage; TF-RC01 targets Paradip. |
