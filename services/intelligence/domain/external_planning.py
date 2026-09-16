@@ -85,10 +85,13 @@ class ReadinessCheck(PlanningModel):
 
 
 class RouteRateModelReadiness(PlanningModel):
-    status: Literal["NOT_READY"] = "NOT_READY"
-    ready: Literal[False] = False
-    model_id: None = None
+    status: Literal["NOT_READY", "EVALUATED", "READY"] = "NOT_READY"
+    ready: bool = False
+    model_id: str | None = None
     forecast: None = None
-    reason: Literal["No approved route-specific USD/MT forecasting model is installed."] = (
+    reason: str = (
         "No approved route-specific USD/MT forecasting model is installed."
     )
+    training_possible: bool = False
+    evaluated_model_exists: bool = False
+    approved_model_exists: bool = False

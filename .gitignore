@@ -84,3 +84,6 @@ data/incoming/**
 !data/incoming/.gitkeep
 !data/incoming/friends/
 !data/incoming/friends/.gitkeep
+# Private route-rate training inputs and generated model packages.
+/data/incoming/route_rate/
+/data/artifacts/route_rate/

@@ -12,6 +12,7 @@ from domain.external_planning import ExecutionMode
 from domain.external_planning import PlanningReason as R
 from domain.external_planning import ReadinessStatus as S
 from domain.procurement import ProcurementRequest
+from forecasting.external_api import api_fixture_catalog
 from forecasting.location_scope import ROOT, load_location_scope, route_is_resolved
 from forecasting.procurement_readiness import assess_procurement_readiness
 from forecasting.route_rate_readiness import (
@@ -310,7 +311,7 @@ def test_api_typed_responses_and_no_scope_substitution() -> None:
         assert payload["schema_version"] == "1.0"
         assert payload["request"]["destination_location_id"] == "PORT-HALDIA"
         assert "TF-RC01" not in response.text
-    assert client.post("/v1/freight/route-rate/forecast", json={}).status_code == 404
+    assert client.post("/v1/freight/route-rate/forecast", json={}).status_code == 422
 
 
 def test_api_rejects_missing_input_and_caller_supplied_training_evidence() -> None:
@@ -328,7 +329,7 @@ def test_api_rejects_missing_input_and_caller_supplied_training_evidence() -> No
 
 
 def test_api_with_test_catalog_still_has_no_model() -> None:
-    app.dependency_overrides[installed_fixture_catalog] = lambda: catalog()
+    app.dependency_overrides[api_fixture_catalog] = lambda: catalog()
     try:
         response = TestClient(app).post(
             "/v1/freight/route-rate/readiness", json=route_request().model_dump(mode="json")
@@ -337,7 +338,7 @@ def test_api_with_test_catalog_still_has_no_model() -> None:
         assert response.json()["data_readiness"]["eligible_fixture_count"] == 1
         assert response.json()["model_readiness"]["forecast"] is None
     finally:
-        app.dependency_overrides.pop(installed_fixture_catalog)
+        app.dependency_overrides.pop(api_fixture_catalog)
 
 
 def test_external_calls_leave_complete_reference_outputs_unchanged() -> None:

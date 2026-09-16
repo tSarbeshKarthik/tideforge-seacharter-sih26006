@@ -36,8 +36,10 @@ class FixtureDataset:
 
 
 def installed_fixture_catalog() -> tuple[FixtureDataset, ...]:
-    # No commercial fixture dataset is installed in this phase. No reference fallback.
-    return ()
+    from forecasting.route_rate.source_io import installed_inputs
+
+    inputs = installed_inputs()
+    return tuple(FixtureDataset(s.source, s.rows) for s in inputs.sources) if inputs else ()
 
 
 def assess_route_rate_readiness(

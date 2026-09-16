@@ -2,6 +2,10 @@
 
 ## Boundary
 
+Phase 2 adds an independent [forecasting and validation stack](route-rate-forecasting.md).
+The Phase 1 fixture eligibility rules below remain unchanged. The forecast endpoint
+now exists, but normal serving still returns MODEL_REQUIRED with null numerical outputs.
+
 This additive external-planning contract describes **concluded commercial fixture
 rates in USD per metric tonne**. It does not train or serve a forecasting model,
 convert an index, estimate a freight rate from voyage costs, or make a charter
@@ -135,7 +139,8 @@ definition version and wet/dry quantity basis.
 execution mode, `as_of`, route IDs/version, vessel class, commodity, cargo quantity
 and basis, commercial basis, fixing horizon and shipment window. Unsupported
 scope returns readiness reasons; malformed/missing input returns FastAPI's typed
-422 validation detail (`type`, `loc`, `msg`). No route-rate forecast endpoint exists.
+422 validation detail (`type`, `loc`, `msg`). The Phase 2 forecast endpoint is
+`POST /v1/freight/route-rate/forecast`; no production model is currently installed.
 
 The response separates:
 
@@ -148,9 +153,11 @@ The response separates:
    forecast. READY means eligible comparable evidence exists for that scope;
    `statistical_sufficiency` always remains `NOT_ASSESSED`. Missing temporal
    evidence is `null`; a single dated observation has a legitimate zero-day span.
-2. **Model:** always `ready: false`, `status: NOT_READY`, `model_id: null`,
+2. **Model:** in the current installation, `ready: false`, `status: NOT_READY`, `model_id: null`,
    `forecast: null`, reason **"No approved route-specific USD/MT forecasting model
-   is installed."**
+   is installed."** The additive Phase 2 readiness fields distinguish training-count
+   readiness, evaluated evidence, approved models and serving readiness when future
+   authentic data/models are installed. Readiness itself never returns a forecast.
 3. **Operational:** `UNKNOWN / CLEARANCE_NOT_ASSESSED`, independently of data.
    Fixture availability cannot establish vessel, berth, port or terminal clearance.
 

@@ -13,6 +13,7 @@
 
 export * from "./route-rate";
 export * from "./procurement";
+export * from "./route-rate-forecasting";
 
 export type FeasibilityStatus = "FEASIBLE" | "CONDITIONAL" | "REJECTED" | "UNKNOWN";
 

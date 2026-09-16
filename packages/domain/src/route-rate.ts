@@ -145,11 +145,14 @@ export interface RouteRateDataReadiness {
   source_checksums: string[];
 }
 export interface RouteRateModelReadiness {
-  status: "NOT_READY";
-  ready: false;
-  model_id: null;
+  status: "NOT_READY" | "EVALUATED" | "READY";
+  ready: boolean;
+  model_id: string | null;
   forecast: null;
-  reason: "No approved route-specific USD/MT forecasting model is installed.";
+  reason: string;
+  training_possible: boolean;
+  evaluated_model_exists: boolean;
+  approved_model_exists: boolean;
 }
 export interface RouteRateReadinessResponse {
   schema_version: "1.0";
