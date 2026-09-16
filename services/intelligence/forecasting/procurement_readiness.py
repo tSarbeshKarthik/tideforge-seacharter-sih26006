@@ -157,12 +157,13 @@ def assess_procurement_readiness(
         ),
         optimization_readiness=_check(
             S.BLOCKED,
-            R.OPTIMIZATION_NOT_IMPLEMENTED,
-            "General external candidate construction and optimization are not installed.",
+            R.PLANNING_EVALUATION_REQUIRED,
+            "Evaluate /v1/planning/procurement-plan with vessel, cost, schedule "
+            "and scenario evidence.",
         ),
         execution_readiness=_check(
             S.BLOCKED,
             R.EXECUTION_BLOCKED,
-            "No approved route-rate model, external optimizer or operational clearance.",
+            "Readiness screening is not a procurement plan or operational clearance.",
         ),
     )

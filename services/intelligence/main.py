@@ -17,6 +17,7 @@ from pydantic import BaseModel
 from decision import (
     evaluate_historical_decision_replay,
 )
+from decision.planning_api import router as planning_router
 from decision.serving import evaluate_serving_decision, evaluate_serving_shock
 from domain.decision_intelligence import (
     CharterDecisionRequest,
@@ -481,3 +482,5 @@ app.include_router(_routes_router, prefix="/v1")
 app.include_router(_freight_router, prefix="/v1")
 app.include_router(_reference_cases_router, prefix="/v1")
 app.include_router(external_readiness_router)
+
+app.include_router(planning_router)
