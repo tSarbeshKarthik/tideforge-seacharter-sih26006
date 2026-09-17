@@ -2,13 +2,16 @@
 
 ## Supported environment
 
-Python **3.12.10** (exact patch required by frozen research manifests); Node **24 LTS** (verified 24.20.0), npm 11 (verified 11.19.0). macOS / Linux. Windows may use the equivalent venv activation and environment assignment. Routing uses SCGraph 3.4.1 with C++ acceleration disabled. The dependency lock contains no private data or model artifacts.
+Python **3.12.10** (exact patch required by frozen research manifests); Node **24 LTS** (verified 24.20.0), npm 11 (verified 11.19.0). macOS / Linux. Windows may use the equivalent venv activation and environment assignment. Routing uses SCGraph 3.4.1 with C++ acceleration disabled. The dependency lock contains no private data or model artifacts. On x86 only, set the NumPy execution flag below before starting Python: x86 SIMD partitioning can change floating-point tail-reduction order and therefore full-output hashes. This selects the portable partition path without changing formulas, seeds, scenarios, or frozen expected values. The demo launcher supplies this default on x86; separate x86 processes and verification must export it. Leave this x86 flag unset on ARM, where those dispatch targets do not exist.
 
 From a clean checkout:
 
 ```sh
 python3.12 -m venv services/intelligence/.venv
 . services/intelligence/.venv/bin/activate
+case "$(uname -m)" in
+  x86_64|amd64) export NPY_DISABLE_CPU_FEATURES=X86_V3,X86_V4 ;;
+esac
 python -m pip install -r services/intelligence/requirements-routing-build.lock
 SKBUILD_CMAKE_ARGS=-DSKIP_CPP_BUILD=ON python -m pip install --no-build-isolation -r services/intelligence/requirements-demo.lock
 python -m pip install --no-deps -e 'services/intelligence[dev]'
@@ -34,6 +37,9 @@ Advanced inputs use the JSON schema linked in the form (`/v1/product/schema`), w
 
 ```sh
 # Terminal 1, venv active; export environment variables from your deployment secrets manager.
+case "$(uname -m)" in
+  x86_64|amd64) export NPY_DISABLE_CPU_FEATURES=X86_V3,X86_V4 ;;
+esac
 cd services/intelligence
 python -m uvicorn main:app --host 127.0.0.1 --port 8000
 # Terminal 2, repository root

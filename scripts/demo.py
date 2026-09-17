@@ -1,5 +1,6 @@
 """Start both services in default governed mode. Run with the installed Python environment."""
 import os
+import platform
 import signal
 import subprocess
 import sys
@@ -13,6 +14,9 @@ load_dotenv(ROOT / ".env")
 env = os.environ.copy()
 env["TIDEFORGE_INTERNAL_ML_MODEL"] = "off"
 env["TIDEFORGE_INTERNAL_ML_V64"] = "false"
+# Match the frozen reference reduction order on x86 and ARM.
+if platform.machine().lower() in {"x86_64", "amd64"}:
+    env.setdefault("NPY_DISABLE_CPU_FEATURES", "X86_V3,X86_V4")
 env.setdefault("TIDEFORGE_LEDGER_PATH", str(ROOT / ".local/decision-ledger.sqlite3"))
 env.setdefault("TIDEFORGE_INTELLIGENCE_API_URL", "http://127.0.0.1:8000")
 children = []

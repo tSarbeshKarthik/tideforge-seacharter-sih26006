@@ -9,7 +9,7 @@ jobs:
     env:
       SKBUILD_CMAKE_ARGS: '-DSKIP_CPP_BUILD=ON'
       # Use NumPy's portable partition path for the frozen full-output identity.
-      NPY_DISABLE_CPU_FEATURES: 'X86_V3,X86_V4,AVX2,AVX512F'
+      NPY_DISABLE_CPU_FEATURES: 'X86_V3,X86_V4'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -202,6 +202,14 @@ installation (ordinary download caches may be reused). The current checkout and
 clean snapshot were verified separately. macOS arm64 was executed locally; Ubuntu
 CI is configured, not falsely reported as an observed remote run.
 
+Linux CI reproduced both original reference hashes after selecting NumPy 2.5.2’s
+portable partition path (`NPY_DISABLE_CPU_FEATURES=X86_V3,X86_V4` on x86 only).
+The default x86 SIMD partition changed three unselected-alternative fields by
+less than 1e-9 USD through tail-reduction order; the selected result, scenario
+fingerprint and voyage hash already matched. No formula or expected hash was
+changed. The demo launcher applies this environment setting on x86; deployment
+instructions require it for separate x86 processes. ARM leaves it unset.
+
 CI pins Python 3.12.10, matching the frozen research manifests, and leaves test-mode
 selection to each test fixture. The launcher and browser-service configuration
 still explicitly select governed mode. CI runs the pinned Python and JS installs, full verify, audit, pip check and Chromium
