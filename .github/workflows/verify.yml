@@ -8,6 +8,8 @@ jobs:
     timeout-minutes: 30
     env:
       SKBUILD_CMAKE_ARGS: '-DSKIP_CPP_BUILD=ON'
+      # Use NumPy's portable partition path for the frozen full-output identity.
+      NPY_DISABLE_CPU_FEATURES: 'AVX2,AVX512F'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
