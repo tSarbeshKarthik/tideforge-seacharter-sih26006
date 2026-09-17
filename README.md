@@ -9,11 +9,19 @@
 
 ## Status: Freight Forecasting + Downstream Charter Intelligence
 
-Start at `/freight-forecast` to inspect the current market quantity, horizon,
-uncertainty and production target-data boundary. The quantitative charter engine
-performs reproducible common-random-number
-scenario evaluation and bounded FIX/WAIT/PARTIAL_FIX strategy search. Historical
-Panamax forecasts remain research-only market-regime signals, never route rates.
+Start at `/freight-forecast` to enter a procurement requirement and inspect backend
+readiness. Three explicit modes separate **Operator planning**, **TF-RC01 Reference
+Demo** and **Research / evidence**. The planning engine compares vessels, routes,
+repeated SPOT and supplied multi-voyage offers under common scenarios. Price
+fixation and capacity coverage remain separate. Saved assessments have persistent
+SQLite decision receipts.
+
+No approved commercial route-rate model is bundled. Operational requests correctly
+remain MODEL REQUIRED / BLOCKED until authentic, rights-cleared evidence is
+installed. Historical Panamax index research is never converted into USD/MT.
+
+See the [deployment and jury-demo guide](docs/deployment/sih-demo.md) and
+[external readiness certification](docs/validation/external-readiness-final.md).
 
 ---
 
@@ -72,39 +80,21 @@ TideForge/
 
 ## Quick Start
 
-### Prerequisites
+Use Python 3.12, Node 24 LTS and npm 11. Follow the pinned clean-install commands in
+[the deployment guide](docs/deployment/sih-demo.md), then with the Python venv active:
 
-- Node.js ≥ 20
-- npm ≥ 10
-- Python 3.12+
-- uv or pip
-
-### Install
-
-```powershell
-npm install
+```sh
+npm run demo
 ```
 
-### Frontend (placeholder)
+This starts both services on loopback in **DEFAULT GOVERNED MODE**. Open
+`http://localhost:3000`; use **Load TF-RC01 Reference Demo** explicitly for the
+frozen synthetic presentation. Private v8 assets are not needed or enabled.
 
-```powershell
-npm run dev
-# → http://localhost:3000
-```
-
-### Backend (intelligence service)
-
-```powershell
-# From services/intelligence/
-pip install -e ".[dev]"
-uvicorn main:app --reload --host 0.0.0.0 --port 8000
-# → http://localhost:8000/health
-```
-
-### Full Verification
-
-```powershell
+```sh
 npm run verify
+npx playwright install chromium
+npm run web:e2e
 ```
 
 ---
@@ -153,7 +143,7 @@ See `docs/architecture/system-overview.md` for the full system architecture and 
 
 TideForge uses **Originkit LandFree** as its fixed visual foundation. The official static
 export is preserved in `apps/web/public/landfree/`; operational product surfaces remain native
-Next.js code. See `docs/decisions/ADR-002-landfree-design-system.md`.
+Next.js code. See `docs/decisions/ADR-003-light-landing-experience.md` for the approved light direction and `ADR-002` for the preserved source foundation.
 
 ---
 

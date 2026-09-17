@@ -9,6 +9,8 @@ import {
   useState,
 } from "react";
 
+import { useOperator } from "./operator-provider";
+
 import type { DemoEnvelope, JsonRecord, ShockEnvelope } from "@/lib/demo-types";
 
 interface DemoContextValue {
@@ -37,6 +39,8 @@ async function fetchWithTimeout(url: string, init?: RequestInit): Promise<Respon
 }
 
 export function DemoProvider({ children }: { children: React.ReactNode }) {
+  const { mode } = useOperator();
+  const enabled = mode === "REFERENCE DEMO";
   const [data, setData] = useState<DemoEnvelope | null>(null);
   const [status, setStatus] = useState<DemoContextValue["status"]>("loading");
   const [error, setError] = useState<string | null>(null);
@@ -48,6 +52,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
   const [selectedShock, setSelectedShock] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!enabled) return;
     let active = true;
     fetchWithTimeout("/api/tideforge/demo")
       .then(async (response) => {
@@ -71,7 +76,7 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
     return () => {
       active = false;
     };
-  }, [reloadKey]);
+  }, [reloadKey, enabled]);
 
   const refresh = useCallback(() => {
     setStatus("loading");

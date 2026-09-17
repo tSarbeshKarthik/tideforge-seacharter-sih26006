@@ -1,9 +1,10 @@
 """Typed planning endpoints with explicitly installed server-side evidence/services."""
 
-from typing import Annotated
+from typing import Annotated, Any
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 
+from decision.ledger import DecisionLedger, LedgerUnavailableError, ledger_path
 from decision.planning import plan_procurement
 from decision.planning_forecasts import ForecastService, installed_forecast_service
 from domain.planning_inputs import ProcurementPlanRequest
@@ -65,3 +66,43 @@ def scenario_analysis(
     request: ProcurementPlanRequest, catalog: Catalog, service: Service
 ) -> ProcurementPlanResult:
     return plan_procurement(request, catalog, service)
+
+
+@router.post("/commit")
+def commit_plan(
+    request: ProcurementPlanRequest, catalog: Catalog, service: Service
+) -> dict[str, Any]:
+    result = plan_procurement(request, catalog, service)
+    try:
+        receipt = DecisionLedger(ledger_path()).append(result, catalog_version=catalog.version)
+    except LedgerUnavailableError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "reason": "LEDGER_UNAVAILABLE",
+                "durable": False,
+                "message": "Decision was not committed. Retry or run an uncommitted evaluation.",
+            },
+        ) from exc
+    return {"plan": result.model_dump(mode="json"), "record": receipt}
+
+
+@router.get("/records")
+def recent_records(limit: Annotated[int, Query(ge=1, le=50)] = 10) -> list[dict[str, Any]]:
+    try:
+        return DecisionLedger(ledger_path()).read(limit=limit)
+    except LedgerUnavailableError as exc:
+        raise HTTPException(status_code=503, detail={"reason": "LEDGER_UNAVAILABLE"}) from exc
+
+
+@router.get("/records/{identifier}")
+def decision_record(identifier: str) -> dict[str, Any]:
+    if len(identifier) > 128:
+        raise HTTPException(status_code=422, detail={"reason": "INVALID_IDENTIFIER"})
+    try:
+        rows = DecisionLedger(ledger_path()).read(identifier, limit=1)
+    except LedgerUnavailableError as exc:
+        raise HTTPException(status_code=503, detail={"reason": "LEDGER_UNAVAILABLE"}) from exc
+    if not rows:
+        raise HTTPException(status_code=404, detail={"reason": "RECORD_NOT_FOUND"})
+    return rows[0]

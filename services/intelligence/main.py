@@ -11,13 +11,18 @@ from datetime import UTC, datetime
 from functools import lru_cache
 
 from fastapi import APIRouter, FastAPI, HTTPException, status
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+from starlette.requests import Request
 
 from decision import (
     evaluate_historical_decision_replay,
 )
+from decision.api_boundary import PlanningBoundary
 from decision.planning_api import router as planning_router
+from decision.product_api import router as product_router
 from decision.serving import evaluate_serving_decision, evaluate_serving_shock
 from domain.decision_intelligence import (
     CharterDecisionRequest,
@@ -98,6 +103,9 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
+
+
+app.add_middleware(PlanningBoundary)
 
 
 # ── Health ────────────────────────────────────────────────────────────────────
@@ -484,3 +492,28 @@ app.include_router(_reference_cases_router, prefix="/v1")
 app.include_router(external_readiness_router)
 
 app.include_router(planning_router)
+
+app.include_router(product_router)
+
+
+@app.exception_handler(RequestValidationError)
+async def safe_validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
+    # Preserve typed field locations; do not echo raw inputs, custom exception contexts or paths.
+    return JSONResponse(
+        status_code=422,
+        content={
+            "detail": [
+                {
+                    "type": e["type"],
+                    "loc": e["loc"],
+                    "msg": (
+                        "A market index is not a geographic route freight rate."
+                        if e["msg"]
+                        == "Value error, A market index is not a geographic route freight rate."
+                        else "Input does not satisfy the typed contract."
+                    ),
+                }
+                for e in exc.errors()
+            ]
+        },
+    )

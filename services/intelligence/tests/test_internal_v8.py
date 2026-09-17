@@ -545,12 +545,13 @@ def test_shock_preserves_v8_point_provenance(installed):
         ),
         (
             "apps/web/src/components/app-shell.tsx",
-            "a78507b7705b4d3cee23361e281aca9af2675be7fc987dbc6cb491f6f4907a93",
+            "0d9473a503655a9a13459794f74717ffad2f6cfacf0c2655353f61d1f03d870e",
         ),
     ],
 )
 def test_frozen_baseline_v64_risk_engine_and_visual_surfaces_unchanged(path, expected):
-    # Presentation pins include forecast-first, severe-weather and multi-voyage copy passes.
+    # Presentation pins include explicit product modes and the accessible evidence dialog.
+    # Frozen reference views, landing and visual CSS remain byte-identical.
     # Registry pin includes only the experimental evaluation's canonical LF hash correction.
     # Frozen model, economics, CSS and decision-policy identities have not changed.
     normalized = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")

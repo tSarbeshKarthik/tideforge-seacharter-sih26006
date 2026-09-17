@@ -23,6 +23,7 @@ def assess_positioning(
         return PositioningResult(
             status="POSITIONING_UNKNOWN",
             starting_location=pos.location_id,
+            position_observed_at=pos.observed_at.isoformat(),
             reasons=("COMMERCIAL_AVAILABILITY_REQUIRED",),
         )
     if any(not c.evidence.usable(p) for c in v.commitments):
@@ -32,6 +33,7 @@ def assess_positioning(
         return PositioningResult(
             status="POSITIONING_UNKNOWN",
             starting_location=pos.location_id,
+            position_observed_at=pos.observed_at.isoformat(),
             reasons=("BALLAST_ROUTE_OR_SPEED_REQUIRED",),
         )
     days = (
@@ -49,6 +51,7 @@ def assess_positioning(
     return PositioningResult(
         status="KNOWN",
         starting_location=pos.location_id,
+        position_observed_at=pos.observed_at.isoformat(),
         distance_nm=distance,
         ballast_days=days,
         ballast_fuel_mt=fuel,

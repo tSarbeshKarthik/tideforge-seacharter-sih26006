@@ -370,7 +370,9 @@ class ProcurementPlanRequest(PlanningModel):
     review_dates: tuple[date, ...] = Field(default=(), max_length=10)
     quantity_step_mt: float = Field(gt=0)
     maximum_voyages: int = Field(default=6, ge=1, le=12)
-    spot_fixation_fractions: tuple[float, ...] = (0.0, 0.5, 1.0)
+    spot_fixation_fractions: tuple[float, ...] = Field(
+        default=(0.0, 0.5, 1.0), max_length=11
+    )
     offers: tuple[ContractOffer, ...] = Field(default=(), max_length=10)
     costs: tuple[CostInput, ...] = Field(default=(), max_length=200)
     reference_rates: tuple[ReferenceRate, ...] = Field(default=(), max_length=200)

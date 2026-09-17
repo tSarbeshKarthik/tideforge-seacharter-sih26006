@@ -233,6 +233,7 @@ export type PlannerPlanningVesselClass = "HANDYSIZE" | "SUPRAMAX" | "PANAMAX" | 
 export type PlannerPositioningResult = {
   readonly "status": "KNOWN" | "POSITIONING_UNKNOWN" | "UNAVAILABLE";
   readonly "starting_location"?: string | null;
+  readonly "position_observed_at"?: string | null;
   readonly "distance_nm"?: number | null;
   readonly "ballast_days"?: number | null;
   readonly "ballast_fuel_mt"?: number | null;

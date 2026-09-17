@@ -4,11 +4,14 @@ import Link from "next/link";
 import Image from "next/image";
 import localFont from "next/font/local";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { useDemo } from "@/components/demo-provider";
 import { presentationMode } from "@/lib/demo-model.mjs";
 import { record, records, textValue } from "@/lib/demo-ui";
+import { useOperator } from "./operator-provider";
+import { ModeBar, OperatorEvidence } from "./operator-views";
+import productStyles from "./operator.module.css";
 import styles from "./operations.module.css";
 
 const operationsSans = localFont({
@@ -31,6 +34,9 @@ const NAVIGATION = [
 
 function EvidenceDrawer({ close }: { close: () => void }) {
   const { data } = useDemo();
+  const { mode: productMode } = useOperator();
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => { dialog.current?.showModal(); }, []);
   const inputs = records(data?.referenceCase.classified_inputs);
   const observed = inputs.filter(
     (item) => item.classification === "AUTHORITATIVE_OBSERVED",
@@ -41,7 +47,7 @@ function EvidenceDrawer({ close }: { close: () => void }) {
   const unknown = inputs.filter((item) => item.classification === "UNKNOWN");
 
   return (
-    <div className="drawer-scrim" role="presentation" onMouseDown={close}>
+    <dialog ref={dialog} className={`drawer-scrim ${productStyles.dialog}`} aria-label="Evidence and provenance" onCancel={close} onClick={e => { if (e.target === e.currentTarget) close(); }}>
       <aside
         aria-label="Evidence and provenance"
         className="evidence-drawer"
@@ -56,6 +62,7 @@ function EvidenceDrawer({ close }: { close: () => void }) {
             ×
           </button>
         </div>
+        {productMode !== "REFERENCE DEMO" ? <OperatorEvidence /> : <>
         <div className="evidence-summary" aria-label="Evidence classification totals">
           <span><b>{observed.length}</b> observed</span>
           <span><b>{assumptions.length}</b> assumptions</span>
@@ -86,21 +93,28 @@ function EvidenceDrawer({ close }: { close: () => void }) {
             );
           })}
         </div>
+        </>}
       </aside>
-    </div>
+    </dialog>
   );
 }
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const { mode: productMode } = useOperator();
   const { data, status } = useDemo();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const evidenceButton = useRef<HTMLButtonElement>(null);
+  const closeDrawer = () => {
+    setDrawerOpen(false);
+    requestAnimationFrame(() => evidenceButton.current?.focus());
+  };
   const mode = presentationMode(data?.dataMode ?? "REFERENCE_ARTIFACT_FALLBACK");
 
   return (
     <div className={`app-frame ${styles.interface} ${operationsSans.variable}`}>
       <a className="skip-link" href="#main-content">Skip to main content</a>
-      <aside className="sidebar">
+      <aside className={`sidebar ${productStyles.navigation}`}>
         <Link className="brand" href="/" aria-label="TideForge home">
           {/* The official LandFree-derived TideForge wordmark remains the visual anchor. */}
           <Image
@@ -137,21 +151,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <header className="topbar">
           <div className="topbar-context">
             <span className="pulse-dot" aria-hidden="true" />
-            <span>TF-RC01</span>
-            <span>DBCT / Hay Point → Paradip</span>
+            <span>{productMode === "REFERENCE DEMO" ? "TF-RC01" : productMode}</span>
+            <span>{productMode === "REFERENCE DEMO" ? "DBCT / Hay Point → Paradip" : "Governed decision support"}</span>
           </div>
           <div className="topbar-actions">
             <span className={`connection-badge ${mode.tone}`}>
-              {status === "loading" ? "Connecting…" : mode.label}
+              {productMode === "REFERENCE DEMO" ? (status === "loading" ? "Connecting…" : mode.label) : "Default governed mode"}
             </span>
-            <button className="evidence-button" aria-expanded={drawerOpen} onClick={() => setDrawerOpen(true)}>
+            <button ref={evidenceButton} className="evidence-button" aria-expanded={drawerOpen} onClick={() => setDrawerOpen(true)}>
               Evidence <span>{data ? records(data.referenceCase.classified_inputs).length : "—"}</span>
             </button>
           </div>
         </header>
-        <main id="main-content" tabIndex={-1}>{children}</main>
+        <ModeBar /><main id="main-content" tabIndex={-1}>{children}</main>
       </div>
-      {drawerOpen ? <EvidenceDrawer close={() => setDrawerOpen(false)} /> : null}
+      {drawerOpen ? <EvidenceDrawer close={closeDrawer} /> : null}
     </div>
   );
 }

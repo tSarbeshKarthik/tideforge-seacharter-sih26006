@@ -32,7 +32,10 @@ export async function intelligenceFetch(
   const response = await fetch(`${API_BASE}${pathname}`, {
     method: body ? "POST" : "GET",
     body: body ? JSON.stringify(body) : undefined,
-    headers: body ? { "content-type": "application/json" } : undefined,
+    headers: {
+      ...(body ? { "content-type": "application/json" } : {}),
+      ...(process.env.TIDEFORGE_API_KEY ? { "x-tideforge-key": process.env.TIDEFORGE_API_KEY } : {}),
+    },
     cache: "no-store",
     signal: AbortSignal.timeout(4_000),
   });

@@ -1,0 +1,31 @@
+name: Governed public verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TIDEFORGE_INTERNAL_ML_MODEL: 'off'
+      SKBUILD_CMAKE_ARGS: '-DSKIP_CPP_BUILD=ON'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: services/intelligence/requirements-*.lock
+      - run: npm ci
+      - run: python -m pip install -r services/intelligence/requirements-routing-build.lock
+      - run: python -m pip install --no-build-isolation -r services/intelligence/requirements-demo.lock
+      - run: python -m pip install --no-deps -e 'services/intelligence[dev]'
+      - run: npm run verify
+      - run: python -m pip check
+      - run: npm audit --audit-level=moderate
+      - run: npx playwright install --with-deps chromium
+      - run: npm run web:e2e

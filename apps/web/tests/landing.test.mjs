@@ -48,7 +48,7 @@ test("all operational pages retain their original view and shared provider", asy
     assert.ok(content.includes(`return <${component} />`));
   }
   const layout = await read("../src/app/(operations)/layout.tsx");
-  assert.match(layout, /<DemoProvider><AppShell>\{children\}<\/AppShell><\/DemoProvider>/);
+  assert.match(layout, /<OperatorProvider><DemoProvider><AppShell><ProductView>\{children\}<\/ProductView><\/AppShell><\/DemoProvider><\/OperatorProvider>/);
   const shell = await read("../src/components/app-shell.tsx");
   assert.match(shell, /href: "\/freight-forecast", label: "Freight Forecast", code: "01"/);
   assert.match(shell, /href: "\/mission-control", label: "Mission Control", code: "02"/);

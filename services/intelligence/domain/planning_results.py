@@ -33,6 +33,7 @@ class PlanningFeasibilityResult(PlanningModel):
 class PositioningResult(PlanningModel):
     status: Literal["KNOWN", "POSITIONING_UNKNOWN", "UNAVAILABLE"]
     starting_location: str | None = None
+    position_observed_at: str | None = None
     distance_nm: float | None = None
     ballast_days: float | None = None
     ballast_fuel_mt: float | None = None

@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.0",
+  "validated_on": "2026-09-17",
+  "starting_commit": "a45d66f71290c686a178391b584566d16585fad6",
+  "release_commit_resolver": "git log -1 --format=%H -- docs/validation/external-readiness-final.md",
+  "evidence_classes": {
+    "real_evidence": [
+      "Archived provenance-backed port references; partial scope and no operational clearance",
+      "Historical H14 Panamax research evaluation; BASELINE_WINNER; research-only index points"
+    ],
+    "synthetic_reference_evidence": [
+      "TF-RC01 deterministic scenario and full output hashes",
+      "Synthetic route-rate pipeline, vessel, contract, schedule, rights and non-anticipativity tests",
+      "Synthetic browser rendering fixture; not an operational result"
+    ],
+    "unavailable_external_evidence": [
+      "Approved rights-cleared commercial route-rate model and fixture history for supported scope",
+      "Complete authoritative operational berth/handling facts across all destinations",
+      "Current source-backed vessels, commercial availability, positioning, cost lines and COA terms",
+      "Live AIS, weather and congestion feeds; calibrated joint scenario evidence"
+    ]
+  },
+  "tf_rc01": {
+    "recommendation": "FIX",
+    "fixation_fraction": 1.0,
+    "contract": "SPOT",
+    "strategy_id": "TF-RC01-SPOT-FIX-100",
+    "expected_cost_usd": 2116732.1627660645,
+    "cvar95_usd": 3455321.747863965,
+    "objective_usd": 2776968.5175503297,
+    "voyage_cost": "952659.5238357527546796256299",
+    "voyage_cost_per_mt": "12.70212698447670339572834173",
+    "scenario_count": 5000,
+    "seed": 26006,
+    "scenario_fingerprint": "23652f9e5123e2e03a5f9d03e292ef55be2f62b0407db5628ea7284e4c88821e",
+    "decision_output_sha256": "a6953df963993d65ba54c20d2040587a30eeb075095a1382fdce8b90f6f9a0ee",
+    "voyage_output_sha256": "aba70c075345885a23541580b9f9ad9368ff05d6bdc16684076b3ed7415761e8"
+  },
+  "verification": {
+    "python_tests": 906,
+    "frontend_unit_contract_tests": 76,
+    "browser_tests": 9,
+    "mypy_files": 115,
+    "npm_audit_vulnerabilities": 0,
+    "pip_check": "PASS",
+    "clean_environment": "Fresh public-file snapshot, independent Python venv and npm ci; no private assets",
+    "accessibility": "axe WCAG A/AA and 2.1 AA on operator form and dialog at 1280/390, populated synthetic result; keyboard Escape and focus return",
+    "platforms_executed": [
+      "macOS arm64, Python 3.12.10, Node 24.20.0, npm 11.19.0"
+    ],
+    "ci_defined": "Ubuntu Python 3.12 / Node 24; remote execution is separate from local verification"
+  },
+  "claims_allowed": [
+    "Governed route-rate evaluation architecture",
+    "Data-dependent multi-vessel, multi-voyage and contract optimization",
+    "Deterministic reference simulations and unknown handling",
+    "Persistent decision receipts and bounded APIs"
+  ],
+  "claims_prohibited": [
+    "Live commercial freight rate without connected evidence",
+    "Commercial model accuracy from synthetic tests",
+    "Operational port clearance or actual SAIL charter instructions",
+    "Live AIS availability or weather forecasting without adapters",
+    "Realized savings",
+    "Recovered canonical v8 artifact"
+  ],
+  "changed_files": [
+    ".env.example",
+    ".github/workflows/verify.yml",
+    ".gitignore",
+    "README.md",
+    "apps/web/src/app/(operations)/layout.tsx",
+    "apps/web/src/app/api/tideforge/planning-schema/route.ts",
+    "apps/web/src/app/api/tideforge/planning/[...path]/route.ts",
+    "apps/web/src/app/api/tideforge/research/route.ts",
+    "apps/web/src/components/app-shell.tsx",
+    "apps/web/src/components/demo-provider.tsx",
+    "apps/web/src/components/operator-provider.tsx",
+    "apps/web/src/components/operator-views.tsx",
+    "apps/web/src/components/operator.module.css",
+    "apps/web/src/lib/operator-types.ts",
+    "apps/web/src/lib/planning-state.d.mts",
+    "apps/web/src/lib/planning-state.mjs",
+    "apps/web/src/lib/server-data.ts",
+    "apps/web/tests/landing.test.mjs",
+    "apps/web/tests/planning-state.test.mjs",
+    "docs/deployment/sih-demo.md",
+    "docs/validation/external-readiness-final.json",
+    "docs/validation/external-readiness-final.md",
+    "package-lock.json",
+    "package.json",
+    "packages/domain/src/external-planning-v2.ts",
+    "playwright.config.ts",
+    "scripts/demo.py",
+    "services/intelligence/decision/api_boundary.py",
+    "services/intelligence/decision/ledger.py",
+    "services/intelligence/decision/planning_api.py",
+    "services/intelligence/decision/product_api.py",
+    "services/intelligence/domain/planning_inputs.py",
+    "services/intelligence/domain/planning_results.py",
+    "services/intelligence/main.py",
+    "services/intelligence/requirements-demo.lock",
+    "services/intelligence/tests/test_internal_v8.py",
+    "services/intelligence/tests/test_product_completion.py",
+    "services/intelligence/voyage/positioning.py",
+    "tests/e2e/fixtures/synthetic-plan.json",
+    "tests/e2e/operator.spec.ts"
+  ],
+  "ps_coverage": [
+    {
+      "id": "A",
+      "requirement": "Historical freight-market data",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "`forecasting/fixture_ingestion.py`, fixture contracts, archived H14 research; commercial history requires rights."
+    },
+    {
+      "id": "B",
+      "requirement": "Future freight outlook",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "`forecasting/route_rate/runtime.py`, rolling-origin evaluation and approved registry; UI MODEL REQUIRED gate."
+    },
+    {
+      "id": "C",
+      "requirement": "Handysize",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "`optimization/candidate_builder.py`, four-class operator selector; particulars required."
+    },
+    {
+      "id": "D",
+      "requirement": "Supramax",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Same candidate pipeline; synthetic tests allow Supramax to win."
+    },
+    {
+      "id": "E",
+      "requirement": "Panamax",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Same pipeline; TF-RC01 remains explicitly synthetic."
+    },
+    {
+      "id": "F",
+      "requirement": "Capesize",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Same pipeline; class never supplies invented physical particulars."
+    },
+    {
+      "id": "G",
+      "requirement": "Australia",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "`location-scope-v1.json`, country scope and separate DBCT/Hay Point identities."
+    },
+    {
+      "id": "H",
+      "requirement": "United States",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Country scope selectable; resolved origin evidence required."
+    },
+    {
+      "id": "I",
+      "requirement": "Mozambique",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Country scope selectable; resolved origin evidence required."
+    },
+    {
+      "id": "J",
+      "requirement": "Russia",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Country scope selectable; resolved origin evidence required."
+    },
+    {
+      "id": "K",
+      "requirement": "Indonesia",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Country scope selectable; resolved origin evidence required."
+    },
+    {
+      "id": "L",
+      "requirement": "Paradip",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Installed authoritative reference; custom-vessel constraints still apply."
+    },
+    {
+      "id": "M",
+      "requirement": "Visakhapatnam / Vizag",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Installed layered port reference; no booking clearance inferred."
+    },
+    {
+      "id": "N",
+      "requirement": "Gangavaram",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Selectable planning identity, operational evidence required."
+    },
+    {
+      "id": "O",
+      "requirement": "Gopalpur",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Selectable planning identity, operational evidence required."
+    },
+    {
+      "id": "P",
+      "requirement": "Dhamra",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Selectable planning identity, operational evidence required."
+    },
+    {
+      "id": "Q",
+      "requirement": "Sagar / Sandheads",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Two separate unresolved maritime-area identities, never verified berths."
+    },
+    {
+      "id": "R",
+      "requirement": "Haldia",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Selectable planning identity, operational evidence required."
+    },
+    {
+      "id": "S",
+      "requirement": "LOA",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Candidate constraint engine / existing authoritative feasibility, displayed evidence."
+    },
+    {
+      "id": "T",
+      "requirement": "Beam",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Same constraint-level assessment; UNKNOWN and REJECTED distinct."
+    },
+    {
+      "id": "U",
+      "requirement": "Draft",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Laden-draft and governed port/parcel constraints; no inferred clearance."
+    },
+    {
+      "id": "V",
+      "requirement": "Handling constraints",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Commodity, equipment/productivity and restrictions remain source dependent."
+    },
+    {
+      "id": "W",
+      "requirement": "Market-entry timing",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Bounded review dates, FIX/WAIT/PARTIAL strategies, no future oracle."
+    },
+    {
+      "id": "X",
+      "requirement": "Vessel selection",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Mixed-vessel schedule enumeration and deterministic ranking."
+    },
+    {
+      "id": "Y",
+      "requirement": "SPOT",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Explicit repeated SPOT comparison and residual exposure."
+    },
+    {
+      "id": "Z",
+      "requirement": "Short/medium multi-voyage",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Complete supplied COA terms, partial coverage, floating/fixed prices; no forced COA winner."
+    },
+    {
+      "id": "AA",
+      "requirement": "Idle/waiting",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Supplied costs and joint scenarios, distinct risk metrics."
+    },
+    {
+      "id": "AB",
+      "requirement": "Repositioning",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "`voyage/positioning.py`, known/unknown position, timestamps, ballast and availability."
+    },
+    {
+      "id": "AC",
+      "requirement": "Risk warnings",
+      "classification": "IMPLEMENTED",
+      "evidence": "Expected cost, economic CVaR95, nullable monetized CVaR, shortfall/late frequencies and assumption labels."
+    },
+    {
+      "id": "AD",
+      "requirement": "Bulk procurement planning",
+      "classification": "IMPLEMENTED \u2014 DATA DEPENDENT",
+      "evidence": "Cargo-conserving multi-voyage search, demand and optional inventory constraints."
+    },
+    {
+      "id": "AE",
+      "requirement": "Explainability",
+      "classification": "IMPLEMENTED",
+      "evidence": "`decision/planning_explanations.py`, backend reasons, rejection and computed break-even outputs."
+    },
+    {
+      "id": "AF",
+      "requirement": "Operator dashboard",
+      "classification": "IMPLEMENTED",
+      "evidence": "`operator-provider.tsx`, `operator-views.tsx`, six existing routes, explicit modes."
+    },
+    {
+      "id": "AG",
+      "requirement": "Scenario testing",
+      "classification": "IMPLEMENTED",
+      "evidence": "`simulation/joint_scenarios.py`, eight dimensions, common draws, seed/count and convergence diagnostics."
+    },
+    {
+      "id": "AH",
+      "requirement": "Provenance/governance",
+      "classification": "IMPLEMENTED",
+      "evidence": "Rights/availability gates, fingerprints, isolated sources, durable append-only ledger and bounded APIs."
+    }
+  ]
+}

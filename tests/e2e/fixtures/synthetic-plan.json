@@ -1,0 +1,2374 @@
+{
+  "schema_version": "2.0",
+  "methodology": "external-planning-2.0",
+  "plan_id": "ad8573b8bbb6c7a00537a90c",
+  "request_id": "SYNTHETIC-TEST-PROCUREMENT",
+  "as_of": "2026-06-01T00:00:00+00:00",
+  "mode": "REFERENCE_DEMO",
+  "status": "PLANNING_ONLY",
+  "recommendation": {
+    "alternative_id": "16d8b9b54aca140bda9aa323",
+    "action": "FIX_NOW",
+    "contract_structure": "REPEATED_SPOT",
+    "voyages": [
+      {
+        "voyage_id": "V1",
+        "candidate_id": "86a31393418f0ed2ad8ab016",
+        "vessel_id": "PANAMAX",
+        "vessel_class": "PANAMAX",
+        "route": {
+          "origin_location_id": "SYNTHETIC-ORIGIN",
+          "destination_location_id": "SYNTHETIC-DESTINATION",
+          "origin_berth_id": "TEST-1",
+          "destination_berth_id": "TEST-1",
+          "route_definition_version": "test-route-v1"
+        },
+        "cargo_mt": 100.0,
+        "loading_date": "2026-06-15",
+        "arrival_date": "2026-06-18",
+        "cycle_end": "2026-06-22",
+        "contract_offer_id": null,
+        "contract_quantity_mt": 0.0,
+        "price_fixed_fraction": 1.0,
+        "capacity_coverage_fraction": 0.0,
+        "spot_review_date": "2026-06-01",
+        "waiting_days": 0.0,
+        "idle_days": 14.0
+      }
+    ],
+    "price_fixation_fraction": 1.0,
+    "capacity_coverage_fraction": 0.0,
+    "residual_spot_exposure_fraction": 1.0,
+    "risk": {
+      "expected_economic_cost_usd": 2100.0,
+      "expected_cost_per_delivered_tonne": 21.0,
+      "economic_cost_cvar95_usd": 2100.0,
+      "expected_monetized_loss_usd": null,
+      "monetized_loss_cvar95_usd": null,
+      "expected_shortfall_mt": 0.0,
+      "shortfall_probability": 0.0,
+      "late_delivery_probability": 0.0,
+      "expected_waiting_days": 0.0,
+      "expected_idle_days": 14.0,
+      "expected_delay_days": 0.0,
+      "storage_violation_probability": 0.0,
+      "expected_delivered_mt": 100.0,
+      "objective_usd": 2100.0,
+      "objective_components_usd": {
+        "expected_economic_cost": 2100.0,
+        "economic_tail_premium": 0.0,
+        "expected_consequence": 0.0,
+        "monetized_tail_premium": 0.0,
+        "unresolved_research_penalty": 0.0
+      },
+      "frequency_interpretation": "ASSUMPTION_OR_STRESS"
+    },
+    "economics": [
+      {
+        "completeness": "COMPLETE",
+        "total_usd": 2100.0,
+        "included": [
+          "QUOTED_FREIGHT",
+          "PORT",
+          "BALLAST"
+        ],
+        "excluded": [],
+        "embedded_in_freight": [
+          "BUNKER",
+          "HIRE",
+          "WAITING",
+          "CARGO_HANDLING",
+          "INSURANCE",
+          "PENALTIES"
+        ],
+        "assumed": [
+          "PORT",
+          "BALLAST"
+        ],
+        "unresolved": [],
+        "component_costs_usd": {
+          "QUOTED_FREIGHT": 2000.0,
+          "PORT": 100.0,
+          "BALLAST": 0.0,
+          "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+        }
+      }
+    ],
+    "unresolved_reasons": [],
+    "forecasts": [],
+    "half_sample_objective_usd": 2100.0,
+    "half_sample_expected_cost_usd": 2100.0,
+    "half_sample_cvar95_usd": 2100.0
+  },
+  "candidates": [
+    {
+      "candidate_id": "86a31393418f0ed2ad8ab016",
+      "vessel_id": "PANAMAX",
+      "vessel_class": "PANAMAX",
+      "route": {
+        "origin_location_id": "SYNTHETIC-ORIGIN",
+        "destination_location_id": "SYNTHETIC-DESTINATION",
+        "origin_berth_id": "TEST-1",
+        "destination_berth_id": "TEST-1",
+        "route_definition_version": "test-route-v1"
+      },
+      "vessel_particulars": {
+        "id": "3182bdf7-c893-5c4f-894e-8711223bb128",
+        "imo_number": null,
+        "name": "SYNTHETIC PANAMAX",
+        "size_class": "PANAMAX",
+        "deadweight_tonnes": 110.0,
+        "loa_metres": 150.0,
+        "beam_metres": 20.0,
+        "draft_laden_metres": 8.0,
+        "speed_laden_knots": 10.0,
+        "fuel_consumption_mt_per_day": null,
+        "flag_iso2": null,
+        "provenance": {
+          "source_name": null,
+          "source_url": null,
+          "publisher": null,
+          "retrieved_at": null,
+          "effective_date": null,
+          "license_class": null,
+          "quality_class": "UNKNOWN",
+          "is_synthetic": false,
+          "notes": "Provenance not yet established."
+        },
+        "notes": null
+      },
+      "profile_kind": "PLANNING_PROFILE",
+      "feasibility": {
+        "status": "FEASIBLE",
+        "constraints": [
+          {
+            "name": "LOA",
+            "status": "FEASIBLE",
+            "reason": "LOA: supplied=150.0, limit=200.0",
+            "evidence_reference": "test://synthetic-planning-assumption"
+          },
+          {
+            "name": "BEAM",
+            "status": "FEASIBLE",
+            "reason": "BEAM: supplied=20.0, limit=35.0",
+            "evidence_reference": "test://synthetic-planning-assumption"
+          },
+          {
+            "name": "DRAFT",
+            "status": "FEASIBLE",
+            "reason": "DRAFT: supplied=8.0, limit=12.0",
+            "evidence_reference": "test://synthetic-planning-assumption"
+          },
+          {
+            "name": "DWT",
+            "status": "FEASIBLE",
+            "reason": "DWT: supplied=110.0, limit=150.0",
+            "evidence_reference": "test://synthetic-planning-assumption"
+          },
+          {
+            "name": "COMMODITY",
+            "status": "FEASIBLE",
+            "reason": "COMMODITY evidence=True",
+            "evidence_reference": "test://synthetic-planning-assumption"
+          },
+          {
+            "name": "EQUIPMENT",
+            "status": "FEASIBLE",
+            "reason": "EQUIPMENT evidence=True",
+            "evidence_reference": "test://synthetic-planning-assumption"
+          },
+          {
+            "name": "HANDLING_RATE",
+            "status": "FEASIBLE",
+            "reason": "HANDLING_RATE evidence=True",
+            "evidence_reference": "test://synthetic-planning-assumption"
+          },
+          {
+            "name": "LOA",
+            "status": "FEASIBLE",
+            "reason": "LOA: supplied=150.0, limit=200.0",
+            "evidence_reference": "test://synthetic-planning-assumption"
+          },
+          {
+            "name": "BEAM",
+            "status": "FEASIBLE",
+            "reason": "BEAM: supplied=20.0, limit=35.0",
+            "evidence_reference": "test://synthetic-planning-assumption"
+          },
+          {
+            "name": "DRAFT",
+            "status": "FEASIBLE",
+            "reason": "DRAFT: supplied=8.0, limit=12.0",
+            "evidence_reference": "test://synthetic-planning-assumption"
+          },
+          {
+            "name": "DWT",
+            "status": "FEASIBLE",
+            "reason": "DWT: supplied=110.0, limit=150.0",
+            "evidence_reference": "test://synthetic-planning-assumption"
+          },
+          {
+            "name": "COMMODITY",
+            "status": "FEASIBLE",
+            "reason": "COMMODITY evidence=True",
+            "evidence_reference": "test://synthetic-planning-assumption"
+          },
+          {
+            "name": "EQUIPMENT",
+            "status": "FEASIBLE",
+            "reason": "EQUIPMENT evidence=True",
+            "evidence_reference": "test://synthetic-planning-assumption"
+          },
+          {
+            "name": "HANDLING_RATE",
+            "status": "FEASIBLE",
+            "reason": "HANDLING_RATE evidence=True",
+            "evidence_reference": "test://synthetic-planning-assumption"
+          }
+        ],
+        "conditions": [],
+        "booking_clearance": false
+      },
+      "parcel": {
+        "usable_capacity_mt": 100.0,
+        "cargo_carried_mt": 100.0,
+        "unused_capacity_mt": 0.0,
+        "residual_requirement_mt": 0.0,
+        "number_of_voyages": 1,
+        "parcel_efficiency": 1.0,
+        "can_fulfill": true
+      },
+      "route_distance_nm": 240.0,
+      "route_evidence": "test://synthetic-planning-assumption",
+      "route_label": "SYNTHETIC_TEST_DISTANCE",
+      "positioning": {
+        "status": "KNOWN",
+        "starting_location": "SYNTHETIC-ORIGIN",
+        "position_observed_at": "2026-06-01T00:00:00+00:00",
+        "distance_nm": 0.0,
+        "ballast_days": 0.0,
+        "ballast_fuel_mt": 0.0,
+        "ballast_cost_usd": 0.0,
+        "available_at_loading": "2026-06-01",
+        "idle_days": null,
+        "idle_cost_usd": null,
+        "alternative_employment": "INPUT_REQUIRED",
+        "reasons": [],
+        "evidence": [
+          "SAME_KNOWN_LOCATION",
+          "test://synthetic-planning-assumption"
+        ]
+      },
+      "turnaround_days": 3.0,
+      "waiting_days": 0.0,
+      "forecasts": [],
+      "forecast_status": "SYNTHETIC_REFERENCE",
+      "economics_status": "COMPLETE",
+      "risk_ready": true,
+      "blocked_reasons": [],
+      "evidence": [
+        {
+          "reference": "test://synthetic-planning-assumption",
+          "available_at": "2026-05-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z",
+          "quality": "SYNTHETIC",
+          "operational_use": false,
+          "assumption": true
+        }
+      ]
+    }
+  ],
+  "alternatives": [
+    {
+      "alternative_id": "16d8b9b54aca140bda9aa323",
+      "action": "FIX_NOW",
+      "contract_structure": "REPEATED_SPOT",
+      "voyages": [
+        {
+          "voyage_id": "V1",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 100.0,
+          "loading_date": "2026-06-15",
+          "arrival_date": "2026-06-18",
+          "cycle_end": "2026-06-22",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 1.0,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-01",
+          "waiting_days": 0.0,
+          "idle_days": 14.0
+        }
+      ],
+      "price_fixation_fraction": 1.0,
+      "capacity_coverage_fraction": 0.0,
+      "residual_spot_exposure_fraction": 1.0,
+      "risk": {
+        "expected_economic_cost_usd": 2100.0,
+        "expected_cost_per_delivered_tonne": 21.0,
+        "economic_cost_cvar95_usd": 2100.0,
+        "expected_monetized_loss_usd": null,
+        "monetized_loss_cvar95_usd": null,
+        "expected_shortfall_mt": 0.0,
+        "shortfall_probability": 0.0,
+        "late_delivery_probability": 0.0,
+        "expected_waiting_days": 0.0,
+        "expected_idle_days": 14.0,
+        "expected_delay_days": 0.0,
+        "storage_violation_probability": 0.0,
+        "expected_delivered_mt": 100.0,
+        "objective_usd": 2100.0,
+        "objective_components_usd": {
+          "expected_economic_cost": 2100.0,
+          "economic_tail_premium": 0.0,
+          "expected_consequence": 0.0,
+          "monetized_tail_premium": 0.0,
+          "unresolved_research_penalty": 0.0
+        },
+        "frequency_interpretation": "ASSUMPTION_OR_STRESS"
+      },
+      "economics": [
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 2100.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 2000.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        }
+      ],
+      "unresolved_reasons": [],
+      "forecasts": [],
+      "half_sample_objective_usd": 2100.0,
+      "half_sample_expected_cost_usd": 2100.0,
+      "half_sample_cvar95_usd": 2100.0
+    },
+    {
+      "alternative_id": "92925b76e029270a582fa7b8",
+      "action": "FIX_NOW",
+      "contract_structure": "REPEATED_SPOT",
+      "voyages": [
+        {
+          "voyage_id": "V1",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 100.0,
+          "loading_date": "2026-06-05",
+          "arrival_date": "2026-06-08",
+          "cycle_end": "2026-06-12",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 1.0,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-01",
+          "waiting_days": 0.0,
+          "idle_days": 4.0
+        }
+      ],
+      "price_fixation_fraction": 1.0,
+      "capacity_coverage_fraction": 0.0,
+      "residual_spot_exposure_fraction": 1.0,
+      "risk": {
+        "expected_economic_cost_usd": 2100.0,
+        "expected_cost_per_delivered_tonne": 21.0,
+        "economic_cost_cvar95_usd": 2100.0,
+        "expected_monetized_loss_usd": null,
+        "monetized_loss_cvar95_usd": null,
+        "expected_shortfall_mt": 0.0,
+        "shortfall_probability": 0.0,
+        "late_delivery_probability": 0.0,
+        "expected_waiting_days": 0.0,
+        "expected_idle_days": 4.0,
+        "expected_delay_days": 0.0,
+        "storage_violation_probability": 0.0,
+        "expected_delivered_mt": 100.0,
+        "objective_usd": 2100.0,
+        "objective_components_usd": {
+          "expected_economic_cost": 2100.0,
+          "economic_tail_premium": 0.0,
+          "expected_consequence": 0.0,
+          "monetized_tail_premium": 0.0,
+          "unresolved_research_penalty": 0.0
+        },
+        "frequency_interpretation": "ASSUMPTION_OR_STRESS"
+      },
+      "economics": [
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 2100.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 2000.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        }
+      ],
+      "unresolved_reasons": [],
+      "forecasts": [],
+      "half_sample_objective_usd": 2100.0,
+      "half_sample_expected_cost_usd": 2100.0,
+      "half_sample_cvar95_usd": 2100.0
+    },
+    {
+      "alternative_id": "b49dec599ebd4a9c466a685b",
+      "action": "FIX_NOW",
+      "contract_structure": "REPEATED_SPOT",
+      "voyages": [
+        {
+          "voyage_id": "V1",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 50.0,
+          "loading_date": "2026-06-05",
+          "arrival_date": "2026-06-08",
+          "cycle_end": "2026-06-12",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 1.0,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-01",
+          "waiting_days": 0.0,
+          "idle_days": 4.0
+        },
+        {
+          "voyage_id": "V2",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 50.0,
+          "loading_date": "2026-06-15",
+          "arrival_date": "2026-06-18",
+          "cycle_end": "2026-06-22",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 1.0,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-01",
+          "waiting_days": 0.0,
+          "idle_days": 3.0
+        }
+      ],
+      "price_fixation_fraction": 1.0,
+      "capacity_coverage_fraction": 0.0,
+      "residual_spot_exposure_fraction": 1.0,
+      "risk": {
+        "expected_economic_cost_usd": 2200.0,
+        "expected_cost_per_delivered_tonne": 22.0,
+        "economic_cost_cvar95_usd": 2200.0,
+        "expected_monetized_loss_usd": null,
+        "monetized_loss_cvar95_usd": null,
+        "expected_shortfall_mt": 0.0,
+        "shortfall_probability": 0.0,
+        "late_delivery_probability": 0.0,
+        "expected_waiting_days": 0.0,
+        "expected_idle_days": 7.0,
+        "expected_delay_days": 0.0,
+        "storage_violation_probability": 0.0,
+        "expected_delivered_mt": 100.0,
+        "objective_usd": 2200.0,
+        "objective_components_usd": {
+          "expected_economic_cost": 2200.0,
+          "economic_tail_premium": 0.0,
+          "expected_consequence": 0.0,
+          "monetized_tail_premium": 0.0,
+          "unresolved_research_penalty": 0.0
+        },
+        "frequency_interpretation": "ASSUMPTION_OR_STRESS"
+      },
+      "economics": [
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 1100.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 1000.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        },
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 1100.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 1000.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        }
+      ],
+      "unresolved_reasons": [],
+      "forecasts": [],
+      "half_sample_objective_usd": 2200.0,
+      "half_sample_expected_cost_usd": 2200.0,
+      "half_sample_cvar95_usd": 2200.0
+    },
+    {
+      "alternative_id": "4c794951f42480e2f87bb9c9",
+      "action": "PARTIAL_FIX",
+      "contract_structure": "REPEATED_SPOT",
+      "voyages": [
+        {
+          "voyage_id": "V1",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 50.0,
+          "loading_date": "2026-06-05",
+          "arrival_date": "2026-06-08",
+          "cycle_end": "2026-06-12",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 1.0,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-01",
+          "waiting_days": 0.0,
+          "idle_days": 4.0
+        },
+        {
+          "voyage_id": "V2",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 50.0,
+          "loading_date": "2026-06-15",
+          "arrival_date": "2026-06-18",
+          "cycle_end": "2026-06-22",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 0.5,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-03",
+          "waiting_days": 0.0,
+          "idle_days": 3.0
+        }
+      ],
+      "price_fixation_fraction": 0.75,
+      "capacity_coverage_fraction": 0.0,
+      "residual_spot_exposure_fraction": 1.0,
+      "risk": {
+        "expected_economic_cost_usd": 2325.0,
+        "expected_cost_per_delivered_tonne": 23.25,
+        "economic_cost_cvar95_usd": 2325.0,
+        "expected_monetized_loss_usd": null,
+        "monetized_loss_cvar95_usd": null,
+        "expected_shortfall_mt": 0.0,
+        "shortfall_probability": 0.0,
+        "late_delivery_probability": 0.0,
+        "expected_waiting_days": 0.0,
+        "expected_idle_days": 7.0,
+        "expected_delay_days": 0.0,
+        "storage_violation_probability": 0.0,
+        "expected_delivered_mt": 100.0,
+        "objective_usd": 2325.0,
+        "objective_components_usd": {
+          "expected_economic_cost": 2325.0,
+          "economic_tail_premium": 0.0,
+          "expected_consequence": 0.0,
+          "monetized_tail_premium": 0.0,
+          "unresolved_research_penalty": 0.0
+        },
+        "frequency_interpretation": "ASSUMPTION_OR_STRESS"
+      },
+      "economics": [
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 1100.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 1000.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        },
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 1225.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 1125.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        }
+      ],
+      "unresolved_reasons": [],
+      "forecasts": [],
+      "half_sample_objective_usd": 2325.0,
+      "half_sample_expected_cost_usd": 2325.0,
+      "half_sample_cvar95_usd": 2325.0
+    },
+    {
+      "alternative_id": "88f6db227f2d3b9c59f30f3e",
+      "action": "PARTIAL_FIX",
+      "contract_structure": "REPEATED_SPOT",
+      "voyages": [
+        {
+          "voyage_id": "V1",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 50.0,
+          "loading_date": "2026-06-05",
+          "arrival_date": "2026-06-08",
+          "cycle_end": "2026-06-12",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 0.5,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-03",
+          "waiting_days": 0.0,
+          "idle_days": 4.0
+        },
+        {
+          "voyage_id": "V2",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 50.0,
+          "loading_date": "2026-06-15",
+          "arrival_date": "2026-06-18",
+          "cycle_end": "2026-06-22",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 1.0,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-01",
+          "waiting_days": 0.0,
+          "idle_days": 3.0
+        }
+      ],
+      "price_fixation_fraction": 0.75,
+      "capacity_coverage_fraction": 0.0,
+      "residual_spot_exposure_fraction": 1.0,
+      "risk": {
+        "expected_economic_cost_usd": 2325.0,
+        "expected_cost_per_delivered_tonne": 23.25,
+        "economic_cost_cvar95_usd": 2325.0,
+        "expected_monetized_loss_usd": null,
+        "monetized_loss_cvar95_usd": null,
+        "expected_shortfall_mt": 0.0,
+        "shortfall_probability": 0.0,
+        "late_delivery_probability": 0.0,
+        "expected_waiting_days": 0.0,
+        "expected_idle_days": 7.0,
+        "expected_delay_days": 0.0,
+        "storage_violation_probability": 0.0,
+        "expected_delivered_mt": 100.0,
+        "objective_usd": 2325.0,
+        "objective_components_usd": {
+          "expected_economic_cost": 2325.0,
+          "economic_tail_premium": 0.0,
+          "expected_consequence": 0.0,
+          "monetized_tail_premium": 0.0,
+          "unresolved_research_penalty": 0.0
+        },
+        "frequency_interpretation": "ASSUMPTION_OR_STRESS"
+      },
+      "economics": [
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 1225.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 1125.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        },
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 1100.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 1000.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        }
+      ],
+      "unresolved_reasons": [],
+      "forecasts": [],
+      "half_sample_objective_usd": 2325.0,
+      "half_sample_expected_cost_usd": 2325.0,
+      "half_sample_cvar95_usd": 2325.0
+    },
+    {
+      "alternative_id": "743116c282134aebf697f5dc",
+      "action": "PARTIAL_FIX",
+      "contract_structure": "REPEATED_SPOT",
+      "voyages": [
+        {
+          "voyage_id": "V1",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 100.0,
+          "loading_date": "2026-06-05",
+          "arrival_date": "2026-06-08",
+          "cycle_end": "2026-06-12",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 0.5,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-03",
+          "waiting_days": 0.0,
+          "idle_days": 4.0
+        }
+      ],
+      "price_fixation_fraction": 0.5,
+      "capacity_coverage_fraction": 0.0,
+      "residual_spot_exposure_fraction": 1.0,
+      "risk": {
+        "expected_economic_cost_usd": 2350.0,
+        "expected_cost_per_delivered_tonne": 23.5,
+        "economic_cost_cvar95_usd": 2350.0,
+        "expected_monetized_loss_usd": null,
+        "monetized_loss_cvar95_usd": null,
+        "expected_shortfall_mt": 0.0,
+        "shortfall_probability": 0.0,
+        "late_delivery_probability": 0.0,
+        "expected_waiting_days": 0.0,
+        "expected_idle_days": 4.0,
+        "expected_delay_days": 0.0,
+        "storage_violation_probability": 0.0,
+        "expected_delivered_mt": 100.0,
+        "objective_usd": 2350.0,
+        "objective_components_usd": {
+          "expected_economic_cost": 2350.0,
+          "economic_tail_premium": 0.0,
+          "expected_consequence": 0.0,
+          "monetized_tail_premium": 0.0,
+          "unresolved_research_penalty": 0.0
+        },
+        "frequency_interpretation": "ASSUMPTION_OR_STRESS"
+      },
+      "economics": [
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 2350.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 2250.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        }
+      ],
+      "unresolved_reasons": [],
+      "forecasts": [],
+      "half_sample_objective_usd": 2350.0,
+      "half_sample_expected_cost_usd": 2350.0,
+      "half_sample_cvar95_usd": 2350.0
+    },
+    {
+      "alternative_id": "f7dedc514bb7be531fdfd13e",
+      "action": "PARTIAL_FIX",
+      "contract_structure": "REPEATED_SPOT",
+      "voyages": [
+        {
+          "voyage_id": "V1",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 100.0,
+          "loading_date": "2026-06-15",
+          "arrival_date": "2026-06-18",
+          "cycle_end": "2026-06-22",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 0.5,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-03",
+          "waiting_days": 0.0,
+          "idle_days": 14.0
+        }
+      ],
+      "price_fixation_fraction": 0.5,
+      "capacity_coverage_fraction": 0.0,
+      "residual_spot_exposure_fraction": 1.0,
+      "risk": {
+        "expected_economic_cost_usd": 2350.0,
+        "expected_cost_per_delivered_tonne": 23.5,
+        "economic_cost_cvar95_usd": 2350.0,
+        "expected_monetized_loss_usd": null,
+        "monetized_loss_cvar95_usd": null,
+        "expected_shortfall_mt": 0.0,
+        "shortfall_probability": 0.0,
+        "late_delivery_probability": 0.0,
+        "expected_waiting_days": 0.0,
+        "expected_idle_days": 14.0,
+        "expected_delay_days": 0.0,
+        "storage_violation_probability": 0.0,
+        "expected_delivered_mt": 100.0,
+        "objective_usd": 2350.0,
+        "objective_components_usd": {
+          "expected_economic_cost": 2350.0,
+          "economic_tail_premium": 0.0,
+          "expected_consequence": 0.0,
+          "monetized_tail_premium": 0.0,
+          "unresolved_research_penalty": 0.0
+        },
+        "frequency_interpretation": "ASSUMPTION_OR_STRESS"
+      },
+      "economics": [
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 2350.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 2250.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        }
+      ],
+      "unresolved_reasons": [],
+      "forecasts": [],
+      "half_sample_objective_usd": 2350.0,
+      "half_sample_expected_cost_usd": 2350.0,
+      "half_sample_cvar95_usd": 2350.0
+    },
+    {
+      "alternative_id": "9054b21e2cd5f5d82249668a",
+      "action": "PARTIAL_FIX",
+      "contract_structure": "REPEATED_SPOT",
+      "voyages": [
+        {
+          "voyage_id": "V1",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 50.0,
+          "loading_date": "2026-06-05",
+          "arrival_date": "2026-06-08",
+          "cycle_end": "2026-06-12",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 0.5,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-03",
+          "waiting_days": 0.0,
+          "idle_days": 4.0
+        },
+        {
+          "voyage_id": "V2",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 50.0,
+          "loading_date": "2026-06-15",
+          "arrival_date": "2026-06-18",
+          "cycle_end": "2026-06-22",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 0.5,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-03",
+          "waiting_days": 0.0,
+          "idle_days": 3.0
+        }
+      ],
+      "price_fixation_fraction": 0.5,
+      "capacity_coverage_fraction": 0.0,
+      "residual_spot_exposure_fraction": 1.0,
+      "risk": {
+        "expected_economic_cost_usd": 2450.0,
+        "expected_cost_per_delivered_tonne": 24.5,
+        "economic_cost_cvar95_usd": 2450.0,
+        "expected_monetized_loss_usd": null,
+        "monetized_loss_cvar95_usd": null,
+        "expected_shortfall_mt": 0.0,
+        "shortfall_probability": 0.0,
+        "late_delivery_probability": 0.0,
+        "expected_waiting_days": 0.0,
+        "expected_idle_days": 7.0,
+        "expected_delay_days": 0.0,
+        "storage_violation_probability": 0.0,
+        "expected_delivered_mt": 100.0,
+        "objective_usd": 2450.0,
+        "objective_components_usd": {
+          "expected_economic_cost": 2450.0,
+          "economic_tail_premium": 0.0,
+          "expected_consequence": 0.0,
+          "monetized_tail_premium": 0.0,
+          "unresolved_research_penalty": 0.0
+        },
+        "frequency_interpretation": "ASSUMPTION_OR_STRESS"
+      },
+      "economics": [
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 1225.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 1125.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        },
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 1225.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 1125.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        }
+      ],
+      "unresolved_reasons": [],
+      "forecasts": [],
+      "half_sample_objective_usd": 2450.0,
+      "half_sample_expected_cost_usd": 2450.0,
+      "half_sample_cvar95_usd": 2450.0
+    },
+    {
+      "alternative_id": "99522a7d9510b2bbbe56a482",
+      "action": "PARTIAL_FIX",
+      "contract_structure": "REPEATED_SPOT",
+      "voyages": [
+        {
+          "voyage_id": "V1",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 50.0,
+          "loading_date": "2026-06-05",
+          "arrival_date": "2026-06-08",
+          "cycle_end": "2026-06-12",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 1.0,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-01",
+          "waiting_days": 0.0,
+          "idle_days": 4.0
+        },
+        {
+          "voyage_id": "V2",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 50.0,
+          "loading_date": "2026-06-15",
+          "arrival_date": "2026-06-18",
+          "cycle_end": "2026-06-22",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 0.0,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-03",
+          "waiting_days": 0.0,
+          "idle_days": 3.0
+        }
+      ],
+      "price_fixation_fraction": 0.5,
+      "capacity_coverage_fraction": 0.0,
+      "residual_spot_exposure_fraction": 1.0,
+      "risk": {
+        "expected_economic_cost_usd": 2450.0,
+        "expected_cost_per_delivered_tonne": 24.5,
+        "economic_cost_cvar95_usd": 2450.0,
+        "expected_monetized_loss_usd": null,
+        "monetized_loss_cvar95_usd": null,
+        "expected_shortfall_mt": 0.0,
+        "shortfall_probability": 0.0,
+        "late_delivery_probability": 0.0,
+        "expected_waiting_days": 0.0,
+        "expected_idle_days": 7.0,
+        "expected_delay_days": 0.0,
+        "storage_violation_probability": 0.0,
+        "expected_delivered_mt": 100.0,
+        "objective_usd": 2450.0,
+        "objective_components_usd": {
+          "expected_economic_cost": 2450.0,
+          "economic_tail_premium": 0.0,
+          "expected_consequence": 0.0,
+          "monetized_tail_premium": 0.0,
+          "unresolved_research_penalty": 0.0
+        },
+        "frequency_interpretation": "ASSUMPTION_OR_STRESS"
+      },
+      "economics": [
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 1100.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 1000.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        },
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 1350.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 1250.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        }
+      ],
+      "unresolved_reasons": [],
+      "forecasts": [],
+      "half_sample_objective_usd": 2450.0,
+      "half_sample_expected_cost_usd": 2450.0,
+      "half_sample_cvar95_usd": 2450.0
+    },
+    {
+      "alternative_id": "f296a3fa4c8d835643fcaf62",
+      "action": "PARTIAL_FIX",
+      "contract_structure": "REPEATED_SPOT",
+      "voyages": [
+        {
+          "voyage_id": "V1",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 50.0,
+          "loading_date": "2026-06-05",
+          "arrival_date": "2026-06-08",
+          "cycle_end": "2026-06-12",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 0.0,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-03",
+          "waiting_days": 0.0,
+          "idle_days": 4.0
+        },
+        {
+          "voyage_id": "V2",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 50.0,
+          "loading_date": "2026-06-15",
+          "arrival_date": "2026-06-18",
+          "cycle_end": "2026-06-22",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 1.0,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-01",
+          "waiting_days": 0.0,
+          "idle_days": 3.0
+        }
+      ],
+      "price_fixation_fraction": 0.5,
+      "capacity_coverage_fraction": 0.0,
+      "residual_spot_exposure_fraction": 1.0,
+      "risk": {
+        "expected_economic_cost_usd": 2450.0,
+        "expected_cost_per_delivered_tonne": 24.5,
+        "economic_cost_cvar95_usd": 2450.0,
+        "expected_monetized_loss_usd": null,
+        "monetized_loss_cvar95_usd": null,
+        "expected_shortfall_mt": 0.0,
+        "shortfall_probability": 0.0,
+        "late_delivery_probability": 0.0,
+        "expected_waiting_days": 0.0,
+        "expected_idle_days": 7.0,
+        "expected_delay_days": 0.0,
+        "storage_violation_probability": 0.0,
+        "expected_delivered_mt": 100.0,
+        "objective_usd": 2450.0,
+        "objective_components_usd": {
+          "expected_economic_cost": 2450.0,
+          "economic_tail_premium": 0.0,
+          "expected_consequence": 0.0,
+          "monetized_tail_premium": 0.0,
+          "unresolved_research_penalty": 0.0
+        },
+        "frequency_interpretation": "ASSUMPTION_OR_STRESS"
+      },
+      "economics": [
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 1350.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 1250.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        },
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 1100.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 1000.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        }
+      ],
+      "unresolved_reasons": [],
+      "forecasts": [],
+      "half_sample_objective_usd": 2450.0,
+      "half_sample_expected_cost_usd": 2450.0,
+      "half_sample_cvar95_usd": 2450.0
+    },
+    {
+      "alternative_id": "755078b74fe951ad6e330c00",
+      "action": "PARTIAL_FIX",
+      "contract_structure": "REPEATED_SPOT",
+      "voyages": [
+        {
+          "voyage_id": "V1",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 50.0,
+          "loading_date": "2026-06-05",
+          "arrival_date": "2026-06-08",
+          "cycle_end": "2026-06-12",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 0.0,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-03",
+          "waiting_days": 0.0,
+          "idle_days": 4.0
+        },
+        {
+          "voyage_id": "V2",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 50.0,
+          "loading_date": "2026-06-15",
+          "arrival_date": "2026-06-18",
+          "cycle_end": "2026-06-22",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 0.5,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-03",
+          "waiting_days": 0.0,
+          "idle_days": 3.0
+        }
+      ],
+      "price_fixation_fraction": 0.25,
+      "capacity_coverage_fraction": 0.0,
+      "residual_spot_exposure_fraction": 1.0,
+      "risk": {
+        "expected_economic_cost_usd": 2575.0,
+        "expected_cost_per_delivered_tonne": 25.75,
+        "economic_cost_cvar95_usd": 2575.0,
+        "expected_monetized_loss_usd": null,
+        "monetized_loss_cvar95_usd": null,
+        "expected_shortfall_mt": 0.0,
+        "shortfall_probability": 0.0,
+        "late_delivery_probability": 0.0,
+        "expected_waiting_days": 0.0,
+        "expected_idle_days": 7.0,
+        "expected_delay_days": 0.0,
+        "storage_violation_probability": 0.0,
+        "expected_delivered_mt": 100.0,
+        "objective_usd": 2575.0,
+        "objective_components_usd": {
+          "expected_economic_cost": 2575.0,
+          "economic_tail_premium": 0.0,
+          "expected_consequence": 0.0,
+          "monetized_tail_premium": 0.0,
+          "unresolved_research_penalty": 0.0
+        },
+        "frequency_interpretation": "ASSUMPTION_OR_STRESS"
+      },
+      "economics": [
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 1350.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 1250.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        },
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 1225.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 1125.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        }
+      ],
+      "unresolved_reasons": [],
+      "forecasts": [],
+      "half_sample_objective_usd": 2575.0,
+      "half_sample_expected_cost_usd": 2575.0,
+      "half_sample_cvar95_usd": 2575.0
+    },
+    {
+      "alternative_id": "84825de33b099b4535939516",
+      "action": "PARTIAL_FIX",
+      "contract_structure": "REPEATED_SPOT",
+      "voyages": [
+        {
+          "voyage_id": "V1",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 50.0,
+          "loading_date": "2026-06-05",
+          "arrival_date": "2026-06-08",
+          "cycle_end": "2026-06-12",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 0.5,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-03",
+          "waiting_days": 0.0,
+          "idle_days": 4.0
+        },
+        {
+          "voyage_id": "V2",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 50.0,
+          "loading_date": "2026-06-15",
+          "arrival_date": "2026-06-18",
+          "cycle_end": "2026-06-22",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 0.0,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-03",
+          "waiting_days": 0.0,
+          "idle_days": 3.0
+        }
+      ],
+      "price_fixation_fraction": 0.25,
+      "capacity_coverage_fraction": 0.0,
+      "residual_spot_exposure_fraction": 1.0,
+      "risk": {
+        "expected_economic_cost_usd": 2575.0,
+        "expected_cost_per_delivered_tonne": 25.75,
+        "economic_cost_cvar95_usd": 2575.0,
+        "expected_monetized_loss_usd": null,
+        "monetized_loss_cvar95_usd": null,
+        "expected_shortfall_mt": 0.0,
+        "shortfall_probability": 0.0,
+        "late_delivery_probability": 0.0,
+        "expected_waiting_days": 0.0,
+        "expected_idle_days": 7.0,
+        "expected_delay_days": 0.0,
+        "storage_violation_probability": 0.0,
+        "expected_delivered_mt": 100.0,
+        "objective_usd": 2575.0,
+        "objective_components_usd": {
+          "expected_economic_cost": 2575.0,
+          "economic_tail_premium": 0.0,
+          "expected_consequence": 0.0,
+          "monetized_tail_premium": 0.0,
+          "unresolved_research_penalty": 0.0
+        },
+        "frequency_interpretation": "ASSUMPTION_OR_STRESS"
+      },
+      "economics": [
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 1225.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 1125.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        },
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 1350.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 1250.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        }
+      ],
+      "unresolved_reasons": [],
+      "forecasts": [],
+      "half_sample_objective_usd": 2575.0,
+      "half_sample_expected_cost_usd": 2575.0,
+      "half_sample_cvar95_usd": 2575.0
+    },
+    {
+      "alternative_id": "092a9ae1a7b4557e38c3c38d",
+      "action": "WAIT_TO_REVIEW_DATE",
+      "contract_structure": "REPEATED_SPOT",
+      "voyages": [
+        {
+          "voyage_id": "V1",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 100.0,
+          "loading_date": "2026-06-15",
+          "arrival_date": "2026-06-18",
+          "cycle_end": "2026-06-22",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 0.0,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-03",
+          "waiting_days": 0.0,
+          "idle_days": 14.0
+        }
+      ],
+      "price_fixation_fraction": 0.0,
+      "capacity_coverage_fraction": 0.0,
+      "residual_spot_exposure_fraction": 1.0,
+      "risk": {
+        "expected_economic_cost_usd": 2600.0,
+        "expected_cost_per_delivered_tonne": 26.0,
+        "economic_cost_cvar95_usd": 2600.0,
+        "expected_monetized_loss_usd": null,
+        "monetized_loss_cvar95_usd": null,
+        "expected_shortfall_mt": 0.0,
+        "shortfall_probability": 0.0,
+        "late_delivery_probability": 0.0,
+        "expected_waiting_days": 0.0,
+        "expected_idle_days": 14.0,
+        "expected_delay_days": 0.0,
+        "storage_violation_probability": 0.0,
+        "expected_delivered_mt": 100.0,
+        "objective_usd": 2600.0,
+        "objective_components_usd": {
+          "expected_economic_cost": 2600.0,
+          "economic_tail_premium": 0.0,
+          "expected_consequence": 0.0,
+          "monetized_tail_premium": 0.0,
+          "unresolved_research_penalty": 0.0
+        },
+        "frequency_interpretation": "ASSUMPTION_OR_STRESS"
+      },
+      "economics": [
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 2600.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 2500.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        }
+      ],
+      "unresolved_reasons": [],
+      "forecasts": [],
+      "half_sample_objective_usd": 2600.0,
+      "half_sample_expected_cost_usd": 2600.0,
+      "half_sample_cvar95_usd": 2600.0
+    },
+    {
+      "alternative_id": "36e2b4bb5118f426d4c916ba",
+      "action": "WAIT_TO_REVIEW_DATE",
+      "contract_structure": "REPEATED_SPOT",
+      "voyages": [
+        {
+          "voyage_id": "V1",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 100.0,
+          "loading_date": "2026-06-05",
+          "arrival_date": "2026-06-08",
+          "cycle_end": "2026-06-12",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 0.0,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-03",
+          "waiting_days": 0.0,
+          "idle_days": 4.0
+        }
+      ],
+      "price_fixation_fraction": 0.0,
+      "capacity_coverage_fraction": 0.0,
+      "residual_spot_exposure_fraction": 1.0,
+      "risk": {
+        "expected_economic_cost_usd": 2600.0,
+        "expected_cost_per_delivered_tonne": 26.0,
+        "economic_cost_cvar95_usd": 2600.0,
+        "expected_monetized_loss_usd": null,
+        "monetized_loss_cvar95_usd": null,
+        "expected_shortfall_mt": 0.0,
+        "shortfall_probability": 0.0,
+        "late_delivery_probability": 0.0,
+        "expected_waiting_days": 0.0,
+        "expected_idle_days": 4.0,
+        "expected_delay_days": 0.0,
+        "storage_violation_probability": 0.0,
+        "expected_delivered_mt": 100.0,
+        "objective_usd": 2600.0,
+        "objective_components_usd": {
+          "expected_economic_cost": 2600.0,
+          "economic_tail_premium": 0.0,
+          "expected_consequence": 0.0,
+          "monetized_tail_premium": 0.0,
+          "unresolved_research_penalty": 0.0
+        },
+        "frequency_interpretation": "ASSUMPTION_OR_STRESS"
+      },
+      "economics": [
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 2600.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 2500.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        }
+      ],
+      "unresolved_reasons": [],
+      "forecasts": [],
+      "half_sample_objective_usd": 2600.0,
+      "half_sample_expected_cost_usd": 2600.0,
+      "half_sample_cvar95_usd": 2600.0
+    },
+    {
+      "alternative_id": "8839cdd7ab9246d7355aea11",
+      "action": "WAIT_TO_REVIEW_DATE",
+      "contract_structure": "REPEATED_SPOT",
+      "voyages": [
+        {
+          "voyage_id": "V1",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 50.0,
+          "loading_date": "2026-06-05",
+          "arrival_date": "2026-06-08",
+          "cycle_end": "2026-06-12",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 0.0,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-03",
+          "waiting_days": 0.0,
+          "idle_days": 4.0
+        },
+        {
+          "voyage_id": "V2",
+          "candidate_id": "86a31393418f0ed2ad8ab016",
+          "vessel_id": "PANAMAX",
+          "vessel_class": "PANAMAX",
+          "route": {
+            "origin_location_id": "SYNTHETIC-ORIGIN",
+            "destination_location_id": "SYNTHETIC-DESTINATION",
+            "origin_berth_id": "TEST-1",
+            "destination_berth_id": "TEST-1",
+            "route_definition_version": "test-route-v1"
+          },
+          "cargo_mt": 50.0,
+          "loading_date": "2026-06-15",
+          "arrival_date": "2026-06-18",
+          "cycle_end": "2026-06-22",
+          "contract_offer_id": null,
+          "contract_quantity_mt": 0.0,
+          "price_fixed_fraction": 0.0,
+          "capacity_coverage_fraction": 0.0,
+          "spot_review_date": "2026-06-03",
+          "waiting_days": 0.0,
+          "idle_days": 3.0
+        }
+      ],
+      "price_fixation_fraction": 0.0,
+      "capacity_coverage_fraction": 0.0,
+      "residual_spot_exposure_fraction": 1.0,
+      "risk": {
+        "expected_economic_cost_usd": 2700.0,
+        "expected_cost_per_delivered_tonne": 27.0,
+        "economic_cost_cvar95_usd": 2700.0,
+        "expected_monetized_loss_usd": null,
+        "monetized_loss_cvar95_usd": null,
+        "expected_shortfall_mt": 0.0,
+        "shortfall_probability": 0.0,
+        "late_delivery_probability": 0.0,
+        "expected_waiting_days": 0.0,
+        "expected_idle_days": 7.0,
+        "expected_delay_days": 0.0,
+        "storage_violation_probability": 0.0,
+        "expected_delivered_mt": 100.0,
+        "objective_usd": 2700.0,
+        "objective_components_usd": {
+          "expected_economic_cost": 2700.0,
+          "economic_tail_premium": 0.0,
+          "expected_consequence": 0.0,
+          "monetized_tail_premium": 0.0,
+          "unresolved_research_penalty": 0.0
+        },
+        "frequency_interpretation": "ASSUMPTION_OR_STRESS"
+      },
+      "economics": [
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 1350.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 1250.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        },
+        {
+          "completeness": "COMPLETE",
+          "total_usd": 1350.0,
+          "included": [
+            "QUOTED_FREIGHT",
+            "PORT",
+            "BALLAST"
+          ],
+          "excluded": [],
+          "embedded_in_freight": [
+            "BUNKER",
+            "HIRE",
+            "WAITING",
+            "CARGO_HANDLING",
+            "INSURANCE",
+            "PENALTIES"
+          ],
+          "assumed": [
+            "PORT",
+            "BALLAST"
+          ],
+          "unresolved": [],
+          "component_costs_usd": {
+            "QUOTED_FREIGHT": 1250.0,
+            "PORT": 100.0,
+            "BALLAST": 0.0,
+            "BUNKER_SCENARIO_ADJUSTMENT": 0.0
+          }
+        }
+      ],
+      "unresolved_reasons": [],
+      "forecasts": [],
+      "half_sample_objective_usd": 2700.0,
+      "half_sample_expected_cost_usd": 2700.0,
+      "half_sample_cvar95_usd": 2700.0
+    }
+  ],
+  "rejected_alternatives": [],
+  "scenarios": {
+    "configuration": {
+      "version": "external-joint-2.0",
+      "seed": 260063,
+      "count": 100,
+      "variables": [],
+      "deterministic_assumption": {
+        "reference": "test://synthetic-planning-assumption",
+        "available_at": "2026-05-01T00:00:00Z",
+        "valid_until": "2027-01-01T00:00:00Z",
+        "quality": "SYNTHETIC",
+        "operational_use": false,
+        "assumption": true
+      },
+      "dependence_calibration": "ASSUMPTION",
+      "dependence_evidence": null
+    },
+    "version": "external-joint-2.0",
+    "status": "READY",
+    "seed": 260063,
+    "scenario_count": 100,
+    "fingerprint": "78bf4f6302cf7cc2b41eb9ccae39b33c1a7d0e55c465491a2d9d777be39b3d0b",
+    "calibration_status": "ASSUMPTION_OR_STRESS",
+    "dependence_method": "SHARED_UNIFORM_WITHIN_GROUP_INDEPENDENT_BETWEEN_GROUPS",
+    "assumptions": [
+      "test://synthetic-planning-assumption",
+      "Unconfigured dimensions are deterministic at supplied baseline values.",
+      "Shared uniform quantiles within named groups; independent uniforms between groups."
+    ],
+    "expected_cost_relative_change": 0.0,
+    "cvar_relative_change": 0.0,
+    "half_sample_winner": "16d8b9b54aca140bda9aa323",
+    "ranking_stable": true
+  },
+  "solver": {
+    "method": "BOUNDED_EXHAUSTIVE_ENUMERATION_V2",
+    "status": "OPTIMAL_ON_DECLARED_GRID",
+    "states_visited": 6,
+    "alternatives_evaluated": 15,
+    "optimality_gap": 0.0,
+    "scope": "Supplied loading dates, quantity grid, vessel/route choices and contract offers."
+  },
+  "blocked_reasons": [],
+  "assumptions": [
+    "test://synthetic-planning-assumption",
+    "test://synthetic-planning-assumption",
+    "Unconfigured dimensions are deterministic at supplied baseline values.",
+    "Shared uniform quantiles within named groups; independent uniforms between groups."
+  ],
+  "explanation": [
+    "Selected PANAMAX PANAMAX across SYNTHETIC-ORIGIN → SYNTHETIC-DESTINATION.",
+    "FIX_NOW / REPEATED_SPOT has the lowest declared-grid objective: $2,100.00.",
+    "Price fixation 100.0%; capacity coverage 0.0%; residual spot quantity 100.0%.",
+    "Expected economic cost $2,100.00; economic CVaR95 $2,100.00.",
+    "Objective components: expected_economic_cost=$2,100.00, economic_tail_premium=$0.00, expected_consequence=$0.00, monetized_tail_premium=$0.00, unresolved_research_penalty=$0.00",
+    "Cost components: BALLAST, BUNKER_SCENARIO_ADJUSTMENT, PORT, QUOTED_FREIGHT",
+    "Tail risk is measured on the shared configured futures; it is not verified realized savings.",
+    "Next alternative objective gap: $0.00.",
+    "Analytical human-review readiness does not establish booking or terminal clearance."
+  ],
+  "break_even": [
+    {
+      "alternative_id": "92925b76e029270a582fa7b8",
+      "objective_gap_usd": 0.0,
+      "uniform_economic_cost_reduction_usd": 0.0,
+      "winner_fixed_coa_premium_to_tie_usd_per_mt": null,
+      "reduction_per_tonne_usd": 0.0,
+      "interpretation": "Uniform additive cost reduction in every scenario to tie current winner; holds quantities, schedule, probabilities, penalties and feasibility fixed."
+    },
+    {
+      "alternative_id": "b49dec599ebd4a9c466a685b",
+      "objective_gap_usd": 100.0,
+      "uniform_economic_cost_reduction_usd": 100.0,
+      "winner_fixed_coa_premium_to_tie_usd_per_mt": null,
+      "reduction_per_tonne_usd": 1.0,
+      "interpretation": "Uniform additive cost reduction in every scenario to tie current winner; holds quantities, schedule, probabilities, penalties and feasibility fixed."
+    },
+    {
+      "alternative_id": "4c794951f42480e2f87bb9c9",
+      "objective_gap_usd": 225.0,
+      "uniform_economic_cost_reduction_usd": 225.0,
+      "winner_fixed_coa_premium_to_tie_usd_per_mt": null,
+      "reduction_per_tonne_usd": 2.25,
+      "interpretation": "Uniform additive cost reduction in every scenario to tie current winner; holds quantities, schedule, probabilities, penalties and feasibility fixed."
+    },
+    {
+      "alternative_id": "88f6db227f2d3b9c59f30f3e",
+      "objective_gap_usd": 225.0,
+      "uniform_economic_cost_reduction_usd": 225.0,
+      "winner_fixed_coa_premium_to_tie_usd_per_mt": null,
+      "reduction_per_tonne_usd": 2.25,
+      "interpretation": "Uniform additive cost reduction in every scenario to tie current winner; holds quantities, schedule, probabilities, penalties and feasibility fixed."
+    },
+    {
+      "alternative_id": "743116c282134aebf697f5dc",
+      "objective_gap_usd": 250.0,
+      "uniform_economic_cost_reduction_usd": 250.0,
+      "winner_fixed_coa_premium_to_tie_usd_per_mt": null,
+      "reduction_per_tonne_usd": 2.5,
+      "interpretation": "Uniform additive cost reduction in every scenario to tie current winner; holds quantities, schedule, probabilities, penalties and feasibility fixed."
+    },
+    {
+      "alternative_id": "f7dedc514bb7be531fdfd13e",
+      "objective_gap_usd": 250.0,
+      "uniform_economic_cost_reduction_usd": 250.0,
+      "winner_fixed_coa_premium_to_tie_usd_per_mt": null,
+      "reduction_per_tonne_usd": 2.5,
+      "interpretation": "Uniform additive cost reduction in every scenario to tie current winner; holds quantities, schedule, probabilities, penalties and feasibility fixed."
+    },
+    {
+      "alternative_id": "9054b21e2cd5f5d82249668a",
+      "objective_gap_usd": 350.0,
+      "uniform_economic_cost_reduction_usd": 350.0,
+      "winner_fixed_coa_premium_to_tie_usd_per_mt": null,
+      "reduction_per_tonne_usd": 3.5,
+      "interpretation": "Uniform additive cost reduction in every scenario to tie current winner; holds quantities, schedule, probabilities, penalties and feasibility fixed."
+    },
+    {
+      "alternative_id": "99522a7d9510b2bbbe56a482",
+      "objective_gap_usd": 350.0,
+      "uniform_economic_cost_reduction_usd": 350.0,
+      "winner_fixed_coa_premium_to_tie_usd_per_mt": null,
+      "reduction_per_tonne_usd": 3.5,
+      "interpretation": "Uniform additive cost reduction in every scenario to tie current winner; holds quantities, schedule, probabilities, penalties and feasibility fixed."
+    },
+    {
+      "alternative_id": "f296a3fa4c8d835643fcaf62",
+      "objective_gap_usd": 350.0,
+      "uniform_economic_cost_reduction_usd": 350.0,
+      "winner_fixed_coa_premium_to_tie_usd_per_mt": null,
+      "reduction_per_tonne_usd": 3.5,
+      "interpretation": "Uniform additive cost reduction in every scenario to tie current winner; holds quantities, schedule, probabilities, penalties and feasibility fixed."
+    },
+    {
+      "alternative_id": "755078b74fe951ad6e330c00",
+      "objective_gap_usd": 475.0,
+      "uniform_economic_cost_reduction_usd": 475.0,
+      "winner_fixed_coa_premium_to_tie_usd_per_mt": null,
+      "reduction_per_tonne_usd": 4.75,
+      "interpretation": "Uniform additive cost reduction in every scenario to tie current winner; holds quantities, schedule, probabilities, penalties and feasibility fixed."
+    },
+    {
+      "alternative_id": "84825de33b099b4535939516",
+      "objective_gap_usd": 475.0,
+      "uniform_economic_cost_reduction_usd": 475.0,
+      "winner_fixed_coa_premium_to_tie_usd_per_mt": null,
+      "reduction_per_tonne_usd": 4.75,
+      "interpretation": "Uniform additive cost reduction in every scenario to tie current winner; holds quantities, schedule, probabilities, penalties and feasibility fixed."
+    },
+    {
+      "alternative_id": "092a9ae1a7b4557e38c3c38d",
+      "objective_gap_usd": 500.0,
+      "uniform_economic_cost_reduction_usd": 500.0,
+      "winner_fixed_coa_premium_to_tie_usd_per_mt": null,
+      "reduction_per_tonne_usd": 5.0,
+      "interpretation": "Uniform additive cost reduction in every scenario to tie current winner; holds quantities, schedule, probabilities, penalties and feasibility fixed."
+    },
+    {
+      "alternative_id": "36e2b4bb5118f426d4c916ba",
+      "objective_gap_usd": 500.0,
+      "uniform_economic_cost_reduction_usd": 500.0,
+      "winner_fixed_coa_premium_to_tie_usd_per_mt": null,
+      "reduction_per_tonne_usd": 5.0,
+      "interpretation": "Uniform additive cost reduction in every scenario to tie current winner; holds quantities, schedule, probabilities, penalties and feasibility fixed."
+    },
+    {
+      "alternative_id": "8839cdd7ab9246d7355aea11",
+      "objective_gap_usd": 600.0,
+      "uniform_economic_cost_reduction_usd": 600.0,
+      "winner_fixed_coa_premium_to_tie_usd_per_mt": null,
+      "reduction_per_tonne_usd": 6.0,
+      "interpretation": "Uniform additive cost reduction in every scenario to tie current winner; holds quantities, schedule, probabilities, penalties and feasibility fixed."
+    }
+  ],
+  "evidence_references": [
+    "test://synthetic-planning-assumption"
+  ],
+  "policy": {
+    "version": "external-risk-2.0",
+    "economic_tail_weight": 0.5,
+    "monetized_tail_weight": 0.0,
+    "shortage_usd_per_mt": null,
+    "late_usd_per_mt_day": null,
+    "allow_unresolved_research": false,
+    "unresolved_penalty_usd": null,
+    "maximum_shortfall_probability": 1.0,
+    "maximum_storage_violation_probability": 0.0,
+    "maximum_late_probability": 1.0,
+    "maximum_states": 10000,
+    "maximum_evaluations": 10000,
+    "timeout_seconds": 30.0,
+    "evidence": {
+      "reference": "test://synthetic-planning-assumption",
+      "available_at": "2026-05-01T00:00:00Z",
+      "valid_until": "2027-01-01T00:00:00Z",
+      "quality": "SYNTHETIC",
+      "operational_use": false,
+      "assumption": true
+    }
+  },
+  "input_fingerprint": "9dd54aeb2eaa56658d12ac381443540a460d8aa90c1476b4212b5ccbf9e940c8",
+  "execution_ready": false,
+  "booking_clearance": false
+}

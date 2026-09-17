@@ -2,7 +2,7 @@
   "name": "tideforge",
   "version": "0.1.0",
   "private": true,
-  "description": "TideForge — Intelligent Freight Forecasting & Vessel Chartering Decision Platform (SIH2026 / SIH26006)",
+  "description": "TideForge \u2014 Intelligent Freight Forecasting & Vessel Chartering Decision Platform (SIH2026 / SIH26006)",
   "workspaces": [
     "apps/*",
     "packages/*"
@@ -17,21 +17,28 @@
     "web:typecheck": "npm run typecheck --workspace=apps/web",
     "web:test": "npm run test --workspace=apps/web",
     "format": "npm run format --workspace=apps/web",
-    "py:dev": "uvicorn services.intelligence.main:app --reload --host 0.0.0.0 --port 8000",
+    "py:dev": "cd services/intelligence && python -m uvicorn main:app --reload --host 127.0.0.1 --port 8000",
     "py:lint": "cd services/intelligence && ruff check .",
     "py:format": "cd services/intelligence && ruff format .",
-    "py:typecheck": "cd services/intelligence && mypy domain ports feasibility forecasting routes voyage reference_cases scripts main.py",
+    "py:typecheck": "cd services/intelligence && mypy domain ports feasibility forecasting routes voyage reference_cases decision optimization simulation scripts main.py",
     "py:test": "cd services/intelligence && python -m pytest tests -v",
     "py:refresh:paradip": "cd services/intelligence && python -m scripts.refresh_paradip_reference",
     "py:refresh:dbct": "cd services/intelligence && python -m scripts.refresh_dbct_reference",
     "py:refresh:visakhapatnam": "cd services/intelligence && python -m scripts.refresh_visakhapatnam_reference",
     "py:provision:maritime": "cd services/intelligence && python -m scripts.provision_maritime_network",
-    "verify": "npm run lint && npm run typecheck && npm run web:test && npm run build && npm run py:lint && npm run py:typecheck && npm run py:test",
-    "audit": "npm audit --audit-level=moderate"
+    "verify": "npm run contracts:check && npm run domain:build && npm run lint && npm run typecheck && npm run web:test && npm run build && npm run py:lint && npm run py:typecheck && npm run py:test",
+    "audit": "npm audit --audit-level=moderate",
+    "contracts:check": "cd services/intelligence && python -m scripts.generate_planning_types --check",
+    "domain:build": "npm run build --workspace=packages/domain",
+    "web:e2e": "playwright test",
+    "demo": "python scripts/demo.py"
   },
   "engines": {
     "node": ">=20.0.0",
     "npm": ">=10.0.0"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@playwright/test": "^1.63.0"
+  }
 }
