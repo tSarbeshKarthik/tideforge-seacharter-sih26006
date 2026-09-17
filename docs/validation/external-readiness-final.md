@@ -188,19 +188,20 @@ objective or candidate economics changed.
 | Strict mypy | Passed, 115 source files |
 | Generated domain contracts / domain build | Passed |
 | ESLint / TypeScript / production build | Passed |
-| `npm run verify` | Passed |
+| `npm run verify` | Passed locally, in the clean clone, and on Ubuntu CI |
 | `npm audit` | 0 vulnerabilities |
 | `pip check` | No broken requirements |
 | Accessibility | No axe A/AA/2.1-AA violations in tested desktop/mobile form and dialog or populated synthetic result; focus return / Escape verified |
 | Demo launcher | Both services returned HTTP 200; Ctrl+C stopped both |
-| Clean environment | Fresh public-file snapshot, independent Python venv, pinned install and `npm ci`; full verification passed without private assets |
+| Clean environment | Fresh public Git clone, independent Python venv, pinned install and `npm ci`; full verification and 9 browser tests passed without private assets |
 
-The clean environment used a temporary initialized Git workspace so Git-based
-integrity tests exercised tracked public files. No private incoming artifacts,
+The final clean environment used a separate local Git clone of the feature branch,
+so Git-based integrity tests exercised the committed public files. No private incoming artifacts,
 venv, node_modules or caches were copied. Fresh dependencies came from package
 installation (ordinary download caches may be reused). The current checkout and
-clean snapshot were verified separately. macOS arm64 was executed locally; Ubuntu
-CI is configured, not falsely reported as an observed remote run.
+clean clone were verified separately. macOS arm64 passed locally; Ubuntu x86_64
+passed the complete public CI workflow, including all 906 Python / 76 frontend /
+9 browser tests and both original output hashes. See the [observed successful CI run](https://github.com/PSR2008/TideForge/actions/runs/35230309462).
 
 Linux CI reproduced both original reference hashes after selecting NumPy 2.5.2’s
 portable partition path (`NPY_DISABLE_CPU_FEATURES=X86_V3,X86_V4` on x86 only).
@@ -209,6 +210,8 @@ less than 1e-9 USD through tail-reduction order; the selected result, scenario
 fingerprint and voyage hash already matched. No formula or expected hash was
 changed. The demo launcher applies this environment setting on x86; deployment
 instructions require it for separate x86 processes. ARM leaves it unset.
+This follows NumPy 2.5.2’s [partition dispatch](https://github.com/numpy/numpy/blob/v2.5.2/numpy/_core/src/npysort/selection.cpp)
+and [X86_V3/X86_V4 build targets](https://github.com/numpy/numpy/blob/v2.5.2/numpy/_core/meson.build).
 
 CI pins Python 3.12.10, matching the frozen research manifests, and leaves test-mode
 selection to each test fixture. The launcher and browser-service configuration

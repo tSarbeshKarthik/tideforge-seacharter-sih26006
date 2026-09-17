@@ -43,12 +43,16 @@
     "mypy_files": 115,
     "npm_audit_vulnerabilities": 0,
     "pip_check": "PASS",
-    "clean_environment": "Fresh public-file snapshot, independent Python venv and npm ci; no private assets",
+    "clean_environment": "Fresh public Git clone, independent Python venv and npm ci; full verify and 9 browser tests passed without private assets",
     "accessibility": "axe WCAG A/AA and 2.1 AA on operator form and dialog at 1280/390, populated synthetic result; keyboard Escape and focus return",
     "platforms_executed": [
-      "macOS arm64, Python 3.12.10, Node 24.20.0, npm 11.19.0"
+      "macOS arm64, Python 3.12.10, Node 24.20.0, npm 11.19.0",
+      "Ubuntu x86_64, Python 3.12.10, Node 24; complete GitHub Actions workflow passed"
     ],
-    "ci_defined": "Ubuntu Python 3.12 / Node 24; remote execution is separate from local verification"
+    "ci_defined": "Ubuntu x86_64 / Python 3.12.10 / Node 24; portable NumPy partition; full verification and Chromium",
+    "reference_runtime": "Python 3.12.10 / NumPy 2.5.2; x86 sets NPY_DISABLE_CPU_FEATURES=X86_V3,X86_V4 before import; ARM leaves it unset",
+    "ci_success_url": "https://github.com/PSR2008/TideForge/actions/runs/35230309462",
+    "ci_verified_implementation_commit": "750a3e7f1fd6eda08554c93d30b4fc5f331d50f3"
   },
   "claims_allowed": [
     "Governed route-rate evaluation architecture",
