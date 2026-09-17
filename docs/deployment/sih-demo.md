@@ -2,7 +2,7 @@
 
 ## Supported environment
 
-Python **3.12** (verified 3.12.10); Node **24 LTS** (verified 24.20.0), npm 11 (verified 11.19.0). macOS / Linux. Windows may use the equivalent venv activation and environment assignment. Routing uses SCGraph 3.4.1 with C++ acceleration disabled. The dependency lock contains no private data or model artifacts.
+Python **3.12.10** (exact patch required by frozen research manifests); Node **24 LTS** (verified 24.20.0), npm 11 (verified 11.19.0). macOS / Linux. Windows may use the equivalent venv activation and environment assignment. Routing uses SCGraph 3.4.1 with C++ acceleration disabled. The dependency lock contains no private data or model artifacts.
 
 From a clean checkout:
 

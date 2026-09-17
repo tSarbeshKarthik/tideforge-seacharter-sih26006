@@ -7,7 +7,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      TIDEFORGE_INTERNAL_ML_MODEL: 'off'
       SKBUILD_CMAKE_ARGS: '-DSKIP_CPP_BUILD=ON'
     steps:
       - uses: actions/checkout@v4
@@ -17,13 +16,29 @@ jobs:
           cache: npm
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.12.10'
           cache: pip
           cache-dependency-path: services/intelligence/requirements-*.lock
       - run: npm ci
       - run: python -m pip install -r services/intelligence/requirements-routing-build.lock
       - run: python -m pip install --no-build-isolation -r services/intelligence/requirements-demo.lock
       - run: python -m pip install --no-deps -e 'services/intelligence[dev]'
+      - name: Reference output identity
+        working-directory: services/intelligence
+        run: |
+          python - <<'PYCODE'
+          import hashlib
+          from reference_cases import run_tf_rc01_decision, run_tf_rc01
+          for name, result, expected in (
+              ("decision", run_tf_rc01_decision(), "a6953df963993d65ba54c20d2040587a30eeb075095a1382fdce8b90f6f9a0ee"),
+              ("voyage", run_tf_rc01(), "aba70c075345885a23541580b9f9ad9368ff05d6bdc16684076b3ed7415761e8"),
+          ):
+              payload = result.model_dump_json()
+              actual = hashlib.sha256(payload.encode()).hexdigest()
+              print(f"TF_RC01_{name}_SHA256={actual}")
+              if actual != expected:
+                  print(f"TF_RC01_{name}_DIAGNOSTIC={payload}")
+          PYCODE
       - run: npm run verify
       - run: python -m pip check
       - run: npm audit --audit-level=moderate

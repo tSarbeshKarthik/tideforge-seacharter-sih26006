@@ -92,6 +92,7 @@ test("explicit reference demo and return to operator mode", async ({
     .getByRole("button", { name: "Operator planning", exact: true })
     .click();
   await expect(page.locator(".decision-command")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Evidence —", exact: true })).toBeVisible();
   await expect(
     page.getByText("No recommendation computed", { exact: true }),
   ).toBeVisible();

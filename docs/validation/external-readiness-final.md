@@ -65,7 +65,7 @@ cannot substitute reference outputs. **Research / evidence** independently expos
 archived H14 evaluation and governance. Optional v6.4 and v8 selection rules remain
 unchanged; the default launcher disables internal model overrides.
 
-Input or mode edits invalidate all dependent outputs. Abort controllers, generation
+Input or mode edits invalidate all dependent outputs, including the evidence-count badge. Abort controllers, generation
 IDs and response request-ID/mode checks reject stale or mismatched responses.
 Scenario edits clear old stress output while preserving its explicitly separate
 base plan. Errors include safe field locations and retry guidance.
@@ -202,7 +202,9 @@ installation (ordinary download caches may be reused). The current checkout and
 clean snapshot were verified separately. macOS arm64 was executed locally; Ubuntu
 CI is configured, not falsely reported as an observed remote run.
 
-CI runs the pinned Python and JS installs, full verify, audit, pip check and Chromium
+CI pins Python 3.12.10, matching the frozen research manifests, and leaves test-mode
+selection to each test fixture. The launcher and browser-service configuration
+still explicitly select governed mode. CI runs the pinned Python and JS installs, full verify, audit, pip check and Chromium
 browser suite. Deployment uses loopback services behind an authenticated gateway;
 there is no invented enterprise IAM or tenant isolation. Persistent storage and
 private evidence configuration are described in the deployment guide. Read receipts

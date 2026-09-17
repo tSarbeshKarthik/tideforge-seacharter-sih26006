@@ -101,7 +101,7 @@ function EvidenceDrawer({ close }: { close: () => void }) {
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { mode: productMode } = useOperator();
+  const { mode: productMode, result: operatorResult } = useOperator();
   const { data, status } = useDemo();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const evidenceButton = useRef<HTMLButtonElement>(null);
@@ -159,7 +159,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {productMode === "REFERENCE DEMO" ? (status === "loading" ? "Connecting…" : mode.label) : "Default governed mode"}
             </span>
             <button ref={evidenceButton} className="evidence-button" aria-expanded={drawerOpen} onClick={() => setDrawerOpen(true)}>
-              Evidence <span>{data ? records(data.referenceCase.classified_inputs).length : "—"}</span>
+              Evidence <span>{productMode === "REFERENCE DEMO" ? (data ? records(data.referenceCase.classified_inputs).length : "—") : (operatorResult?.evidence_references.length ?? "—")}</span>
             </button>
           </div>
         </header>

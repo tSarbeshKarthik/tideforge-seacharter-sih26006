@@ -545,7 +545,7 @@ def test_shock_preserves_v8_point_provenance(installed):
         ),
         (
             "apps/web/src/components/app-shell.tsx",
-            "0d9473a503655a9a13459794f74717ffad2f6cfacf0c2655353f61d1f03d870e",
+            "31d910d95aa59701ba3e4cea598a5163058e085b9759499b982967ade9a97564",
         ),
     ],
 )
