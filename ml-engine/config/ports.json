@@ -1,0 +1,299 @@
+{
+  "Paradip": {
+    "country": "India",
+    "role": "discharge",
+    "max_draft_m": 17.0,
+    "max_loa_m": 280,
+    "max_beam_m": 45,
+    "confidence": "indicative",
+    "source": "legacy project input",
+    "coordinates": [
+      20.2676,
+      86.722
+    ],
+    "coordinate_note": "Approximate port reference coordinate for planning/repositioning distance; not a navigational route.",
+    "booking_ready": false,
+    "constraint_scope": "port_reference_indicative"
+  },
+  "Paradip Berth 03 (New Coal Import)": {
+    "country": "India",
+    "role": "discharge",
+    "max_draft_m": 16.0,
+    "max_loa_m": 300,
+    "max_beam_m": 46,
+    "confidence": "primary_source_with_operational_verification",
+    "source": "Paradip Port Authority berth specifications, updated 23-Feb-2026",
+    "commodity": "Coking Coal",
+    "note": "16 m draft is stated for high-tide operation; vessel/daylight/weather conditions remain subject to port approval.",
+    "coordinates": [
+      20.2676,
+      86.722
+    ],
+    "coordinate_note": "Approximate port reference coordinate for planning/repositioning distance; not a navigational route.",
+    "booking_ready": false,
+    "constraint_scope": "berth_or_terminal_operational"
+  },
+  "Paradip Berth 05 (Coal Berth 01)": {
+    "country": "India",
+    "role": "discharge",
+    "max_draft_m": 14.5,
+    "max_loa_m": 300,
+    "max_beam_m": 46,
+    "confidence": "primary_source_with_operational_verification",
+    "source": "Paradip Port Authority berth specifications, updated 23-Feb-2026",
+    "commodity": "Thermal Coal",
+    "note": "Port specification notes higher draft under high-tide conditions; confirm vessel-specific approval.",
+    "coordinates": [
+      20.2676,
+      86.722
+    ],
+    "coordinate_note": "Approximate port reference coordinate for planning/repositioning distance; not a navigational route.",
+    "booking_ready": false,
+    "constraint_scope": "berth_or_terminal_operational"
+  },
+  "Visakhapatnam": {
+    "country": "India",
+    "role": "discharge",
+    "max_draft_m": 17.5,
+    "max_loa_m": 280,
+    "max_beam_m": 45,
+    "confidence": "indicative",
+    "source": "legacy project input",
+    "coordinates": [
+      17.6868,
+      83.2185
+    ],
+    "coordinate_note": "Approximate port reference coordinate for planning/repositioning distance; not a navigational route.",
+    "booking_ready": false,
+    "constraint_scope": "port_reference_indicative"
+  },
+  "Gangavaram": {
+    "country": "India",
+    "role": "discharge",
+    "max_draft_m": 18.5,
+    "max_loa_m": 300,
+    "max_beam_m": 48,
+    "confidence": "indicative",
+    "source": "legacy project input",
+    "coordinates": [
+      17.59,
+      83.247
+    ],
+    "coordinate_note": "Approximate port reference coordinate for planning/repositioning distance; not a navigational route.",
+    "booking_ready": false,
+    "constraint_scope": "port_reference_indicative"
+  },
+  "Gopalpur": {
+    "country": "India",
+    "role": "discharge",
+    "max_draft_m": 12.0,
+    "max_loa_m": 200,
+    "max_beam_m": 32,
+    "confidence": "indicative",
+    "source": "legacy project input",
+    "coordinates": [
+      19.2586,
+      84.9058
+    ],
+    "coordinate_note": "Approximate port reference coordinate for planning/repositioning distance; not a navigational route.",
+    "booking_ready": false,
+    "constraint_scope": "port_reference_indicative"
+  },
+  "Dhamra": {
+    "country": "India",
+    "role": "discharge",
+    "max_draft_m": 18.0,
+    "max_loa_m": 290,
+    "max_beam_m": 45,
+    "confidence": "indicative",
+    "source": "legacy project input",
+    "coordinates": [
+      20.7972,
+      86.951
+    ],
+    "coordinate_note": "Approximate port reference coordinate for planning/repositioning distance; not a navigational route.",
+    "booking_ready": false,
+    "constraint_scope": "port_reference_indicative"
+  },
+  "Haldia": {
+    "country": "India",
+    "role": "discharge",
+    "max_draft_m": 11.5,
+    "max_loa_m": 186,
+    "max_beam_m": 30,
+    "confidence": "indicative",
+    "source": "legacy project input",
+    "coordinates": [
+      22.0257,
+      88.0583
+    ],
+    "coordinate_note": "Approximate port reference coordinate for planning/repositioning distance; not a navigational route.",
+    "booking_ready": false,
+    "constraint_scope": "port_reference_indicative"
+  },
+  "Newcastle": {
+    "country": "Australia",
+    "role": "load",
+    "max_draft_m": 16.2,
+    "max_loa_m": 300,
+    "max_beam_m": 55,
+    "confidence": "primary_source_with_operational_verification",
+    "source": "Port Authority of NSW Harbour Master Directions / arriving-vessel guidance",
+    "requires_ukc_check": true,
+    "coordinates": [
+      -32.9283,
+      151.7817
+    ],
+    "coordinate_note": "Approximate port reference coordinate for planning/repositioning distance; not a navigational route.",
+    "booking_ready": false,
+    "constraint_scope": "berth_or_terminal_operational"
+  },
+  "Hay Point (DBCT Berth 1)": {
+    "country": "Australia",
+    "role": "load",
+    "max_draft_m": null,
+    "max_loa_m": null,
+    "max_beam_m": null,
+    "confidence": "primary_terminal_source_conditional",
+    "source": "DBCT technical vessel requirements",
+    "design_depth_m": 19.6,
+    "note": "Use berth-specific vessel vetting; published technical data is not a single universal maximum draft.",
+    "coordinates": [
+      -21.256,
+      149.286
+    ],
+    "coordinate_note": "Approximate port reference coordinate for planning/repositioning distance; not a navigational route.",
+    "booking_ready": false,
+    "constraint_scope": "berth_or_terminal_operational"
+  },
+  "Hay Point (DBCT Berth 2)": {
+    "country": "Australia",
+    "role": "load",
+    "max_draft_m": null,
+    "max_loa_m": null,
+    "max_beam_m": null,
+    "confidence": "primary_terminal_source_conditional",
+    "source": "DBCT technical vessel requirements",
+    "design_depth_m": 19.0,
+    "note": "Use berth-specific vessel vetting; published technical data is not a single universal maximum draft.",
+    "coordinates": [
+      -21.256,
+      149.286
+    ],
+    "coordinate_note": "Approximate port reference coordinate for planning/repositioning distance; not a navigational route.",
+    "booking_ready": false,
+    "constraint_scope": "berth_or_terminal_operational"
+  },
+  "Gladstone": {
+    "country": "Australia",
+    "role": "load",
+    "max_draft_m": 17.0,
+    "max_loa_m": 300,
+    "max_beam_m": 50,
+    "confidence": "indicative",
+    "source": "legacy project input",
+    "coordinates": [
+      -23.8485,
+      151.257
+    ],
+    "coordinate_note": "Approximate port reference coordinate for planning/repositioning distance; not a navigational route.",
+    "booking_ready": false,
+    "constraint_scope": "port_reference_indicative"
+  },
+  "Baltimore": {
+    "country": "USA",
+    "role": "load",
+    "max_draft_m": 15.2,
+    "max_loa_m": 230,
+    "max_beam_m": 32.3,
+    "confidence": "indicative",
+    "source": "legacy project input",
+    "coordinates": [
+      39.2667,
+      -76.58
+    ],
+    "coordinate_note": "Approximate port reference coordinate for planning/repositioning distance; not a navigational route.",
+    "booking_ready": false,
+    "constraint_scope": "port_reference_indicative"
+  },
+  "Norfolk": {
+    "country": "USA",
+    "role": "load",
+    "max_draft_m": 15.8,
+    "max_loa_m": 230,
+    "max_beam_m": 32.3,
+    "confidence": "indicative",
+    "source": "legacy project input",
+    "coordinates": [
+      36.8508,
+      -76.2859
+    ],
+    "coordinate_note": "Approximate port reference coordinate for planning/repositioning distance; not a navigational route.",
+    "booking_ready": false,
+    "constraint_scope": "port_reference_indicative"
+  },
+  "Nacala": {
+    "country": "Mozambique",
+    "role": "load",
+    "max_draft_m": 18.0,
+    "max_loa_m": 300,
+    "max_beam_m": 45,
+    "confidence": "public",
+    "source": "public industry/reference",
+    "coordinates": [
+      -14.542,
+      40.672
+    ],
+    "coordinate_note": "Approximate port reference coordinate for planning/repositioning distance; not a navigational route.",
+    "booking_ready": false,
+    "constraint_scope": "port_reference_indicative"
+  },
+  "Beira": {
+    "country": "Mozambique",
+    "role": "load",
+    "max_draft_m": 9.5,
+    "max_loa_m": 200,
+    "max_beam_m": 30,
+    "confidence": "indicative",
+    "source": "legacy project input",
+    "coordinates": [
+      -19.8436,
+      34.8389
+    ],
+    "coordinate_note": "Approximate port reference coordinate for planning/repositioning distance; not a navigational route.",
+    "booking_ready": false,
+    "constraint_scope": "port_reference_indicative"
+  },
+  "Vostochny": {
+    "country": "Russia",
+    "role": "load",
+    "max_draft_m": 17.0,
+    "max_loa_m": 300,
+    "max_beam_m": 48,
+    "confidence": "indicative",
+    "source": "legacy project input",
+    "coordinates": [
+      42.718,
+      133.007
+    ],
+    "coordinate_note": "Approximate port reference coordinate for planning/repositioning distance; not a navigational route.",
+    "booking_ready": false,
+    "constraint_scope": "port_reference_indicative"
+  },
+  "Taboneo (Kalimantan anchorage)": {
+    "country": "Indonesia",
+    "role": "load",
+    "max_draft_m": 13.0,
+    "max_loa_m": 230,
+    "max_beam_m": 32.3,
+    "confidence": "indicative",
+    "source": "legacy project input",
+    "coordinates": [
+      -3.87,
+      114.48
+    ],
+    "coordinate_note": "Approximate port reference coordinate for planning/repositioning distance; not a navigational route.",
+    "booking_ready": false,
+    "constraint_scope": "port_reference_indicative"
+  }
+}

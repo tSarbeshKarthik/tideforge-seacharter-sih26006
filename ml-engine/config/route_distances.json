@@ -1,0 +1,86 @@
+{
+  "_schema": {
+    "distance_nm": "planning distance in nautical miles",
+    "confidence": "provenance/confidence label",
+    "symmetric": "whether reverse direction may reuse the distance",
+    "source": "source/provenance string",
+    "distance_type": "planning_geodesic_estimate until replaced by approved sea-route data"
+  },
+  "Newcastle -> Paradip": {
+    "distance_nm": 4907.529,
+    "confidence": "planning_only",
+    "symmetric": false,
+    "source": "Computed from configured port reference coordinates; planning estimate only, not a navigational sailing route.",
+    "distance_type": "planning_geodesic_estimate"
+  },
+  "Newcastle -> Nacala": {
+    "distance_nm": 5942.919,
+    "confidence": "planning_only",
+    "symmetric": false,
+    "source": "Computed from configured port reference coordinates; planning estimate only, not a navigational sailing route.",
+    "distance_type": "planning_geodesic_estimate"
+  },
+  "Hay Point (DBCT Berth 1) -> Paradip": {
+    "distance_nm": 4437.254,
+    "confidence": "planning_only",
+    "symmetric": false,
+    "source": "Computed from configured port reference coordinates; planning estimate only, not a navigational sailing route.",
+    "distance_type": "planning_geodesic_estimate"
+  },
+  "Hay Point (DBCT Berth 2) -> Paradip": {
+    "distance_nm": 4437.254,
+    "confidence": "planning_only",
+    "symmetric": false,
+    "source": "Computed from configured port reference coordinates; planning estimate only, not a navigational sailing route.",
+    "distance_type": "planning_geodesic_estimate"
+  },
+  "Gladstone -> Paradip": {
+    "distance_nm": 4609.371,
+    "confidence": "planning_only",
+    "symmetric": false,
+    "source": "Computed from configured port reference coordinates; planning estimate only, not a navigational sailing route.",
+    "distance_type": "planning_geodesic_estimate"
+  },
+  "Vostochny -> Paradip": {
+    "distance_nm": 2681.393,
+    "confidence": "planning_only",
+    "symmetric": false,
+    "source": "Computed from configured port reference coordinates; planning estimate only, not a navigational sailing route.",
+    "distance_type": "planning_geodesic_estimate"
+  },
+  "Taboneo (Kalimantan anchorage) -> Paradip": {
+    "distance_nm": 2185.67,
+    "confidence": "planning_only",
+    "symmetric": false,
+    "source": "Computed from configured port reference coordinates; planning estimate only, not a navigational sailing route.",
+    "distance_type": "planning_geodesic_estimate"
+  },
+  "Beira -> Paradip": {
+    "distance_nm": 3885.679,
+    "confidence": "planning_only",
+    "symmetric": false,
+    "source": "Computed from configured port reference coordinates; planning estimate only, not a navigational sailing route.",
+    "distance_type": "planning_geodesic_estimate"
+  },
+  "Baltimore -> Paradip": {
+    "distance_nm": 7111.815,
+    "confidence": "planning_only",
+    "symmetric": false,
+    "source": "Computed from configured port reference coordinates; planning estimate only, not a navigational sailing route.",
+    "distance_type": "planning_geodesic_estimate"
+  },
+  "Norfolk -> Paradip": {
+    "distance_nm": 7245.252,
+    "confidence": "planning_only",
+    "symmetric": false,
+    "source": "Computed from configured port reference coordinates; planning estimate only, not a navigational sailing route.",
+    "distance_type": "planning_geodesic_estimate"
+  },
+  "Nacala -> Paradip": {
+    "distance_nm": 3428.11,
+    "confidence": "planning_only",
+    "symmetric": false,
+    "source": "Computed from configured port reference coordinates; planning estimate only, not a navigational sailing route.",
+    "distance_type": "planning_geodesic_estimate"
+  }
+}

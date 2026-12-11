@@ -1,0 +1,31 @@
+{
+  "cti_absent_from_final_features": true,
+  "feature_count": 28,
+  "rows_after_feature_build": 2884,
+  "chosen_models": {
+    "HSI": "Ridge",
+    "SI": "HistGradientBoosting",
+    "PI": "RandomForest",
+    "CI": "Ridge"
+  },
+  "use_cmo": false,
+  "horizon_sessions": 10,
+  "embargo_sessions": 10,
+  "benchmark_status": "RETROSPECTIVE_LOCKBOX_NOT_PRISTINE",
+  "production_refit_uses_full_corrected_history": true,
+  "uncertainty_method": "empirical_80pct_outer_residual_band_not_formal_conformal",
+  "lightgbm_available": false,
+  "macro_ood_clipping": {
+    "enabled": false,
+    "features": [
+      "brent_r1m",
+      "coal_r1m",
+      "brent_coal"
+    ],
+    "quantiles": [
+      0.01,
+      0.99
+    ],
+    "fit_inside_model_pipeline": true
+  }
+}

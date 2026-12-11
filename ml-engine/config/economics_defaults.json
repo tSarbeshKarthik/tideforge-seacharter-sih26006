@@ -1,0 +1,17 @@
+{
+  "fuel_price_usd_mt": 550.0,
+  "freight_rate_usd_t": 25.0,
+  "port_cost_usd": 120000.0,
+  "canal_cost_usd": 0.0,
+  "daily_opex_usd": 18000.0,
+  "insurance_percent_revenue": 0.003,
+  "other_voyage_cost_usd": 75000.0,
+  "loading_days": 1.5,
+  "discharge_days": 2.0,
+  "weather_contingency_days": 1.0,
+  "ballast_days_factor": 0.50,
+  "risk_penalty_fraction": 0.10,
+  "carbon_cost_usd_t_fuel": 0.0,
+  "port_wait_days": 0.0,
+  "bdi_freight_proxy_beta": 0.50
+}

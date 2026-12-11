@@ -1,0 +1,8 @@
+{
+  "context_files": {
+    "wti": "DCOILWTICO (1).csv",
+    "cmo": "CMO-Historical-Data-Monthly.xlsx"
+  },
+  "ml_artifact": "v8_final_artifacts/seacharter_v8_extended.joblib",
+  "note": "Context files are never automatically injected into the frozen ML forecasting model (currently v8; see sea_charter_integration.DEFAULT_ARTIFACT_PATH). This file is documentation only -- no code currently reads it; market_context.py's WTI/CMO filenames and sea_charter_integration.py's model artifact path are set directly in Python, not sourced from here."
+}
